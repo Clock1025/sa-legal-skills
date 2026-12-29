@@ -59,7 +59,7 @@ class GoogleDocsContractTests(unittest.TestCase):
             'read → conditionally write using the fresh revision → read back',
             'first-page title 「學生議會關係文書」 24 pt', 'proposal fields 14 pt',
             '20 pt with a native page break', 'table header/body 12 pt',
-            '139.5 pt each', '`DFKai-SB`', 'A4 portrait',
+            '139.5 pt each', '`Iansui` (芫荽) specified throughout the working copy', 'A4 portrait',
             'including every 說明 item', 'after all proposal text (not necessarily page two)',
             'without shrinking its 14 pt font',
             '第一項（條號所在段落）：0 / 1 字（0 / 12 pt）',
@@ -70,10 +70,11 @@ class GoogleDocsContractTests(unittest.TestCase):
             'keepLinesTogether=true', 'short 項／款／目 that reasonably fit one page',
             'Apply selectively only when it does not cause large blank areas',
             'long paragraphs that require natural cross-page flow',
-            '14 pt proposal body (not the 12 pt comparison-table 說明 cells)',
-            'indentFirstLine = indentStart + 28 pt',
-            "Preserve the template's continuation-line base",
-            'Do not simulate indentation with leading full-width spaces',
+            'hanging indent of one character',
+            '`indentFirstLine = 0 pt` and `indentStart = 14 pt`',
+            'add the base to both values', '28 / 42 pt for a 28 pt base',
+            'Do not simulate indentation with full-width spaces',
+            'only to the 14 pt proposal body, never to 12 pt comparison-table cells',
             'fictional test display numbers use full-width digits',
             '「測試０１」', '「跨頁測試文字０４」',
             'Preserve authoritative legal source text and quotations exactly',
@@ -83,6 +84,34 @@ class GoogleDocsContractTests(unittest.TestCase):
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, block)
+
+    def test_typography_rules_follow_measured_google_docs_behavior(self):
+        # Wording contract only; measurements are in docs/development/google-docs-typography.md.
+        block = workflow((ROOT / 'skills/amendment-drafting/SKILL.md').read_text())
+        for requirement in (
+            'Google Docs has no 標楷體', 'substitutes MS-PGothic', 'replacing leftover `DFKai-SB`',
+            'Use `Noto Serif TC`', 'for 標楷體, keep `DFKai-SB`', 'Avoid `LXGW WenKai TC`', 'A font-name readback does not prove rendering',
+            'Google Docs does not end a line with 「（」', 'Never insert U+000B, U+200B',
+            'break before 「修正草案對照表」',
+            '(page width − side margins − first-line characters × 20 pt − 10 pt) ÷ 2',
+            'Do not abbreviate the name, shrink the font or insert a line-break character',
+            'inherit the style at the insertion point',
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, block)
+
+        guide = (ROOT / 'docs/google-docs-workflow.md').read_text()
+        self.assertIn('每側為 32.64 pt', guide)
+        self.assertAlmostEqual((595.28 - 2 * 80 - 18 * 20 - 10) / 2, 32.64)
+
+        for skill in SKILLS:
+            text = (ROOT / f'skills/{skill}/SKILL.md').read_text()
+            with self.subTest(skill=skill):
+                # The superseded first-line indent must not survive beside the hanging indent.
+                self.assertNotIn('indentStart + 28 pt', text)
+                self.assertNotIn('two characters farther right', text)
+                self.assertNotIn('\u200b', text)
+                self.assertNotIn('\x0b', text)
 
     def test_template_drafting_requires_precise_styles_and_safe_resume(self):
         text = (ROOT / 'skills/amendment-drafting/SKILL.md').read_text()
