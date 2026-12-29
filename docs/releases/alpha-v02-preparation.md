@@ -1,14 +1,38 @@
-# v0.2.0-alpha.2 發布準備紀錄
+# v0.2 Alpha 發布準備紀錄
+
+## v0.2.0-alpha.3（2026-12-30）
+
+**狀態：** 準備中。Tag 與 Release 都不存在，Latest 為 v0.1.4。發布須由維護者另行授權。
+
+**納入內容：**
+
+- [PR #35](https://github.com/Clock1025/sa-legal-skills/pull/35)：標楷體列印、凸排、長標題與改號底線。已合併。
+- [PR #36](https://github.com/Clock1025/sa-legal-skills/pull/36)：母版副本實測後補上的表頭重複、短列跨頁與說明欄縮排。
+- 本準備 PR：發布流程、版本說明、測試與試用入口。不修改 Skill。
+
+**與 alpha.2 的差別：** 流程的來源檢查、封裝驗證與防止覆寫都保留。測試改為從 `prepare_alpha.py` 讀取版本，核對 workflow、版本說明、標題與入口文件是否一致。試用入口由固定 commit 改為固定 Tag。
+
+**發布前要做的事：**
+
+1. 維護者確認 PR #36 與本 PR 可以合併。
+2. 合併後核對 `develop-0.2` 的最新 commit 與 CI。
+3. 以該 commit 執行 `prepare_alpha.py`，核對附件與 SHA-256。
+4. 維護者完成母版副本的視覺驗收；若已完成，更新版本說明的驗證範圍。
+5. 取得發布授權後，才建立並推送 `v0.2.0-alpha.3` Tag，再檢查 Actions、Pre-release 標記與 Latest。
+
+## v0.2.0-alpha.2（2026-10-16）
+
+> 以下是發布前的準備紀錄。該版已於 2026-10-19 發布，附件與 Pre-release 標記由流程自動完成。
 
 2026-10-16 核對：PR #33 已合併；develop-0.2 實際 HEAD 為 b52851e741052c1da009cb23068df73100b146b2，與使用者提供的 merge commit 一致。Alpha.2 Tag／Release 尚不存在；Latest 為 v0.1.4，正式 Tag 指向 6aa5c775d8ea011ea4b2380ef467591a6966070a。
 
-本準備 PR 加入獨立 Alpha workflow、來源 gate／附件產生腳本及測試、繁中 notes 和發布前後皆成立的 START-HERE 發布狀態說明。三份核心 Skill 不變。完整操作與預設不發布行為見 [CI/CD](../ci-cd.md#v020-alpha2-專用流程發布準備)。
+本準備 PR 加入獨立 Alpha workflow、來源 gate／附件產生腳本及測試、繁中 notes 和發布前後皆成立的 START-HERE 發布狀態說明。三份核心 Skill 不變。完整操作與預設不發布行為見 [CI/CD](../ci-cd.md#v02-alpha-專用流程)。
 
 待使用者審查：流程的 PR 僅準備、日後精確 Alpha Tag push 才發布的條件及另行授權；準備 PR 不自行合併。PR 整合後須再次核對 develop-0.2 HEAD，選最終來源 SHA、重建並審查附件／SHA256SUMS.txt，再決定實際發布。現在對 b52851e 產生的候選只證明目前已整合內容可封裝，不是尚未合併的準備 PR 已成為發布來源；入口修正整合後 ZIP hash 會改變。
 
 Google Docs 人工回報依 PR #33 及驗收索引記錄，未在本機重做；真正跨對話恢復、多人競爭、長篇全部頁面／不同裝置字型及跨模型表現尚未完整驗證，限封閉 Alpha。完整 Tag／Release 寫入流程尚未實測。
 
-## 記憶庫待寫回摘要
+### 記憶庫待寫回摘要
 
 本環境沒有 Google Drive 讀寫工具，無法讀取或更新「學聯會 AI 專案記憶庫｜三 Repo 共用」。以下是供授權環境寫回的交接摘要，並非宣稱記憶庫已更新：
 
@@ -18,7 +42,7 @@ Google Docs 人工回報依 PR #33 及驗收索引記錄，未在本機重做；
 - 本次 PR 連結、commit、附件 hash 與實際測試／CI 結果以對應 GitHub 準備 PR 紀錄為準；讀取／寫回記憶庫仍待有權限的環境完成。
 
 
-## 本地驗證結果
+### 本地驗證結果
 
 - 目前已整合的 b52851e：於獨立乾淨 checkout 透過新腳本成功跑完 Validator 與既有 121 tests，產出五檔 ZIP、SHA256SUMS.txt、SOURCE_COMMIT.txt、候選 notes；sha256sum --check 成功。此來源 ZIP hash 為 `e1681ea77d907d62784a00e7c39350c43eddf6dd577a6e70acbb68f9e60398f5`。
 - 發布準備工作樹：Validator、全部 127 tests（原 121 加 6 個發布來源／觸發條件測試）及 diff check 通過；工作流程 YAML、各 shell step 的 bash -n 檢查通過。Alpha 不改既有 Beta／Stable workflow 或核心 Skill。

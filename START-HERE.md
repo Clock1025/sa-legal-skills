@@ -4,15 +4,15 @@
 
 ## 封閉 Alpha 試用：先從這裡開始
 
-你收到 v0.2.0-alpha.2 試用邀請時，請使用下方固定版本；不需要會 Git 或看開發流程。**這份入口文件不代表已發布**；是否已有 Alpha.2 Tag／Release，請核對 [Alpha.2 發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.2)（準備階段可能尚不存在）。試用的是 [PR #33](https://github.com/Clock1025/sa-legal-skills/pull/33) 已驗證的 Skill，固定版本為 `c07803e57d70ead05d9b5bdc5fdbf86e05ad1fb2`。這不是已發布的正式版，請勿改用專案首頁的 main 或「最新正式 Release」附件。
+你收到 v0.2.0-alpha.3 試用邀請時，請使用下方固定版本；不需要會 Git 或看開發流程。**這份入口文件不代表已發布**；是否已發布請核對 [Alpha.3 發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.3)，發布前下方連結無法開啟。這不是正式版，請勿改用專案首頁的 main 或「最新正式 Release」附件。
 
 | 這次想做什麼 | 點這裡取得固定版本 Skill |
 | --- | --- |
-| 試做 Google Docs 修法草案 | [amendment-drafting：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/c07803e57d70ead05d9b5bdc5fdbf86e05ad1fb2/skills/amendment-drafting/SKILL.md) |
-| 核對現行規定或程序 | [regulation-review：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/c07803e57d70ead05d9b5bdc5fdbf86e05ad1fb2/skills/regulation-review/SKILL.md) |
-| 規劃整體改革、整理待決事項 | [large-scale-reform：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/c07803e57d70ead05d9b5bdc5fdbf86e05ad1fb2/skills/large-scale-reform/SKILL.md) |
+| 試做 Google Docs 修法草案 | [amendment-drafting：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.3/skills/amendment-drafting/SKILL.md) |
+| 核對現行規定或程序 | [regulation-review：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.3/skills/regulation-review/SKILL.md) |
+| 規劃整體改革、整理待決事項 | [large-scale-reform：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.3/skills/large-scale-reform/SKILL.md) |
 
-只需取得這次要用的一份：把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。下方唯一提示詞已指定同一固定版本；讀完 Skill 才提供案件資料。Google Docs 第一次操作可照[新手操作卡](docs/first-time-user.md#google-docs-首次試用操作卡)逐步進行。若你只拿到 ZIP 而沒有 docs，可在線看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/feature/v0.2-google-docs-template/docs/first-time-user.md#google-docs-首次試用操作卡)；指引可更新，試用 Skill 仍固定為上述版本。
+只需取得這次要用的一份：把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。下方唯一提示詞已指定同一固定版本；讀完 Skill 才提供案件資料。Google Docs 第一次操作可照[新手操作卡](docs/first-time-user.md#google-docs-首次試用操作卡)逐步進行。若你只拿到 ZIP 而沒有 docs，可在線看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.3/docs/first-time-user.md#google-docs-首次試用操作卡)。
 
 ## 選擇 Skill
 
@@ -22,7 +22,7 @@
 
 目前只是檢查現行制度時，即使涉及整套規章或未來可能修法，也先選 `regulation-review`；不要只因範圍大就選 `large-scale-reform`。
 
-## 文件模式（v0.2.0-alpha.2 開發中）
+## 文件模式（v0.2.0-alpha.3）
 
 Google Docs 優先，DOCX 完整保留。讀完本次 Skill 後，AI 應依實際工具及文件權限確認能否安全操作 Google Docs，不能只看模型名稱。有既有文件就先讀現況並局部修改；每項已確認修改及時寫入、再讀回核對，保護人工修改。Google Docs 建立、讀取、寫入失敗、缺少權限或版本衝突無法安全解決時，停止相關操作並保留現況，回報原因、已完成部分與未確認結果；不得擅自建立替代 Google Docs、DOCX 或覆蓋其他文件。只有使用者明確選擇 DOCX 時，才使用完整、獨立的 DOCX 流程。這不改變下方完整讀取 Skill 與政策確認的前置要求。
 
@@ -32,8 +32,8 @@ Google Docs 優先，DOCX 完整保留。讀完本次 Skill 後，AI 應依實�
 
 ```text
 請用一般學生看得懂的文字帶我開始。
-Skill 來源：https://github.com/Clock1025/sa-legal-skills/tree/c07803e57d70ead05d9b5bdc5fdbf86e05ad1fb2
-本次是 v0.2.0-alpha.2 封閉試用；發布狀態以 Alpha.2 發布頁為準，不能只憑本提示詞認定已發布。請從上述固定版本讀取所選 Skill，不要改用 main 或最新正式 Release。
+Skill 來源：https://github.com/Clock1025/sa-legal-skills/tree/v0.2.0-alpha.3
+本次是 v0.2.0-alpha.3 封閉試用；發布狀態以 Alpha.3 發布頁為準，不能只憑本提示詞認定已發布。請從上述固定版本讀取所選 Skill，不要改用 main 或最新正式 Release。
 
 根據我現在要做的事選擇本次 Skill：如果目前主要是檢查現行規定，即使涉及整套規章、未來可能大改或想法尚未整理，也先選 regulation-review；只有現在要規劃整體改革、協調多個制度或追蹤大量待決事項，才選 large-scale-reform；制度方向大致確定並要寫正式修正條文、修正總說明或對照表時，才選 amendment-drafting。
 
@@ -54,4 +54,4 @@ Skill 來源：https://github.com/Clock1025/sa-legal-skills/tree/c07803e57d70ead
 
 請接著簡述要處理的問題；待 AI 完整讀取 Skill 後，再依其要求上傳相關正式文件。不同 AI 模型對長文件、規則遵循及 DOCX 產生或格式驗證的能力可能不同；請核對輸出內容與正式來源。實際使用前，請另參閱 README 的「使用限制與免責聲明」。使用本專案不需要 GitHub Codespaces。
 
-需要更多操作說明，可在線閱讀[新手引導](https://github.com/Clock1025/sa-legal-skills/blob/feature/v0.2-google-docs-template/docs/first-time-user.md)與[平台指南](https://github.com/Clock1025/sa-legal-skills/tree/c07803e57d70ead05d9b5bdc5fdbf86e05ad1fb2/docs/platforms)。平台指南含歷史紀錄，封閉 Alpha 的 Skill 來源仍以上方固定版本為準，不使用其中 main 的 Skill 連結。這些指南未包含在 ZIP 中；上面的步驟已可獨立使用。
+需要更多操作說明，可在線閱讀[新手引導](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.3/docs/first-time-user.md)與[平台指南](https://github.com/Clock1025/sa-legal-skills/tree/v0.2.0-alpha.3/docs/platforms)。平台指南含歷史紀錄，封閉 Alpha 的 Skill 來源仍以上方固定版本為準，不使用其中 main 的 Skill 連結。這些指南未包含在 ZIP 中；上面的步驟已可獨立使用。
