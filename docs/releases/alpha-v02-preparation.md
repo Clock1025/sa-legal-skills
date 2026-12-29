@@ -2,7 +2,7 @@
 
 ## v0.2.0-alpha.3（2026-12-30）
 
-**狀態：** 準備中。Tag 與 Release 都不存在，Latest 為 v0.1.4。發布須由維護者另行授權。
+**狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。維護者收到母版副本的畫面後，同日同意合併與發布，並請協作者評估；協作者確認後執行。維護者沒有逐項做視覺驗收，所以版本說明仍列為尚未完成。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.3)為準。
 
 **納入內容：**
 
@@ -12,13 +12,13 @@
 
 **與 alpha.2 的差別：** 流程的來源檢查、封裝驗證與防止覆寫都保留。測試改為從 `prepare_alpha.py` 讀取版本，核對 workflow、版本說明、標題與入口文件是否一致。試用入口由固定 commit 改為固定 Tag。
 
-**發布前要做的事：**
+**發布步驟：**
 
-1. 維護者確認 PR #36 與本 PR 可以合併。
-2. 合併後核對 `develop-0.2` 的最新 commit 與 CI。
+1. 合併 PR #36，再合併本 PR。
+2. 核對 `develop-0.2` 的最新 commit 與 CI。
 3. 以該 commit 執行 `prepare_alpha.py`，核對附件與 SHA-256。
-4. 維護者完成母版副本的視覺驗收；若已完成，更新版本說明的驗證範圍。
-5. 取得發布授權後，才建立並推送 `v0.2.0-alpha.3` Tag，再檢查 Actions、Pre-release 標記與 Latest。
+4. 對該 commit 建立並推送 `v0.2.0-alpha.3` Tag。沿用 alpha.2 的輕量 Tag，因為這個流程已用它實際發布過。
+5. 檢查 Actions、附件、Pre-release 標記與 Latest。
 
 ## v0.2.0-alpha.2（2026-10-16）
 

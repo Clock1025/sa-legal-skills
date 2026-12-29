@@ -124,7 +124,7 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 
 ## v0.2 Alpha 專用流程
 
-目前設定的版本是 `v0.2.0-alpha.3`，尚未發布。`v0.2.0-alpha.2` 已於 2026-10-19 依同一流程發布，prepare 與 publish 都成功，Latest 維持 v0.1.4。
+目前設定的版本是 `v0.2.0-alpha.3`，是否已發布以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.3)為準。`v0.2.0-alpha.2` 已於 2026-10-19 依同一流程發布，prepare 與 publish 都成功，Latest 維持 v0.1.4。
 
 ### 準備下一版 Alpha
 
