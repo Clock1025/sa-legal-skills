@@ -81,6 +81,13 @@ class GoogleDocsContractTests(unittest.TestCase):
             'URLs, required English identifiers', 'technical case IDs such as G06',
             'changed text only, never unchanged text or structural whitespace',
             'reported template acceptance does not verify a new copy',
+            'may share one atomic batch, ordered from the last cell to the first',
+            'clear that newline in the same batch',
+            '說明欄分點（一、二、…）：0 / 1 字（0 / 12 pt）',
+            '`pinTableHeaderRows` (`pinnedHeaderRowsCount: 1`)',
+            '`updateTableRowStyle` (`preventOverflow: true`)',
+            'let longer rows split across pages',
+            'items stored as 42 / 70 pt become 42 / 56 pt',
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, block)
@@ -94,6 +101,8 @@ class GoogleDocsContractTests(unittest.TestCase):
             'Do not deliver, or judge layout from, a Google PDF export',
             "switch only with the user's agreement", 'A font-name readback does not prove rendering',
             'Google Docs does not end a line with 「（」', 'Never insert U+000B, U+200B',
+            'lets 「，」, 「；」 and 「：」 start a line', 'native `indentEnd` to one character width',
+            'read-only `/preview` page', 'keep it separate from user visual acceptance',
             'break before 「修正草案對照表」',
             '(page width − side margins − first-line characters × 20 pt − 10 pt) ÷ 2',
             'Do not abbreviate the name, shrink the font or insert a line-break character',
