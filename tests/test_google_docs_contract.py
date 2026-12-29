@@ -90,7 +90,7 @@ class GoogleDocsContractTests(unittest.TestCase):
         block = workflow((ROOT / 'skills/amendment-drafting/SKILL.md').read_text())
         for requirement in (
             'Keep `DFKai-SB` (標楷體) on all text', 'Google Docs does not supply this font',
-            'substitutes MS-PGothic and halves the width of 「（）」', 'printing it (Ctrl+P) to PDF',
+            'substitutes MS-PGothic and halves the width of 「（）」', 'choosing 「另存為 PDF」 as the destination',
             'Do not deliver, or judge layout from, a Google PDF export',
             "switch only with the user's agreement", 'A font-name readback does not prove rendering',
             'Google Docs does not end a line with 「（」', 'Never insert U+000B, U+200B',
@@ -123,6 +123,7 @@ class GoogleDocsContractTests(unittest.TestCase):
             'one logical data row', 'more than two provisions',
             '「（本條新增）」', '「（刪除）」', 'U+3000',
             '「七」→「五」', 'not also underline 「日前」',
+            'Renumbering alone underlines only the changed numeral characters',
             'UTF-16 code units', 'checkpoint only after readback',
             'do not duplicate rows or create another copy',
             'requiredRevisionId', 'targetRevisionId',
