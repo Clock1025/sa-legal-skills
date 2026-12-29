@@ -1,6 +1,8 @@
 """Source gate tests using local Git fixtures; no GitHub writes or release tags."""
 import importlib.util
+import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -50,13 +52,31 @@ class AlphaSourceTests(unittest.TestCase):
     def test_workflow_only_publishes_explicit_alpha_tag_as_non_latest(self):
         workflow = (ROOT / '.github/workflows/alpha-v02.yml').read_text()
         self.assertIn('branches: [develop-0.2]', workflow)
-        self.assertIn("tags: ['v0.2.0-alpha.2']", workflow)
+        self.assertIn(f"tags: ['{alpha.TAG}']", workflow)
+        # One explicit version everywhere: a leftover older tag must fail here.
+        self.assertEqual(set(re.findall(r'v0\.2\.0-alpha\.\d+', workflow)), {alpha.TAG})
+        self.assertIn(f'RELEASE_TAG: {alpha.TAG}', workflow)
         self.assertIn("if: github.event_name == 'push'", workflow)
-        self.assertIn("github.ref == 'refs/tags/v0.2.0-alpha.2'", workflow)
+        self.assertIn(f"github.ref == 'refs/tags/{alpha.TAG}'", workflow)
         self.assertIn('--draft --prerelease --latest=false', workflow)
         self.assertIn('--draft=false --prerelease --latest=false', workflow)
         self.assertNotIn('--method POST', workflow)  # Workflow never creates tags.
         self.assertNotIn('--clobber', workflow)
+
+    def test_current_alpha_has_notes_title_and_matching_entry_pages(self):
+        notes = ROOT / 'docs/releases'
+        title = json.loads((notes / 'titles.json').read_text())[alpha.TAG]
+        self.assertTrue((notes / f'{alpha.TAG}.md').is_file())
+        self.assertIn(f"--title '{title}'", (ROOT / '.github/workflows/alpha-v02.yml').read_text())
+        entry = (ROOT / 'START-HERE.md').read_text()
+        for skill in ('amendment-drafting', 'regulation-review', 'large-scale-reform'):
+            self.assertIn(f'/blob/{alpha.TAG}/skills/{skill}/SKILL.md', entry)
+        self.assertIn(f'/tree/{alpha.TAG}\n', entry)  # Source line of the canonical prompt.
+        for page in ('START-HERE.md', 'docs/first-time-user.md'):
+            text = (ROOT / page).read_text()
+            with self.subTest(page=page):
+                self.assertEqual(set(re.findall(r'v0\.2\.0-alpha\.\d+', text)), {alpha.TAG})
+                self.assertNotRegex(text, r'/(?:blob|tree)/(?:[0-9a-f]{7,40}|feature|develop|main)\b')
 
     def test_modified_source_rejected(self):
         (self.root / 'unreviewed.txt').write_text('unreviewed')
