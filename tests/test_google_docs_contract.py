@@ -59,7 +59,7 @@ class GoogleDocsContractTests(unittest.TestCase):
             'read → conditionally write using the fresh revision → read back',
             'first-page title 「學生議會關係文書」 24 pt', 'proposal fields 14 pt',
             '20 pt with a native page break', 'table header/body 12 pt',
-            '139.5 pt each', '`Iansui` (芫荽) specified throughout the working copy', 'A4 portrait',
+            '139.5 pt each', '`DFKai-SB`', 'A4 portrait',
             'including every 說明 item', 'after all proposal text (not necessarily page two)',
             'without shrinking its 14 pt font',
             '第一項（條號所在段落）：0 / 1 字（0 / 12 pt）',
@@ -89,8 +89,10 @@ class GoogleDocsContractTests(unittest.TestCase):
         # Wording contract only; measurements are in docs/development/google-docs-typography.md.
         block = workflow((ROOT / 'skills/amendment-drafting/SKILL.md').read_text())
         for requirement in (
-            'Google Docs has no 標楷體', 'substitutes MS-PGothic', 'replacing leftover `DFKai-SB`',
-            'Use `Noto Serif TC`', 'for 標楷體, keep `DFKai-SB`', 'Avoid `LXGW WenKai TC`', 'A font-name readback does not prove rendering',
+            'Keep `DFKai-SB` (標楷體) on all text', 'Google Docs does not supply this font',
+            'substitutes MS-PGothic and halves the width of 「（）」', 'printing it (Ctrl+P) to PDF',
+            'Do not deliver, or judge layout from, a Google PDF export',
+            "switch only with the user's agreement", 'A font-name readback does not prove rendering',
             'Google Docs does not end a line with 「（」', 'Never insert U+000B, U+200B',
             'break before 「修正草案對照表」',
             '(page width − side margins − first-line characters × 20 pt − 10 pt) ÷ 2',
