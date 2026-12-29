@@ -14,9 +14,14 @@ def workflow(text):
     return text.split('## Google Docs / DOCX workflow\n', 1)[1].split('## Skill Feedback Package', 1)[0]
 
 
+def safe_editing(text):
+    """The numbered safety rules, without the layout subsections that follow them."""
+    return workflow(text).split('\n### ', 1)[0]
+
+
 class GoogleDocsContractTests(unittest.TestCase):
     def test_same_self_contained_safety_contract_in_all_three_skills(self):
-        blocks = [workflow((ROOT / 'skills' / skill / 'SKILL.md').read_text()) for skill in SKILLS]
+        blocks = [safe_editing((ROOT / 'skills' / skill / 'SKILL.md').read_text()) for skill in SKILLS]
         self.assertEqual(blocks, [blocks[0]] * 3)
         # Deliberate contract assertions, not a simulation of integration success.
         for requirement in (
@@ -47,6 +52,27 @@ class GoogleDocsContractTests(unittest.TestCase):
             for skill in SKILLS:
                 with self.subTest(skill=skill, removed_rule=removed_rule):
                     self.assertNotIn(removed_rule, (ROOT / f'skills/{skill}/SKILL.md').read_text())
+
+    def test_only_the_drafting_skill_carries_template_and_layout_rules(self):
+        # Review and reform must hand formal proposals over instead of carrying unused rules.
+        layouts = []
+        for skill in ('regulation-review', 'large-scale-reform'):
+            block = workflow((ROOT / f'skills/{skill}/SKILL.md').read_text())
+            layouts.append(block.split('\n### ', 1)[1])
+            for requirement in (
+                'fully read `amendment-drafting` first', 'keep it read-only',
+                'never put its ID, URL or contents into a public repository',
+                'Quote legal sources exactly', 'Never insert invisible characters',
+                'choosing 「另存為 PDF」',
+            ):
+                with self.subTest(skill=skill, requirement=requirement):
+                    self.assertIn(requirement, block)
+            for drafting_only in ('139.5 pt', '`indentFirstLine`', 'pinTableHeaderRows', '「學生議會關係文書」'):
+                with self.subTest(skill=skill, drafting_only=drafting_only):
+                    self.assertNotIn(drafting_only, block)
+        self.assertEqual(layouts[0], layouts[1])
+        description = (ROOT / 'skills/amendment-drafting/SKILL.md').read_text().split('---\n', 2)[1]
+        self.assertIn('Google Docs', description)
 
     def test_template_minimum_contract_is_available_without_guides(self):
         # Core equality is checked above; these are static requirements, not API calls.

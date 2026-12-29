@@ -1,6 +1,6 @@
 ---
 name: amendment-drafting
-description: Turn a sufficiently settled student association or student self-governance policy direction into formal legislative drafting materials. Use for drafting new provisions, amending provisions, deleting provisions, preparing amendment reasons and proposal documents, an amendment comparison table, a proposal email draft, or editable DOCX content. Do not use to decide unresolved policy choices or to manage a whole-charter reform project.
+description: Turn a sufficiently settled student association or student self-governance policy direction into formal legislative drafting materials. Use for drafting new provisions, amending provisions, deleting provisions, preparing amendment reasons and proposal documents, an amendment comparison table, a Google Docs proposal filled from the user's template, a proposal email draft, or editable DOCX content. Do not use to decide unresolved policy choices or to manage a whole-charter reform project.
 ---
 
 # Amendment Drafting
