@@ -19,4 +19,4 @@
 
 ## v0.2 Alpha 發布準備
 
-[v0.2.0-alpha.3 版本說明](v0.2.0-alpha.3.md)是否已發布，以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.3)為準。準備過程見[準備紀錄](alpha-v02-preparation.md)，操作方式見[專用流程](../ci-cd.md#v02-alpha-專用流程)。[v0.2.0-alpha.2](v0.2.0-alpha.2.md) 已於 2026-10-19 發布。
+[v0.2.0-alpha.4 版本說明](v0.2.0-alpha.4.md)是否已發布，以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.4)為準。準備過程見[準備紀錄](alpha-v02-preparation.md)，操作方式見[專用流程](../ci-cd.md#v02-alpha-專用流程)。[v0.2.0-alpha.2](v0.2.0-alpha.2.md) 與 [v0.2.0-alpha.3](v0.2.0-alpha.3.md) 已分別於 2026-10-19 及 2026-12-30 發布。

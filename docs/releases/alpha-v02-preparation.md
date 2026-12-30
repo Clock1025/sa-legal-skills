@@ -1,6 +1,28 @@
 # v0.2 Alpha 發布準備紀錄
 
+## v0.2.0-alpha.4（2026-12-30）
+
+**狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。維護者已同意先發布本版，再開始開發 Word 模式。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.4)為準。
+
+**納入內容：**
+
+- [PR #38](https://github.com/Clock1025/sa-legal-skills/pull/38)：精簡三份 Skill，母版與排版規則只留在 `amendment-drafting`，並讓對照表各列都可跨頁。已合併。
+- [PR #39](https://github.com/Clock1025/sa-legal-skills/pull/39)：DOCX 補上款目縮排、說明凸排與長標題換行，新增文件模式規則對照。已合併。
+- 本準備 PR：發布流程、版本說明與試用入口。START-HERE 改為說明填母版一定要讀 `amendment-drafting`。不修改 Skill。
+
+**與 alpha.3 的差別：** 流程與檢查都沒有改變，只更新版本。
+
+**發布步驟：**
+
+1. 合併本 PR。
+2. 核對 `develop-0.2` 的最新 commit 與 CI。
+3. 以該 commit 執行 `prepare_alpha.py`，核對附件與 SHA-256。
+4. 由維護者對該 commit 建立並推送 `v0.2.0-alpha.4` 輕量 Tag。
+5. 檢查 Actions、附件、Pre-release 標記與 Latest。
+
 ## v0.2.0-alpha.3（2026-12-30）
+
+> 以下是發布前的準備紀錄。該版已於 2026-12-30 發布，Tag 由維護者推送到 `019ea343c0e10f50deeb7ee8bccd7978eb6cbdcf`；[發布流程](https://github.com/Clock1025/sa-legal-skills/actions/runs/52587074285)成功，附件、Pre-release 標記與 Latest 都已核對。
 
 **狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。維護者收到母版副本的畫面後，同日同意合併與發布，並請協作者評估；協作者確認後執行。維護者沒有逐項做視覺驗收，所以版本說明仍列為尚未完成。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.3)為準。
 
