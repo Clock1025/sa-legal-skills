@@ -97,6 +97,15 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertEqual(size[left], value[1])
                 self.assertEqual({'0': 0, '凸排 C': -1, '首行縮排 C': 1}[line], value[0] - value[1])
 
+    def test_underline_check_is_shared_and_its_examples_hold(self):
+        self.assertIn('take the underlined characters out of both cells. What is left must be identical', shared())
+        self.assertIn('逐段和上方的縮排表比對', mode('docx'))
+        for old, new in (('第【一】條', '第【五】條'), ('第十條', '第十【一】條'), ('十日', '十【五】日')):
+            with self.subTest(old=old, new=new):
+                self.assertEqual(*(re.sub('【.*?】', '', text) for text in (old, new)))
+        # A missed renumbering, as found in one real file, breaks the rule.
+        self.assertNotEqual(*(re.sub('【.*?】', '', text) for text in ('（三）審查', '（【四】）審查')))
+
     def test_word_rules_follow_the_recorded_trials(self):
         # Findings: https://github.com/Clock1025/sa-legal-skills/issues/41. Wording only, not a Word run.
         for clause in ('This mode is a trial version', 'The open document must be a working copy',

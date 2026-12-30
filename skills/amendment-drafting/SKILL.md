@@ -129,7 +129,7 @@ The comparison table's **現行條文** column must faithfully preserve the veri
 - 縮排、表格與底線只用原生段落設定、樣式與表格，不得用全形空白、半形空白、Tab、空白行、Markdown 或圖片模擬，也不得插入 U+000B、U+200B 等看不見的字元調整換行。清除先前由 AI 插入的縮排空白時，先核對確切位置，並保留來源原有的空白。
 - 除條號格式與上述分隔外，來源沒有的空白、Tab 或其他字元，不得為排版自行新增。工具無法同時維持版面與原文時，保留原文並揭露版面限制。
 - 每一條文的「修正條文｜現行條文｜說明」保留在同一邏輯列。表頭每頁重複，長短列都可跨頁。不得為了版面截斷、拆開、重複或改寫法律文字，不得固定列高或縮小字型，也不得到處強制換頁。兩欄長短不同而留下的空白是正常的，不得塞入別條或重複原文補滿。
-- 對照表標題一行放不下時，保留完整法規名稱與字級，並在「修正草案對照表」之前換行：置中段落的左、右縮排各設為（版面可用寬度 − 第一行字數 × 標題字級 − 10 pt）÷ 2，首行不另外縮排。版面可用寬度是紙張寬度減去左右邊界，不是表格寬度。名稱本身超過一行時，在詞語交界處換行，第一行不短於其餘各行。不得縮寫名稱、縮小字級或插入換行字元。
+- 對照表標題一行放不下時，保留完整法規名稱與字級，並在「修正草案對照表」之前換行：置中段落的左、右縮排各設為（版面可用寬度 − 第一行字數 × 標題字級 − 10 pt）÷ 2，首行不另外縮排。版面可用寬度是紙張寬度減去左右邊界，不是表格寬度。名稱本身超過一行時，在詞語交界處換行，第一行不短於其餘各行。不得縮寫名稱、縮小字級、插入換行字元或把標題拆成兩個段落。
 
 ## Filling a proposal template
 
@@ -164,6 +164,8 @@ These rules apply to every document mode. Use native underline formatting, not u
 If adding or deleting a 項, 款, or 目 changes later numbering, distinguish pure sequential renumbering from substantive textual change. Mark differences by actual text additions and deletions: do not mark otherwise unchanged text as substantively amended merely because a preceding paragraph, subparagraph, or item caused its number to shift. Check and update cross-references to affected locations where necessary, and identify consequential reference amendments separately.
 
 Before delivery, compare each table row against the verified source and final draft. Confirm that each underlined span corresponds to a real addition, deletion, or replacement and that no unchanged text is underlined.
+
+Then check the finished document, by program where possible: in every row with text in both columns, take the underlined characters out of both cells. What is left must be identical; any difference is a missing underline or an unintended change. Also narrow each underlined pair to the characters that changed: 「十日」→「十五日」 underlines only 「五」, and nothing in 現行條文.
 
 ## Reasons and language
 
