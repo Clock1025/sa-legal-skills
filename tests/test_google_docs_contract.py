@@ -14,9 +14,26 @@ def workflow(text):
     return text.split('## Google Docs / DOCX workflow\n', 1)[1].split('## Skill Feedback Package', 1)[0]
 
 
+def safe_editing(text):
+    """The numbered safety rules, without the layout subsections that follow them."""
+    return workflow(text).split('\n### ', 1)[0].strip()
+
+
+def drafting():
+    return (ROOT / 'skills/amendment-drafting/SKILL.md').read_text()
+
+
+def template_rules():
+    return drafting().split('## Google Docs template proposal production\n', 1)[1].split('## Drafting deliverables', 1)[0]
+
+
+def markup_rules():
+    return drafting().split('## Comparison table markup\n', 1)[1].split('## Reasons and language', 1)[0]
+
+
 class GoogleDocsContractTests(unittest.TestCase):
     def test_same_self_contained_safety_contract_in_all_three_skills(self):
-        blocks = [workflow((ROOT / 'skills' / skill / 'SKILL.md').read_text()) for skill in SKILLS]
+        blocks = [safe_editing((ROOT / 'skills' / skill / 'SKILL.md').read_text()) for skill in SKILLS]
         self.assertEqual(blocks, [blocks[0]] * 3)
         # Deliberate contract assertions, not a simulation of integration success.
         for requirement in (
@@ -48,68 +65,89 @@ class GoogleDocsContractTests(unittest.TestCase):
                 with self.subTest(skill=skill, removed_rule=removed_rule):
                     self.assertNotIn(removed_rule, (ROOT / f'skills/{skill}/SKILL.md').read_text())
 
+    def test_only_the_drafting_skill_carries_template_and_layout_rules(self):
+        # Review and reform must hand formal proposals over instead of carrying unused rules.
+        layouts = []
+        for skill in ('regulation-review', 'large-scale-reform'):
+            block = workflow((ROOT / f'skills/{skill}/SKILL.md').read_text())
+            layouts.append(block.split('\n### ', 1)[1])
+            for requirement in (
+                'fully read `amendment-drafting` first', 'keep it read-only',
+                'never put its ID, URL or contents into a public repository',
+                'Quote legal sources exactly', 'Never insert invisible characters',
+                'choosing 「另存為 PDF」',
+            ):
+                with self.subTest(skill=skill, requirement=requirement):
+                    self.assertIn(requirement, block)
+            for drafting_only in ('139.5 pt', '`indentFirstLine`', 'pinTableHeaderRows', '「學生議會關係文書」'):
+                with self.subTest(skill=skill, drafting_only=drafting_only):
+                    self.assertNotIn(drafting_only, block)
+        self.assertEqual(layouts[0], layouts[1])
+        description = drafting().split('---\n', 2)[1]
+        self.assertIn('Google Docs', description)
+
     def test_template_minimum_contract_is_available_without_guides(self):
         # Core equality is checked above; these are static requirements, not API calls.
-        block = workflow((ROOT / 'skills/amendment-drafting/SKILL.md').read_text())
+        section = template_rules()
         for requirement in (
-            'never hardcode private template IDs, URLs or contents',
+            'Never hardcode private template IDs, URLs or contents',
             'If the template is missing, ask for it', 'keep the template read-only',
             'destination differs from the template before any write',
-            'Resume the verified working copy', 'extend native rows beyond',
-            'read → conditionally write using the fresh revision → read back',
-            'first-page title 「學生議會關係文書」 24 pt', 'proposal fields 14 pt',
-            '20 pt with a native page break', 'table header/body 12 pt',
-            '139.5 pt each', '`DFKai-SB`', 'A4 portrait',
-            'including every 說明 item', 'after all proposal text (not necessarily page two)',
-            'without shrinking its 14 pt font',
-            '第一項（條號所在段落）：0 / 1 字（0 / 12 pt）',
-            '第二項及後續無編號項：2 / 1 字（24 / 12 pt）',
-            '款：1 / 2 字（12 / 24 pt）', '目：2 / 3 字（24 / 36 pt）',
-            'A physical line wrap does not create a new 項',
-            '`indentFirstLine` and `indentStart`',
-            'keepLinesTogether=true', 'short 項／款／目 that reasonably fit one page',
-            'Apply selectively only when it does not cause large blank areas',
-            'long paragraphs that require natural cross-page flow',
-            'hanging indent of one character',
-            '`indentFirstLine = 0 pt` and `indentStart = 14 pt`',
-            'add the base to both values', '28 / 42 pt for a 28 pt base',
-            'Do not simulate indentation with full-width spaces',
-            'only to the 14 pt proposal body, never to 12 pt comparison-table cells',
-            'fictional test display numbers use full-width digits',
-            '「測試０１」', '「跨頁測試文字０４」',
-            'Preserve authoritative legal source text and quotations exactly',
-            'URLs, required English identifiers', 'technical case IDs such as G06',
-            'changed text only, never unchanged text or structural whitespace',
-            'reported template acceptance does not verify a new copy',
+            'Resume the verified working copy',
+            'Every write, including row and style changes, follows the Google Docs workflow above',
+            'insert native rows when there are more than two provisions',
             'may share one atomic batch, ordered from the last cell to the first',
-            'clear that newline in the same batch',
-            '說明欄分點（一、二、…）：0 / 1 字（0 / 12 pt）',
+            'inherit the style at the insertion point', 'including every 說明 item',
+            'never with Markdown, images, spaces, U+3000 or Tabs',
+            'never truncate, split or duplicate legal text to fit a page',
+            '| Page | A4 portrait |', '| Font | `DFKai-SB` (標楷體) on all text',
+            '| First-page title 「學生議會關係文書」 | 24 pt |',
+            '| 案由／說明／提案人 | 14 pt; long text flows across pages without shrinking |',
+            '20 pt, with a native page break after all proposal text (not necessarily page two)',
+            'header and body 12 pt; three equal fixed columns of 139.5 pt each',
+            'Set native `indentFirstLine` and `indentStart`',
+            '| 提案「說明」各點（14 pt） | 0 / 1 | 0 / 14 |',
+            '| 第一項（條號所在段落） | 0 / 1 | 0 / 12 |',
+            '| 第二項及後續無編號項 | 2 / 1 | 24 / 12 |',
+            '| 款 | 1 / 2 | 12 / 24 |', '| 目 | 2 / 3 | 24 / 36 |',
+            '| 說明欄分點（一、二、…） | 0 / 1 | 0 / 12 |',
+            'Add that base to both values', 'items stored as 42 / 70 pt become 42 / 56 pt',
+            'The other rows apply to 12 pt table cells',
+            'A physical line wrap does not create a new 項', '款 and 目 are separate paragraphs but not 項',
             '`pinTableHeaderRows` (`pinnedHeaderRowsCount: 1`)',
-            '`updateTableRowStyle` (`preventOverflow: true`)',
-            'let longer rows split across pages',
-            'items stored as 42 / 70 pt become 42 / 56 pt',
+            'Let every row, short or long, continue onto the next page', 'leave `preventOverflow` off',
+            '`keepLinesTogether=true`', 'only where it leaves no large blank area',
+            'Never fix pagination by truncating text',
+            'Earlier acceptance of the template does not verify a new copy, model or platform',
         ):
             with self.subTest(requirement=requirement):
-                self.assertIn(requirement, block)
+                self.assertIn(requirement, section)
+        # Keeping rows whole left large blank areas in the reviewed output.
+        self.assertNotIn('preventOverflow: true', drafting())
+        # Stated once, so two copies of a value cannot drift apart.
+        for value in ('139.5 pt', '42 / 56 pt', 'pinTableHeaderRows', '「七」→「五」', 'UTF-16'):
+            with self.subTest(stated_once=value):
+                self.assertEqual(drafting().count(value), 1)
+        self.assertIn('虛構測試文件的展示編號使用全形數字，例如「測試０１」', drafting())
+        self.assertIn('現行條文欄及直接引文應忠實保留原文', drafting())
 
     def test_typography_rules_follow_measured_google_docs_behavior(self):
         # Wording contract only; measurements are in docs/development/google-docs-typography.md.
-        block = workflow((ROOT / 'skills/amendment-drafting/SKILL.md').read_text())
+        section = template_rules()
         for requirement in (
-            'Keep `DFKai-SB` (標楷體) on all text', 'Google Docs does not supply this font',
-            'substitutes MS-PGothic and halves the width of 「（）」', 'choosing 「另存為 PDF」 as the destination',
+            'Google Docs does not supply 標楷體',
+            'substitutes MS-PGothic and halves the width of 「（）」', 'choose 「另存為 PDF」 as the destination',
             'Do not deliver, or judge layout from, a Google PDF export',
             "switch only with the user's agreement", 'A font-name readback does not prove rendering',
             'Google Docs does not end a line with 「（」', 'Never insert U+000B, U+200B',
             'lets 「，」, 「；」 and 「：」 start a line', 'native `indentEnd` to one character width',
-            'read-only `/preview` page', 'keep it separate from user visual acceptance',
+            'read-only `/preview` page', 'rendering, user visual acceptance and cross-platform fonts separately',
             'break before 「修正草案對照表」',
             '(page width − side margins − first-line characters × 20 pt − 10 pt) ÷ 2',
             'Do not abbreviate the name, shrink the font or insert a line-break character',
-            'inherit the style at the insertion point',
         ):
             with self.subTest(requirement=requirement):
-                self.assertIn(requirement, block)
+                self.assertIn(requirement, section)
 
         guide = (ROOT / 'docs/google-docs-workflow.md').read_text()
         self.assertIn('每側為 32.64 pt', guide)
@@ -125,22 +163,26 @@ class GoogleDocsContractTests(unittest.TestCase):
                 self.assertNotIn('\x0b', text)
 
     def test_template_drafting_requires_precise_styles_and_safe_resume(self):
-        text = (ROOT / 'skills/amendment-drafting/SKILL.md').read_text()
-        section = text.split('## Google Docs template proposal production', 1)[1].split('## Drafting deliverables', 1)[0]
+        section = template_rules()
         for requirement in (
-            'one instrument per formal proposal', 'Do not invent the proposer',
-            'one logical data row', 'more than two provisions',
-            '「（本條新增）」', '「（刪除）」', 'U+3000',
-            '「七」→「五」', 'not also underline 「日前」',
-            'Renumbering alone underlines only the changed numeral characters',
+            'one instrument per formal proposal', 'Do not invent the proposer', 'one logical data row',
+            'must not also underline 「日前」', 'clear that newline in the same batch',
+            "do not call the first attempt PASS or clear collaborators' formatting",
             'UTF-16 code units', 'checkpoint only after readback',
             'do not duplicate rows or create another copy',
-            'requiredRevisionId', 'targetRevisionId',
-            'no placeholder/sample residue', 'actual copy',
+            'placeholder/sample residue', 'actual copy',
             'GOOGLE DOCS LIVE OPERATIONS: NOT TESTED', 'VISUAL QA: NOT TESTED',
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, section)
+        # Google Docs and DOCX share one set of underline rules.
+        self.assertIn('[Comparison table markup](#comparison-table-markup)', section)
+        for requirement in (
+            'These rules apply to both Google Docs and DOCX', '「（本條新增）」', '「（刪除）」', 'U+3000',
+            'Unchanged wording: do not underline it', 'underline only the numeral characters that changed',
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, markup_rules())
         # Public prompts and guides must not embed a runtime private template link/ID.
         import re
         paths = [ROOT / f'skills/{skill}/SKILL.md' for skill in SKILLS]
