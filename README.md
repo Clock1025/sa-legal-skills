@@ -10,9 +10,9 @@
 
 ## v0.2 開發方向
 
-本開發線採「Google Docs 優先、DOCX 並存」：依當前工具與文件編輯權限辨識能力，優先局部編輯既有文件，逐項寫入已確認內容，使用版本條件保護協作者修改並讀回驗證；Google Docs 操作失敗、缺少權限或版本衝突無法安全解決時，停止相關操作、保留現況並回報原因、已完成部分及不確定狀態，不自動轉成 DOCX，也不擅自建立替代文件或覆蓋其他文件。只有使用者明確選擇 DOCX 時，才使用完整、獨立的 DOCX 流程。這是 prompt-only Skill 操作規範，沒有新增 Google Docs 後端或保證任何模型已有整合能力。
+本開發線採「Google Docs 優先、DOCX 並存」：依當前工具與文件編輯權限辨識能力，優先局部編輯既有文件，逐項寫入已確認內容，使用版本條件保護協作者修改並讀回驗證；Google Docs 操作失敗、缺少權限或版本衝突無法安全解決時，停止相關操作、保留現況並回報原因、已完成部分及不確定狀態，不自動轉成 DOCX，也不擅自建立替代文件或覆蓋其他文件。只有使用者明確選擇 DOCX 時，才使用完整、獨立的 DOCX 流程。這是 prompt-only Skill 操作規範，沒有新增 Google Docs 後端或保證任何模型已有整合能力。Word 直接編輯模式還在實測，尚未放進發布包。
 
-詳見 [Google Docs 工作流程](docs/google-docs-workflow.md)及 [alpha.1 基礎紀錄](docs/development/v0.2.0-alpha.1.md)、[alpha.2 母版流程及驗證](docs/development/v0.2.0-alpha.2.md)、[alpha.3 排版及母版實測](docs/development/google-docs-typography.md)與 [文件模式規則對照](docs/development/document-modes.md)。Google Docs 穩定前採 Alpha／Beta／RC 預發布，不直接發布 Stable；v0.1.x 持續獨立改善法律規範與 DOCX，必要共用修正經審查同步。
+詳見 [Google Docs 工作流程](docs/google-docs-workflow.md)及 [alpha.1 基礎紀錄](docs/development/v0.2.0-alpha.1.md)、[alpha.2 母版流程及驗證](docs/development/v0.2.0-alpha.2.md)、[alpha.3 排版及母版實測](docs/development/google-docs-typography.md)與 [文件模式](docs/development/document-modes.md)。Google Docs 穩定前採 Alpha／Beta／RC 預發布，不直接發布 Stable；v0.1.x 持續獨立改善法律規範與 DOCX，必要共用修正經審查同步。
 
 alpha.2 起新增指定母版的授權複製、原生擴列填表、精確底線、版本條件續寫與讀回 QA 規範。母版在執行時由使用者提供，原母版唯讀不動；沒有母版／工具／權限就停止並回報。已確認版型為標楷體（指定 `DFKai-SB`）、A4 直式、提案正文 14 pt、對照表表頭／內文 12 pt、三欄各 139.5 pt。最後的 PDF 要用[瀏覽器列印](docs/google-docs-workflow.md#字型標點換行與長標題)產生，直接下載會換掉標楷體。規範與靜態測試不等於 Google Docs API 或跨裝置視覺實測通過。
 
@@ -21,7 +21,7 @@ alpha.2 起新增指定母版的授權複製、原生擴列填表、精確底線
 不需要會 Git，也不需要執行安裝程式；可依 AI 的讀取能力選擇使用方式：
 
 1. **最快：能讀取 GitHub 的 Agent。** 提供 repository URL：<https://github.com/Clock1025/sa-legal-skills>，再指定 Skill 路徑，例如 `skills/regulation-review/SKILL.md`。Agent 應先實際讀取檔案；若無法讀取 GitHub 或該檔案，必須明確告知，不得宣稱已讀取。
-2. **最通用：直接提供 `SKILL.md`。** 取得本次需要的檔案，完整貼入或上傳到 ChatGPT 或其他 AI，再提供法規文件與案件資料。
+2. **最通用：直接提供 `SKILL.md`。** 取得本次需要的檔案，完整貼入或上傳到 ChatGPT 或其他 AI，再提供法規文件與案件資料。本開發線用 `amendment-drafting` 製作正式文件時，還要一併提供使用的[模式檔](docs/development/document-modes.md#檔案分工)。
 3. **長期／進階：** Clone repository、使用 GitHub Codespaces，或依 Agent 支援方式安裝到 Skills 目錄；詳見下方進階使用方式。
 
 選擇 Skill：現行規定與合規問題用 `regulation-review`；整體制度設計及未決事項追蹤用 `large-scale-reform`；制度方向已定、要起草正式文件用 `amendment-drafting`。相關檔案見下方 Skills 說明。
@@ -32,7 +32,7 @@ alpha.2 起新增指定母版的授權複製、原生擴列填表、精確底線
 
 ## 進階使用方式
 
-三個 Skill 的核心規則都在各自的 `SKILL.md`；只要完整讀取，GitHub、附件或完整貼入方式都可使用。以下方式適合長期工作；支援安裝的 Agent 可能可自動發現 Skill，減少每次重新指定的操作。實際行為依 Agent 支援方式而定，Codespaces 不是必要條件。
+三個 Skill 的核心規則都在各自的 `SKILL.md`，製作正式文件的操作規則另在 `amendment-drafting` 的模式檔；只要完整讀取，GitHub、附件或完整貼入方式都可使用。以下方式適合長期工作；支援安裝的 Agent 可能可自動發現 Skill，減少每次重新指定的操作。實際行為依 Agent 支援方式而定，Codespaces 不是必要條件。
 
 ### 方法一：Clone repository
 
@@ -65,7 +65,7 @@ Codespaces 不是必要條件，只是方便使用 repository 的方式；也可
 ## Skills
 
 - **[`regulation-review`](skills/regulation-review/SKILL.md)**：審查現行法規、制度、程序或行為。核實適用規範與有效版本，分析位階衝突、權限、程序、法律時點及條文一致性，並依據資料說明結論與不確定之處。
-- **[`amendment-drafting`](skills/amendment-drafting/SKILL.md)**：在制度方向已確認或足以草擬時，製作修正、制定或刪除條文、案由、修正總說明、修正條文對照表、提案 Email 草稿，並在執行環境支援時產生可編輯 DOCX。
+- **[`amendment-drafting`](skills/amendment-drafting/SKILL.md)**：在制度方向已確認或足以草擬時，製作修正、制定或刪除條文、案由、修正總說明、修正條文對照表、提案 Email 草稿。正式文件的製作規則依模式分開：[Google Docs](skills/amendment-drafting/modes/google-docs.md)、[DOCX](skills/amendment-drafting/modes/docx.md)，以及實測中的 [Word](skills/amendment-drafting/modes/word.md)。
 - **[`large-scale-reform`](skills/large-scale-reform/SKILL.md)**：管理整部章程、組織法規或多個相連制度的大規模改革；整理制度架構與問題、追蹤決策狀態、保留決策紀錄、處理暫緩事項及法規連動，再將已足夠明確的部分交由 `amendment-drafting`。
 
 ## 典型組合
@@ -87,7 +87,7 @@ amendment-drafting
 
 ## DOCX 輸出
 
-使用者明確選擇 DOCX 時，以下完整流程仍適用；Google Docs 操作失敗不會自動啟動此流程。
+使用者明確選擇 DOCX 時，依[模式檔](skills/amendment-drafting/modes/docx.md)製作；Google Docs 操作失敗不會自動啟動此流程。
 
 `amendment-drafting` 在執行環境支援 DOCX 產生時，可依需求提供：
 

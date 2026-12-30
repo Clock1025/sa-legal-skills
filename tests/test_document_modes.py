@@ -1,0 +1,168 @@
+"""Document modes: status, packaging and shared numbers. Static checks, not model or Word tests."""
+import importlib.util
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('validation', ROOT / 'scripts/validate.py')
+validation = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(validation)
+MODES = ROOT / validation.MODES
+
+
+def mode(name):
+    return (MODES / f'{name}.md').read_text(encoding='utf-8')
+
+
+def shared():
+    return (ROOT / 'skills/amendment-drafting/SKILL.md').read_text(encoding='utf-8')
+
+
+def rows(text, header):
+    """Rows of the Markdown table that starts with this header line, as {first cell: other cells}."""
+    lines = text.split(header + '\n', 1)[1].splitlines()[1:]
+    table = {}
+    for line in lines:
+        if not line.startswith('|'):
+            break
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        table[cells[0]] = cells[1:]
+    return table
+
+
+def points(value):
+    return float(value.replace('pt', '').replace('−', '-').strip())
+
+
+class DocumentModeTests(unittest.TestCase):
+    def test_each_mode_has_a_status_and_starts_from_the_shared_rules(self):
+        self.assertEqual(set(validation.mode_statuses(ROOT)), {'google-docs', 'word', 'docx'})
+        validation.validate_modes(ROOT)
+        for name in validation.mode_statuses(ROOT):
+            with self.subTest(mode=name):
+                self.assertIn('Use this file with [`amendment-drafting`](../SKILL.md); read that file first.', mode(name))
+        for clause in ('For a document, choose one mode and read its file completely before any document work',
+                       'If the mode file is missing or unreadable, name it', 'stop document work',
+                       'Use another mode only when the user asks for it'):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, shared())
+
+    def test_tool_settings_stay_in_their_own_mode_file(self):
+        only = {'google-docs': ('pinTableHeaderRows', 'indentFirstLine', '139.5 pt', '`DFKai-SB`', 'UTF-16'),
+                'word': ('header row count', 'Track Changes', '「檢查文件」'),
+                'docx': ('w:tblHeader', 'w:cantSplit', 'w:eastAsia', 'python-docx')}
+        for owner, names in only.items():
+            for name in names:
+                with self.subTest(owner=owner, name=name):
+                    self.assertIn(name, mode(owner))
+                    self.assertNotIn(name, shared())
+                    for other in set(only) - {owner}:
+                        self.assertNotIn(name, mode(other))
+
+    def test_every_mode_uses_the_shared_indents(self):
+        shared_rows = rows(shared(), '| 段落 | 首行／續行 |')
+        unit = {name: tuple(int(x) for x in cells[0].split('／')) for name, cells in shared_rows.items()}
+        self.assertEqual(unit, {
+            '條號＋第一項': (0, 1), '第二項及後續無編號項': (2, 1), '款（一、二、…）': (1, 2), '目（（一）、（二）、…）': (2, 3),
+            '提案「說明」的各點（一、二、…）': (0, 1), '對照表說明欄的分點（一、二、…）': (0, 1), '沒有分點的說明欄': (0, 0)})
+        first, later, k, m, proposal, reason, plain = unit.values()
+
+        google = rows(mode('google-docs'), '| Paragraph | First line / continuation (pt) |')
+        for label, value, size in (('條號＋第一項', first, 12), ('第二項及後續無編號項', later, 12), ('款', k, 12), ('目', m, 12),
+                                   ('說明欄分點（一、二、…）', reason, 12), ('沒有分點的說明欄', plain, 12), ('提案「說明」各點（14 pt）', proposal, 14)):
+            with self.subTest(mode='google-docs', paragraph=label):
+                self.assertEqual(tuple(points(x) for x in google[label][0].split('/')), tuple(x * size for x in value))
+
+        word = rows(mode('word'), '| Paragraph | Characters (first / continuation) | Left indent | First line |')
+        for label, value, size in (('條號＋第一項（12 pt）', first, 12), ('第二項及後續無編號項（12 pt）', later, 12), ('款（12 pt）', k, 12),
+                                   ('目（12 pt）', m, 12), ('說明欄分點（12 pt）', reason, 12), ('沒有分點的說明欄', plain, 12),
+                                   ('提案「說明」各點（14 pt）', proposal, 14)):
+            with self.subTest(mode='word', paragraph=label):
+                characters, left, line = word[label]
+                self.assertEqual(tuple(int(x) for x in characters.split('/')), value)
+                self.assertEqual(points(left.replace('base +', '')), value[1] * size)
+                self.assertEqual(points(line), (value[0] - value[1]) * size)
+
+        docx = rows(mode('docx'), '| 段落 | 左縮排 | 首行 |')
+        size = {'0': 0, 'C': 1, '2C': 2, '3C': 3}
+        for label, value in (('條號＋第一項', first), ('第二項及後續無編號項', later), ('款', k), ('目', m),
+                             ('提案「說明」的各點、對照表說明欄的分點', reason), ('沒有分點的說明欄', plain)):
+            with self.subTest(mode='docx', paragraph=label):
+                left, line = docx[label]
+                self.assertEqual(size[left], value[1])
+                self.assertEqual({'0': 0, '凸排 C': -1, '首行縮排 C': 1}[line], value[0] - value[1])
+
+    def test_word_rules_follow_the_recorded_trials(self):
+        # Findings: https://github.com/Clock1025/sa-legal-skills/issues/41. Wording only, not a Word run.
+        for clause in ('This mode is still in testing', 'The open document must be a working copy',
+                       'apply them, and add no direct indents, fonts or sizes on top',
+                       'read the target paragraph again', 'Change only the characters that need to change',
+                       'never rebuild a table or replace a range that contains text you did not write',
+                       'two people changing the same sentence at the same moment cannot be blocked',
+                       'turned black borders green after rows were added',
+                       'report them as not checked', '**VISUAL QA: NOT TESTED**',
+                       '「檔案」→「另存新檔」→「PDF」', "Word stores the last editor's name"):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, mode('word'))
+
+
+class ModePackagingTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='sa-mode-test-')
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        shutil.copytree(ROOT / 'skills', self.root / 'skills')
+        for name in ('START-HERE.md', 'LICENSE', 'README.md', 'scripts/package-release.sh'):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / name, self.root / name)
+
+    def set_status(self, name, status, table=True):
+        path = self.root / validation.MODES / f'{name}.md'
+        path.write_text(re.sub(r'status: \w+', f'status: {status}', path.read_text(), count=1))
+        if table:
+            skill = self.root / 'skills/amendment-drafting/SKILL.md'
+            skill.write_text(re.sub(rf'(\(modes/{name}\.md\) \| )\w+', rf'\g<1>{status}', skill.read_text()))
+
+    def build(self, *channel):
+        result = subprocess.run(['bash', 'scripts/package-release.sh', *channel], cwd=self.root, capture_output=True, text=True)
+        if result.returncode:
+            return result.stderr
+        with ZipFile(self.root / 'sa-legal-skills.zip') as archive:
+            return {Path(name).stem for name in archive.namelist() if '/modes/' in name}
+
+    def test_status_decides_which_package_carries_a_mode(self):
+        for name, status in (('google-docs', 'accepted'), ('docx', 'prerelease'), ('word', 'testing')):
+            self.set_status(name, status)
+        self.assertEqual(self.build(), {'google-docs', 'docx'})
+        validation.validate_zip(self.root, self.root / 'sa-legal-skills.zip')
+        self.assertEqual(self.build('stable'), {'google-docs'})
+        validation.validate_zip(self.root, self.root / 'sa-legal-skills.zip', 'stable')
+        with self.assertRaisesRegex(ValueError, 'members mismatch'):
+            validation.validate_zip(self.root, self.root / 'sa-legal-skills.zip')
+
+    def test_stable_package_needs_an_accepted_mode(self):
+        for name in ('google-docs', 'docx', 'word'):
+            self.set_status(name, 'prerelease')
+        self.assertIn('no document mode may be packaged', self.build('stable'))
+        self.assertIn('unknown package channel', self.build('latest'))
+
+    def test_inconsistent_mode_records_are_rejected(self):
+        self.set_status('word', 'accepted', table=False)
+        with self.assertRaisesRegex(ValueError, 'status differs'):
+            validation.validate_modes(self.root)
+        self.set_status('word', 'finished', table=False)
+        with self.assertRaisesRegex(ValueError, 'invalid document mode header'):
+            validation.validate_modes(self.root)
+        self.assertIn('invalid document mode header', self.build())
+        (self.root / validation.MODES / 'word.md').unlink()
+        with self.assertRaisesRegex(ValueError, 'unknown document modes'):
+            validation.validate_modes(self.root)
+
+
+if __name__ == '__main__':
+    unittest.main()

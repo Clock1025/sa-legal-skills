@@ -10,7 +10,10 @@ import tempfile
 from zipfile import BadZipFile, ZipFile
 
 SKILLS = ('regulation-review', 'large-scale-reform', 'amendment-drafting')
-MEMBERS = ('START-HERE.md', 'LICENSE', *(f'skills/{s}/SKILL.md' for s in SKILLS))
+BASE_MEMBERS = ('START-HERE.md', 'LICENSE', *(f'skills/{s}/SKILL.md' for s in SKILLS))
+MODES = 'skills/amendment-drafting/modes'
+MODE_HEADER = re.compile(r'---\nmode: ([a-z-]+)\nstatus: (testing|prerelease|accepted)\n---\n')
+PACKAGED = {'prerelease': ('prerelease', 'accepted'), 'stable': ('accepted',)}
 BETA = re.compile(r'v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-beta\.(0|[1-9][0-9]*)')
 
 
@@ -19,8 +22,38 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def mode_statuses(root):
+    """Each document mode file states its own acceptance status."""
+    statuses = {}
+    for path in sorted((root / MODES).glob('*.md')):
+        header = MODE_HEADER.match(path.read_text(encoding='utf-8'))
+        require(header is not None and header.group(1) == path.stem,
+                f'invalid document mode header: {MODES}/{path.name}')
+        statuses[path.stem] = header.group(2)
+    require(bool(statuses), f'missing document mode files: {MODES}')
+    return statuses
+
+
+def members(root, channel='prerelease'):
+    """Release files: the fixed five plus the document modes that may be published."""
+    return (*BASE_MEMBERS, *(f'{MODES}/{mode}.md' for mode, status in mode_statuses(root).items()
+                             if status in PACKAGED[channel]))
+
+
+def validate_modes(root):
+    text = (root / 'skills/amendment-drafting/SKILL.md').read_text(encoding='utf-8')
+    statuses = mode_statuses(root)
+    for mode, status in statuses.items():
+        rows = [line for line in text.splitlines() if line.startswith('|') and f'(modes/{mode}.md)' in line]
+        require(len(rows) == 1, f'Skill must list the document mode once: {mode}')
+        require(rows[0].split('|')[4].strip().split(' ')[0] == status,
+                f'document mode status differs from its file: {mode}')
+    listed = set(re.findall(r'\(modes/([a-z-]+)\.md\)', text))
+    require(listed == set(statuses), f'Skill lists unknown document modes: {sorted(listed ^ set(statuses))}')
+
+
 def validate_sources(root):
-    for name in (*MEMBERS, 'README.md', 'scripts/package-release.sh'):
+    for name in (*BASE_MEMBERS, 'README.md', 'scripts/package-release.sh'):
         require((root / name).is_file(), f'missing required file: {name}')
         require(bool((root / name).read_text(encoding='utf-8').strip()), f'empty file: {name}')
     for skill in SKILLS:
@@ -38,24 +71,26 @@ def validate_sources(root):
                     f'{entry} does not reference {skill}')
         require(path in (root / 'README.md').read_text(encoding='utf-8'),
                 f'README does not link to {path}')
+    validate_modes(root)
     entry = (root / 'START-HERE.md').read_text(encoding='utf-8')
     require(entry.count('## 可複製提示詞') == 1, 'expected one canonical prompt heading')
     require('https://github.com/Clock1025/sa-legal-skills' in entry, 'missing repository URL')
 
 
-def validate_zip(root, archive):
+def validate_zip(root, archive, channel='prerelease'):
+    expected = members(root, channel)
     with ZipFile(archive) as zipped:
         names = zipped.namelist()
-        require(len(names) == len(MEMBERS) and set(names) == set(MEMBERS),
+        require(len(names) == len(expected) and set(names) == set(expected),
                 f'ZIP members mismatch: {names}')
         require(zipped.testzip() is None, 'ZIP CRC integrity failure')
-        for name in MEMBERS:
+        for name in expected:
             info = zipped.getinfo(name)
             require(not info.is_dir() and not info.flag_bits & 1, f'invalid ZIP member: {name}')
             require(zipped.read(name) == (root / name).read_bytes(), f'ZIP content mismatch: {name}')
         with tempfile.TemporaryDirectory(prefix='sa-unzip-') as directory:
             zipped.extractall(directory)
-            for name in MEMBERS:
+            for name in expected:
                 require((Path(directory) / name).read_bytes() == (root / name).read_bytes(),
                         f'extracted content mismatch: {name}')
 

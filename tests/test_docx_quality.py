@@ -136,7 +136,7 @@ class DocxQualityTests(unittest.TestCase):
         text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/SKILL.md').read_text()
         for literal in ('正式法規文件及修正條文對照表預設採 **A4 直式（portrait）**',
                         '不得僅因條文過長、三欄內容長度差異或減少頁數而自行改為橫式',
-                        '應依既有長表格分頁規則處理',
+                        '長列應跨頁處理',
                         '使用者明確指定其他方向',
                         '已提供具權威性的正式文件範本另有要求',
                         '以使用者要求或該正式範本為準'):
@@ -145,13 +145,12 @@ class DocxQualityTests(unittest.TestCase):
 
     def test_layout_rules_match_the_google_docs_profile(self):
         # The document modes share these layout rules; units differ (C = one character).
-        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/SKILL.md').read_text()
-        for literal in ('條號＋第一項基本左縮排 C、首行使用凸排 C','因此首行 2C、續行 C',
-                        '款的基本左縮排為 2C、首行凸排 C，因此首行 C、續行 2C',
-                        '目的基本左縮排為 3C、首行凸排 C，因此首行 2C、續行 3C',
-                        '提案「說明」的各點（一、二、…）各自使用獨立 paragraph',
-                        '首行 0、續行 C，即凸排一字','對照表說明欄有分點時相同；沒有分點時不縮排',
-                        '並在「修正草案對照表」之前換行','不得縮寫名稱、縮小字級或插入換行字元'):
+        # tests/test_document_modes.py compares every mode's numbers with the shared table.
+        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/modes/docx.md').read_text()
+        for literal in ('| 條號＋第一項 | C | 凸排 C |','| 第二項及後續無編號項 | C | 首行縮排 C |',
+                        '| 款 | 2C | 凸排 C |','| 目 | 3C | 凸排 C |',
+                        '| 提案「說明」的各點、對照表說明欄的分點 | C | 凸排 C |',
+                        '| 沒有分點的說明欄 | 0 | 0 |','不得凌駕使用者提供的正式範本'):
             with self.subTest(clause=literal):
                 self.assertIn(literal,text)
         # The rebuildable reference files already use the same 款／目 offsets at 12 pt.
@@ -159,7 +158,7 @@ class DocxQualityTests(unittest.TestCase):
         self.assertEqual(INDENTS['subitem'],{'left':'720','hanging':'240'})
 
     def test_skill_pagination_and_validation_limit_clauses_static_only(self):
-        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/SKILL.md').read_text()
+        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/modes/docx.md').read_text()
         for literal in ('w:tblHeader','w:cantSplit','keepNext','keepLines','exact','VISUAL QA: NOT TESTED',
                         '長短差異造成的空白欄不代表內容遺失','不能拿靜態規則或 CI PASS 冒充版面驗證'):
             self.assertIn(literal,text)
