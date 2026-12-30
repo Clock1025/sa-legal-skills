@@ -58,4 +58,4 @@
 - **Word：** [Issue #41](https://github.com/Clock1025/sa-legal-skills/issues/41)。前兩次實測使用拆分前的共用規則，模式檔依實測結果寫成。第三次用模式檔重做一份新案件：文字、引用、底線、樣式與跨頁都正確，但長標題的第一行多擠進一個字。原因是模式檔叫 AI 用表格寬度推算版面寬度。改正規則後，AI 在同一份文件重算縮排，標題換行正確，其他內容完全沒有改變。v0.2.0-alpha.6 起開放試用。
 - **DOCX：** AI 在同一次新對話實測中產生 DOCX，內容與 Google 文件逐字相同，版面設定符合規則；用桌面版 Word 開啟並另存 PDF，標楷體、縮排、標題換行、表頭與跨頁都正確。沒有母版時的預設版面，另以 Claude、Muse 與 Gemini 各測一次，結果見[不同 AI 的比較](../platforms/model-compatibility.md#v020-alpha6同一份虛構案件不同-ai2026-12-31)與[Gemini 的第一次交付](../platforms/model-compatibility.md#v020-alpha7gemini-的第一次交付2026-12-31)。更早以測試程式產生一份虛構 DOCX，以 LibreOffice 轉成 PDF 量測。提案說明（14 pt）續行內縮 14 pt；對照表（12 pt）的款為 12／24 pt、目為 24／36 pt、說明欄分點為 0／12 pt；25 字的標題在「修正草案對照表」之前換行，左右縮排各 32.64 pt。測試字型為 Noto Serif CJK TC。
 
-**尚未驗證：** ChatGPT 等其他 Word 外掛、沒有段落樣式的 Word 母版、兩人同時改同一句，以及 `large-scale-reform` 切換到起草。
+**尚未驗證：** ChatGPT 等其他 Word 外掛、沒有段落樣式的 Word 母版、以及兩人同時改同一句。正式版之前的項目見[驗收紀錄](../acceptance/v0.2.0-stable.md)。

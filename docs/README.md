@@ -35,6 +35,7 @@
 | 產生真人測試操作卡、匯入 TXT、彙整有效測試缺口 | [半自動驗收工具](acceptance/assistant-guide.md) |
 | 離線核對實際 AI DOCX 的原文、表格和底線 | [模型 DOCX 品質檢查](acceptance/model-docx-check.md) |
 | 進行真人模型回歸、了解原定矩陣 | [真人模型驗收操作](acceptance/model-regression.md) |
+| 查看 v0.2.0 正式版的驗收進度 | [正式版驗收紀錄](acceptance/v0.2.0-stable.md) |
 | 保存證據並決定測試狀態 | [驗收紀錄指南](acceptance/record-guide.md)・[Beta 前清單](acceptance/beta-checklist.md) |
 | 選擇虛構案例、區分規則與實際風險 | [實務案例](acceptance/practical-cases.md)・[風險審查](acceptance/risk-review.md) |
 | 匯出可取得的對話與附件記錄 | [Skill 完整回報包](feedback-package.md) |
