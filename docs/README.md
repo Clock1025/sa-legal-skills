@@ -6,7 +6,7 @@
 
 ## 封閉 Alpha 試用入口
 
-受邀試用 v0.2.0-alpha.4 的同學，先開啟 [START-HERE 固定版本入口](../START-HERE.md#封閉-alpha-試用先從這裡開始)，再照 [Google Docs 首次操作卡](first-time-user.md#google-docs-首次試用操作卡)進行。Alpha.4 是否已發布以 [發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.4)為準，本頁不代表已發布；不使用 main 或最新正式版附件；只需同一份啟動提示詞，不必了解 Git／CI。
+受邀試用 v0.2.0-alpha.5 的同學，先開啟 [START-HERE 固定版本入口](../START-HERE.md#封閉-alpha-試用先從這裡開始)，再照 [Google Docs 首次操作卡](first-time-user.md#google-docs-首次試用操作卡)進行。Alpha.5 是否已發布以 [發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.5)為準，本頁不代表已發布；不使用 main 或最新正式版附件；只需同一份啟動提示詞，不必了解 Git／CI。
 
 ## v0.2 開發線
 
@@ -53,6 +53,6 @@
 
 ### 哪些內容在 Release ZIP？
 
-v0.1 正式版 ZIP 固定只有 `START-HERE.md`、`LICENSE` 及三份 `skills/*/SKILL.md`。v0.2 從下一個預發布版本起，另外包含可供試用的[文件模式](development/document-modes.md)檔案。這些網頁指南與開發者工具不在 ZIP 內。
+v0.1 正式版 ZIP 固定只有 `START-HERE.md`、`LICENSE` 及三份 `skills/*/SKILL.md`。v0.2.0-alpha.5 起，預發布包另外包含可供試用的[文件模式](development/document-modes.md)檔案。這些網頁指南與開發者工具不在 ZIP 內。
 
 [返回專案首頁](../README.md)

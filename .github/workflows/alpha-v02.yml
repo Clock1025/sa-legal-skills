@@ -10,13 +10,13 @@ on:
       - 'docs/releases/**'
       - 'START-HERE.md'
   push:
-    tags: ['v0.2.0-alpha.4']
+    tags: ['v0.2.0-alpha.5']
 
 permissions:
   contents: read
 
 concurrency:
-  group: v0.2.0-alpha.4-release
+  group: v0.2.0-alpha.5-release
   cancel-in-progress: false
 
 jobs:
@@ -54,26 +54,26 @@ jobs:
       - name: Retain candidate assets, source and release notes for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: v0.2.0-alpha.4-candidate
+          name: v0.2.0-alpha.5-candidate
           path: test-output/alpha/
           if-no-files-found: error
           retention-days: 7
 
   publish:
     needs: prepare
-    if: github.event_name == 'push' && github.repository == 'Clock1025/sa-legal-skills' && github.ref == 'refs/tags/v0.2.0-alpha.4'
+    if: github.event_name == 'push' && github.repository == 'Clock1025/sa-legal-skills' && github.ref == 'refs/tags/v0.2.0-alpha.5'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     env:
-      RELEASE_TAG: v0.2.0-alpha.4
+      RELEASE_TAG: v0.2.0-alpha.5
       SOURCE_COMMIT: ${{ needs.prepare.outputs.source_commit }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: v0.2.0-alpha.4-candidate
+          name: v0.2.0-alpha.5-candidate
           path: package
       - name: Recheck artifact identity and refuse an existing release
         env:
@@ -109,7 +109,7 @@ jobs:
           test "$(gh api "repos/${GH_REPO}/commits/${RELEASE_TAG}" --jq .sha)" = "$SOURCE_COMMIT"
           gh release create "$RELEASE_TAG" package/sa-legal-skills.zip package/SHA256SUMS.txt \
             --repo "$GH_REPO" --verify-tag --draft --prerelease --latest=false \
-            --title 'v0.2.0-alpha.4 — Skill 精簡、對照表跨頁與 DOCX 排版' --notes-file package/RELEASE-NOTES.md
+            --title 'v0.2.0-alpha.5 — 起草規則依文件模式分開' --notes-file package/RELEASE-NOTES.md
           test "$(gh release view "$RELEASE_TAG" --json isDraft,isPrerelease --jq '[.isDraft,.isPrerelease] | join(",")')" = 'true,true'
           test "$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[].name] | sort | join(",")')" = 'SHA256SUMS.txt,sa-legal-skills.zip'
           gh release download "$RELEASE_TAG" --dir downloaded --pattern sa-legal-skills.zip --pattern SHA256SUMS.txt

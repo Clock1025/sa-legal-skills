@@ -1,6 +1,6 @@
 # Google Docs 優先、DOCX 並存
 
-本指南是 v0.2 開發線的 prompt-only 文件操作契約，涵蓋 v0.2.0-alpha.1 的基礎、v0.2.0-alpha.2 的母版流程、v0.2.0-alpha.3 的排版規則及 v0.2.0-alpha.4 的跨頁調整，不是 Google Docs 編輯後端。安全編輯規則直接放在三份 SKILL.md；填母版的共用原則放在 `amendment-drafting` 的 SKILL.md，Google Docs 的設定放在它的 [`modes/google-docs.md`](../skills/amendment-drafting/modes/google-docs.md)，製作正式文件時兩份都要讀。ZIP 不需包含本指南即可使用。先完成適用 Skill 的完整讀取，再依案件流程工作；切換文件模式不會切換或放寬法律決策規則。
+本指南是 v0.2 開發線的 prompt-only 文件操作契約，涵蓋 v0.2.0-alpha.1 的基礎、v0.2.0-alpha.2 的母版流程、v0.2.0-alpha.3 的排版規則、v0.2.0-alpha.4 的跨頁調整及 v0.2.0-alpha.5 的模式拆分，不是 Google Docs 編輯後端。安全編輯規則直接放在三份 SKILL.md；填母版的共用原則放在 `amendment-drafting` 的 SKILL.md，Google Docs 的設定放在它的 [`modes/google-docs.md`](../skills/amendment-drafting/modes/google-docs.md)，製作正式文件時兩份都要讀。ZIP 不需包含本指南即可使用。先完成適用 Skill 的完整讀取，再依案件流程工作；切換文件模式不會切換或放寬法律決策規則。
 
 ## 辨識與選擇
 

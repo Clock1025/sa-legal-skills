@@ -71,6 +71,12 @@ class AlphaSourceTests(unittest.TestCase):
         entry = (ROOT / 'START-HERE.md').read_text()
         for skill in ('amendment-drafting', 'regulation-review', 'large-scale-reform'):
             self.assertIn(f'/blob/{alpha.TAG}/skills/{skill}/SKILL.md', entry)
+        # Testers need the mode files that ship with this version, and only those.
+        for path in (ROOT / 'skills/amendment-drafting/modes').glob('*.md'):
+            testing = '\nstatus: testing\n' in path.read_text()
+            link = f'/blob/{alpha.TAG}/skills/amendment-drafting/modes/{path.name}'
+            with self.subTest(mode=path.stem):
+                self.assertEqual(link in entry, not testing)
         self.assertIn(f'/tree/{alpha.TAG}\n', entry)  # Source line of the canonical prompt.
         for page in ('START-HERE.md', 'docs/first-time-user.md'):
             text = (ROOT / page).read_text()
