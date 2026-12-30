@@ -1,16 +1,14 @@
 # 文件導覽：正式版使用者
 
-本頁整理使用與驗收文件。想試用測試版的人請先走下方固定版本入口；一般正式版資訊與歷史紀錄另列。**最新的使用說明可能記錄 Beta／新版模型的實測觀察，但不代表 `v0.1.3` 的 Skill 已更新或重新發布。** 要固定 Skill 內容，請使用正式 Release 的附件或指定版本 Tag。
+本頁整理使用與驗收文件。使用說明可能記錄較新的實測觀察，但不代表已發布的版本有變動。要固定 Skill 內容，請使用正式 Release 的附件或指定版本 Tag。
 
 依使用目的整理既有文件，不在本頁複製 Skill 規則或維護第二份啟動提示詞。第一次使用通常只需要 [START-HERE](../START-HERE.md)，不用安裝程式、執行驗收工具或了解 GitHub 分支。
 
-## 測試版試用入口
+## v0.2.0
 
-想試用 v0.2.0-beta.1 的人，先開啟 [START-HERE 固定版本入口](../START-HERE.md#測試版試用先從這裡開始)，再照 [Google Docs 首次操作卡](first-time-user.md#google-docs-首次試用操作卡)或 [Word 首次操作卡](first-time-user.md#word-首次試用操作卡)進行。Beta.1 是否已發布以 [發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-beta.1)為準，本頁不代表已發布；不使用 main 或最新正式版附件；只需同一份啟動提示詞，不必了解 Git／CI。
+先開啟 [START-HERE](../START-HERE.md#先拿到需要的檔案)取得固定版本的檔案，再照 [Google Docs 操作卡](first-time-user.md#google-docs-首次操作卡)或 [DOCX 操作卡](first-time-user.md#docx-首次操作卡)進行。Word 模式仍在試用，見 [Word 操作卡](first-time-user.md#word-首次試用操作卡)。
 
-## v0.2 開發線
-
-本分支的 [Google Docs 工作流程](google-docs-workflow.md)與 [alpha.1 基礎紀錄](development/v0.2.0-alpha.1.md)、[alpha.2 母版流程與驗證](development/v0.2.0-alpha.2.md)、[字型與排版實測](development/google-docs-typography.md)、[文件模式](development/document-modes.md)及 [母版人工驗收案例](acceptance/google-docs-template.md)屬於開發中規範，不表示正式版或平台整合已發布。Google Docs 失敗時停止並回報，不自動轉換文件模式；使用者明確選擇 DOCX 時保留完整獨立流程。
+進一步的規則與紀錄：[文件模式](development/document-modes.md)、[Google Docs 工作流程](google-docs-workflow.md)、[字型與排版實測](development/google-docs-typography.md)、[母版驗收案例](acceptance/google-docs-template.md)。開發歷程見 [alpha.1](development/v0.2.0-alpha.1.md) 與 [alpha.2](development/v0.2.0-alpha.2.md) 紀錄。
 
 ## 第一次使用
 
@@ -26,7 +24,7 @@
 | 查看已記錄的模型與平台觀察 | [模型與平台使用建議](platforms/model-compatibility.md) |
 | 了解三份 Skill 的用途 | [專案 README](../README.md#skills) |
 
-只需完整提供本次所需的 `SKILL.md`，不用一次提供三份。AI 無法讀取 GitHub 時，可自行下載並完整貼入或上傳該檔案。先完整讀取 Skill，再按其流程提供正式法規與案件資料；切換 Skill 時，先讀取新 Skill。
+只需完整提供本次所需的 `SKILL.md`，不用一次提供三份；製作文件時，再加上這次使用的模式檔。AI 無法讀取 GitHub 時，可自行下載並完整貼入或上傳該檔案。先完整讀取 Skill，再按其流程提供正式法規與案件資料；切換 Skill 時，先讀取新 Skill。
 
 ## 維護者：驗收與品質工具
 
@@ -39,7 +37,7 @@
 | 保存證據並決定測試狀態 | [驗收紀錄指南](acceptance/record-guide.md)・[Beta 前清單](acceptance/beta-checklist.md) |
 | 選擇虛構案例、區分規則與實際風險 | [實務案例](acceptance/practical-cases.md)・[風險審查](acceptance/risk-review.md) |
 | 匯出可取得的對話與附件記錄 | [Skill 完整回報包](feedback-package.md) |
-| 維護分支、CI 和 Beta 發布 | [CI/CD 與 Beta Pre-release](ci-cd.md) |
+| 維護分支、CI、預發布與正式發布 | [CI/CD 與發布流程](ci-cd.md) |
 
 這些離線工具不是新的法律 Skill，也不是一般使用者的必要安裝項目。程式不自動呼叫模型或替模型評分；CI／參考文件／DOCX 結構檢查不能取代真人模型、法律內容或實際 Word 視覺驗收。
 
@@ -55,6 +53,6 @@
 
 ### 哪些內容在 Release ZIP？
 
-v0.1 正式版 ZIP 固定只有 `START-HERE.md`、`LICENSE` 及三份 `skills/*/SKILL.md`。v0.2.0-alpha.5 起，預發布包另外包含可供試用的[文件模式](development/document-modes.md)檔案。這些網頁指南與開發者工具不在 ZIP 內。
+v0.1 正式版 ZIP 固定只有 `START-HERE.md`、`LICENSE` 及三份 `skills/*/SKILL.md`。v0.2.0 起，正式版另外包含通過驗收的[文件模式](development/document-modes.md)檔案：`google-docs.md` 與 `docx.md`。預發布版還會包含試用中的模式。這些網頁指南與開發者工具不在 ZIP 內。
 
 [返回專案首頁](../README.md)

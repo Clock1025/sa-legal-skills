@@ -1,6 +1,6 @@
 ---
 mode: docx
-status: prerelease
+status: accepted
 ---
 
 # DOCX mode

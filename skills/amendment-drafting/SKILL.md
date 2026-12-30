@@ -13,12 +13,12 @@ The legal, layout, template and underline rules in this file apply to every form
 
 | Mode | Use it when | Mode file | Status |
 | --- | --- | --- | --- |
-| Google Docs | The user gives a Google Docs document or template, or has not chosen a format | [`modes/google-docs.md`](modes/google-docs.md) | prerelease |
+| Google Docs | The user gives a Google Docs document or template, or has not chosen a format | [`modes/google-docs.md`](modes/google-docs.md) | accepted |
 | Word | The user asks you to edit the document open in Word, or you run inside Word | [`modes/word.md`](modes/word.md) | prerelease |
-| DOCX | The user explicitly asks for a generated DOCX file | [`modes/docx.md`](modes/docx.md) | prerelease |
+| DOCX | The user explicitly asks for a generated DOCX file | [`modes/docx.md`](modes/docx.md) | accepted |
 
 - For text in the chat, this file is enough. For a document, choose one mode and read its file completely before any document work; the other mode files are not needed.
-- If the mode file is missing or unreadable, name it (for example `modes/google-docs.md`), ask the user to provide it, and stop document work. If that mode is marked testing, also say that it has not been released yet. You may go on drafting and discussing the text in chat, marked as not yet written to a document.
+- If the mode file is missing or unreadable, name it (for example `modes/google-docs.md`), ask the user to provide it, and stop document work. If that mode is not marked accepted, also say that it is still on trial and that stable releases do not include it. You may go on drafting and discussing the text in chat, marked as not yet written to a document.
 - Record the mode file with this Skill's source, version and read status. Use another mode only when the user asks for it.
 
 ## Document workflow
@@ -44,6 +44,8 @@ Reuse a recorded 8-character conversation ID (canonical platform code + six lowe
 Copy raw files only when accessible, explicitly authorized and minimally necessary; no automatic external upload. Compute SHA-256/byte sizes only from actual bytes. Provide a real downloadable ZIP only after creating and checking it. Without file/ZIP capability, provide copyable text sections for manifest/report/transcript and all indexes, disclose omitted files/features and manual save/pack steps, and never give a nonexistent download link. A feedback export does not verify legal sources, user decisions, model obedience or DOCX quality.
 
 ## Stage provenance and incomplete input
+
+Begin each substantive reply with a short summary in plain language that a student can follow: the answer or what was done, what is still undecided, what needs the user's attention, and the next question, if any. Keep record IDs, status labels and tool details out of it. Put provenance, registers, tables and verification records after the summary.
 
 At the start or resumption of a work stage, when switching Skills, or before reusing old work materials, record the active Skill file and source path, the verifiable version/commit/ref (if available), and whether its complete contents were actually read in this turn. Distinguish a prior read from a current read; never claim to have read an unread version. Reacquire and fully read the applicable Skill for a new or resumed stage before formal work. If a version or source cannot be checked, mark it **UNVERIFIED** and explicitly request the source needed to verify it; do not invent a commit or rely on model memory. A readable supplied Skill with an unknown ref remains version-UNVERIFIED, not falsely verified.
 

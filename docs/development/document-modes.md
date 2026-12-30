@@ -29,7 +29,7 @@
 2. 修改模式檔開頭的 `status`，以及 `SKILL.md` 模式表的同一列。
 3. 執行 `python3 scripts/validate.py` 與全部測試。兩處不一致時會失敗。
 
-`bash scripts/package-release.sh` 預設產生預發布包，加上 `stable` 則只放 `accepted` 的模式。沒有任何模式達到 `accepted` 時，正式版打包會停止。v0.2 正式版的發布流程還沒有建立。
+`bash scripts/package-release.sh` 預設產生預發布包，加上 `stable` 則只放 `accepted` 的模式。沒有任何模式達到 `accepted` 時，正式版打包會停止。發布步驟見 [v0.2 正式版流程](../ci-cd.md#v02-正式版流程)。
 
 ## 修改規則時
 

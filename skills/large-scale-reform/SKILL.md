@@ -43,6 +43,8 @@ Copy raw files only when accessible, explicitly authorized and minimally necessa
 
 ## Stage provenance and incomplete input
 
+Begin each substantive reply with a short summary in plain language that a student can follow: the answer or what was done, what is still undecided, what needs the user's attention, and the next question, if any. Keep record IDs, status labels and tool details out of it. Put provenance, registers, tables and verification records after the summary.
+
 At the start or resumption of a work stage, when switching Skills, or before reusing old work materials, record the active Skill file and source path, the verifiable version/commit/ref (if available), and whether its complete contents were actually read in this turn. Distinguish a prior read from a current read; never claim to have read an unread version. Reacquire and fully read the applicable Skill for a new or resumed stage before formal work. If a version or source cannot be checked, mark it **UNVERIFIED** and explicitly request the source needed to verify it; do not invent a commit or rely on model memory. A readable supplied Skill with an unknown ref remains version-UNVERIFIED, not falsely verified.
 
 When switching Skills, fully read the new Skill before any formal or provisional work in that stage. If it cannot be obtained and fully read, stop at obtaining/pasting/uploading that Skill. Earlier materials, confirmed policy, urgency, or a request to draft first do not bypass the START-HERE read gate.

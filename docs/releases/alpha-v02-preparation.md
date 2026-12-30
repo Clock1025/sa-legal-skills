@@ -1,6 +1,8 @@
 # v0.2 預發布準備紀錄
 
-## v0.2.0-beta.1（準備中）
+## v0.2.0-beta.1（2026-12-31）
+
+> 以下是發布前的準備紀錄。該版已於 2026-12-31 發布，Tag 由維護者推送到 `d83a7bf33af08e9cdf4d5a65bbb7d622c08b412d`；[發布流程](https://github.com/Clock1025/sa-legal-skills/actions/runs/52833164001)成功，附件、Pre-release 標記與 Latest 都已核對，v0.1 的 Beta 流程沒有被觸發。正式版的準備見[驗收紀錄](../acceptance/v0.2.0-stable.md)。
 
 **狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-beta.1)為準。
 

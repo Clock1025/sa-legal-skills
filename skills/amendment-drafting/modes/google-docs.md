@@ -1,6 +1,6 @@
 ---
 mode: google-docs
-status: prerelease
+status: accepted
 ---
 
 # Google Docs mode

@@ -95,7 +95,7 @@ def validate_zip(root, archive, channel='prerelease'):
                         f'extracted content mismatch: {name}')
 
 
-def validate_package(root):
+def validate_package(root, channel='prerelease'):
     validate_sources(root)
     subprocess.run(['bash', '-n', 'scripts/package-release.sh'], cwd=root, check=True)
     output = root / 'sa-legal-skills.zip'
@@ -103,11 +103,11 @@ def validate_package(root):
     for _ in range(2):
         # Each build starts without an output from a previous invocation.
         output.unlink(missing_ok=True)
-        subprocess.run(['bash', 'scripts/package-release.sh'], cwd=root, check=True)
-        validate_zip(root, output)
+        subprocess.run(['bash', 'scripts/package-release.sh', channel], cwd=root, check=True)
+        validate_zip(root, output, channel)
         digests.append(hashlib.sha256(output.read_bytes()).hexdigest())
     require(digests[0] == digests[1], 'independent package SHA-256 values differ')
-    print(f'PASS: sources, ZIP members/bytes/CRC/extraction, deterministic SHA-256 {digests[0]}')
+    print(f'PASS: {channel} package, sources, ZIP members/bytes/CRC/extraction, deterministic SHA-256 {digests[0]}')
 
 
 def validate_beta(root, tag, develop_ref='refs/remotes/origin/develop'):
@@ -130,11 +130,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--beta-tag')
+    parser.add_argument('--channel', choices=sorted(PACKAGED), default='prerelease')
     args = parser.parse_args()
     try:
         if args.beta_tag is not None:
             validate_beta(args.root, args.beta_tag)
-        validate_package(args.root)
+        validate_package(args.root, args.channel)
     except (ValueError, OSError, BadZipFile, subprocess.SubprocessError) as exc:
         print(f'FAIL: {exc}', file=sys.stderr)
         return 1
