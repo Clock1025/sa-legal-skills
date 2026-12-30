@@ -18,6 +18,7 @@
 | --- | --- |
 | 不確定用哪個 Skill，想開始對話 | [START-HERE：唯一可複製提示詞](../START-HERE.md#可複製提示詞) |
 | 看三種常見提問情境，了解何時提供法規資料 | [新手引導](first-time-user.md) |
+| 沒有案件，想先用虛構資料試試看 | [虛構案件範例](examples/fictional-amendment-case.txt) |
 | 在 ChatGPT 使用，了解已知限制 | [ChatGPT 指南](platforms/chatgpt.md) |
 | 在 Claude 使用，了解已知限制 | [Claude 指南](platforms/claude.md) |
 | 在 Gemini 使用，了解無法讀 GitHub 時如何繼續 | [Gemini 指南](platforms/gemini.md) |

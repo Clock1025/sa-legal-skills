@@ -14,7 +14,7 @@
 | 核對現行規定或程序 | [regulation-review：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.6/skills/regulation-review/SKILL.md) |
 | 規劃整體改革、整理待決事項 | [large-scale-reform：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.6/skills/large-scale-reform/SKILL.md) |
 
-只需取得這次要用的檔案：把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。下方唯一提示詞已指定同一固定版本；讀完 Skill 才提供案件資料。Google Docs 第一次操作可照[新手操作卡](docs/first-time-user.md#google-docs-首次試用操作卡)逐步進行。若你只拿到 ZIP 而沒有 docs，可在線看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.6/docs/first-time-user.md#google-docs-首次試用操作卡)。
+只需取得這次要用的檔案：把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。下方唯一提示詞已指定同一固定版本；讀完 Skill 才提供案件資料，也就是現行條文全文與版本、已經決定的修改內容和原因，以及提案人。想先試試看，可以用[虛構案件範例](docs/examples/fictional-amendment-case.txt)。Google Docs 第一次操作可照[新手操作卡](docs/first-time-user.md#google-docs-首次試用操作卡)逐步進行。若你只拿到 ZIP 而沒有 docs，可在線看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0-alpha.6/docs/first-time-user.md#google-docs-首次試用操作卡)。
 
 ## 選擇 Skill
 

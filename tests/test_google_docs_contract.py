@@ -113,7 +113,7 @@ class GoogleDocsContractTests(unittest.TestCase):
                 '不得用全形空白、半形空白、Tab、空白行、Markdown 或圖片模擬', 'U+000B、U+200B',
                 '保留在同一邏輯列', '表頭每頁重複，長短列都可跨頁', '不得固定列高或縮小字型',
                 '並在「修正草案對照表」之前換行', '（版面可用寬度 − 第一行字數 × 標題字級 − 10 pt）÷ 2',
-                '不得縮寫名稱、縮小字級或插入換行字元')),
+                '不得縮寫名稱、縮小字級、插入換行字元或把標題拆成兩個段落')),
             ('google docs', google_docs(), (
                 'keep the template read-only', 'destination differs from the template before any write',
                 'Resume the verified working copy',
