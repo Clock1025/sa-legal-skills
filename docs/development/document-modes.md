@@ -53,8 +53,8 @@
 
 ## 實測紀錄
 
-- **Google Docs：** [母版人工驗收案例](../acceptance/google-docs-template.md)與[排版實測](google-docs-typography.md)。這些實測使用拆分前的 Skill。
-- **Word：** [Issue #41](https://github.com/Clock1025/sa-legal-skills/issues/41)。兩次實測使用拆分前的共用規則，模式檔依實測結果寫成。
-- **DOCX：** 2026-12-30 依規則產生一份虛構 DOCX，以 LibreOffice 轉成 PDF 量測。提案說明（14 pt）續行內縮 14 pt；對照表（12 pt）的款為 12／24 pt、目為 24／36 pt、說明欄分點為 0／12 pt；25 字的標題在「修正草案對照表」之前換行，左右縮排各 32.64 pt。測試字型為 Noto Serif CJK TC。
+- **Google Docs：** [母版人工驗收案例](../acceptance/google-docs-template.md)與[排版實測](google-docs-typography.md)。拆分後的檔案已在新對話[實測通過](../acceptance/google-docs-template.md#新對話實測2026-12-30拆分後的-skill)，AI 會自行讀取模式檔。
+- **Word：** [Issue #41](https://github.com/Clock1025/sa-legal-skills/issues/41)。兩次實測使用拆分前的共用規則，模式檔依實測結果寫成，還沒有用模式檔重測。
+- **DOCX：** AI 在同一次新對話實測中產生 DOCX，內容與 Google 文件逐字相同，版面設定符合規則。更早以測試程式產生一份虛構 DOCX，以 LibreOffice 轉成 PDF 量測。提案說明（14 pt）續行內縮 14 pt；對照表（12 pt）的款為 12／24 pt、目為 24／36 pt、說明欄分點為 0／12 pt；25 字的標題在「修正草案對照表」之前換行，左右縮排各 32.64 pt。測試字型為 Noto Serif CJK TC。
 
-**尚未驗證：** 拆分後的檔案還沒有在新對話實測，包含 AI 是否會自行讀取模式檔。DOCX 尚未測試 Microsoft Word、標楷體，以及 AI 依規則實際產生的檔案。
+**尚未驗證：** Word 模式檔寫成後的實測、DOCX 在 Microsoft Word 與標楷體下的畫面，以及 `large-scale-reform` 切換到起草。
