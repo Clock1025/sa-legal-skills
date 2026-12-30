@@ -124,7 +124,7 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 
 ## v0.2 Alpha 專用流程
 
-目前設定的版本是 `v0.2.0-alpha.6`，是否已發布以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.6)為準。`v0.2.0-alpha.2` 於 2026-10-19、`v0.2.0-alpha.3` 至 `v0.2.0-alpha.5` 於 2026-12-30 依同一流程發布，prepare 與 publish 都成功，Latest 維持 v0.1.4。
+目前設定的版本是 `v0.2.0-alpha.7`，是否已發布以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.7)為準。`v0.2.0-alpha.2` 於 2026-10-19、`v0.2.0-alpha.3` 至 `v0.2.0-alpha.5` 於 2026-12-30、`v0.2.0-alpha.6` 於 2026-12-31 依同一流程發布，prepare 與 publish 都成功，Latest 維持 v0.1.4。
 
 ### 準備下一版 Alpha
 
@@ -139,7 +139,7 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 
 ### 流程與安全條件
 
-`.github/workflows/alpha-v02.yml` 在此準備 PR 更新時只驗證並保存候選附件，來源固定為 PR 當次的 develop-0.2 base SHA；不發布 feature-only 內容、不建立 Tag。真正發布僅接受日後經使用者另行明確授權推送的精確 `v0.2.0-alpha.6` Tag，來源為 Tag commit，且必須在 origin/develop-0.2 歷史中。現有 v0.1 Beta／Stable workflows 保持原樣；Alpha 不使用 Beta 的 origin/develop 閘門。
+`.github/workflows/alpha-v02.yml` 在此準備 PR 更新時只驗證並保存候選附件，來源固定為 PR 當次的 develop-0.2 base SHA；不發布 feature-only 內容、不建立 Tag。真正發布僅接受日後經使用者另行明確授權推送的精確 `v0.2.0-alpha.7` Tag，來源為 Tag commit，且必須在 origin/develop-0.2 歷史中。現有 v0.1 Beta／Stable workflows 保持原樣；Alpha 不使用 Beta 的 origin/develop 閘門。
 
 選用 Tag 觸發是因為本專案預設分支為 main，而 workflow_dispatch 的手動入口有預設分支可用性限制；不為啟用此流程而更動 main。此 PR 一律只走讀取權限的 prepare job；publish job 必須為本 repo 的精確 Alpha Tag push 且 prepare 成功，才有 contents:write。
 
