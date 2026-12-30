@@ -104,11 +104,25 @@ class DocumentModeTests(unittest.TestCase):
                        'read the target paragraph again', 'Change only the characters that need to change',
                        'never rebuild a table or replace a range that contains text you did not write',
                        'two people changing the same sentence at the same moment cannot be blocked',
-                       'turned black borders green after rows were added',
+                       'black borders turned green after rows were added', 'Word joins two tables that touch',
                        'report them as not checked', '**VISUAL QA: NOT TESTED**',
                        '「檔案」→「另存新檔」→「PDF」', "Word stores the last editor's name"):
             with self.subTest(clause=clause):
                 self.assertIn(clause, mode('word'))
+
+    def test_long_title_uses_the_page_width_not_the_table_width(self):
+        # In the third Word trial the table width put a 19th character on the first line.
+        self.assertIn('版面可用寬度是紙張寬度減去左右邊界，不是表格寬度', shared())
+        self.assertIn('Do not use the table width', mode('word'))
+        page, margin, table, size, planned = 595.28, 80, 418.5, 20, 18
+        usable = page - 2 * margin
+        self.assertIn(f'{margin} pt side margins, so its usable width is {usable:.1f} pt', mode('word'))
+
+        def first_line(width_used):
+            indent = (width_used - planned * size - 10) / 2
+            return int((usable - 2 * indent) // size)
+        self.assertEqual(first_line(usable), planned)
+        self.assertEqual(first_line(table), planned + 1)
 
 
 class ModePackagingTests(unittest.TestCase):

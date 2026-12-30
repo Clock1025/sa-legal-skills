@@ -47,6 +47,7 @@
 | 表頭重複 | `pinTableHeaderRows` | 表格的標題列數 | `w:tblHeader` |
 | 字型 | 標楷體 | 依母版樣式 | 標楷體，其次全字庫正楷體 |
 | 字級與行距 | 依母版 | 依母版 | 依範本；沒有範本時單行、不預設字級 |
+| 紙張與邊界 | 可以讀回 | 網頁版外掛讀不到，要請使用者確認 | 由產生的檔案設定 |
 | PDF | 用瀏覽器列印 | 桌面版 Word 直接另存 | 依執行環境 |
 | 避免覆蓋他人修改 | 版本不符就拒絕寫入 | 無法拒絕，只能寫入前重讀、只改必要的字 | 不適用，另外產生檔案 |
 | 逗號、分號、冒號在行首 | 可能出現 | 桌面版 Word 實測沒有出現 | 依開啟檔案的軟體 |
@@ -54,7 +55,7 @@
 ## 實測紀錄
 
 - **Google Docs：** [母版人工驗收案例](../acceptance/google-docs-template.md)與[排版實測](google-docs-typography.md)。拆分後的檔案已在新對話[實測通過](../acceptance/google-docs-template.md#新對話實測2026-12-30拆分後的-skill)，AI 會自行讀取模式檔。
-- **Word：** [Issue #41](https://github.com/Clock1025/sa-legal-skills/issues/41)。兩次實測使用拆分前的共用規則，模式檔依實測結果寫成，還沒有用模式檔重測。
+- **Word：** [Issue #41](https://github.com/Clock1025/sa-legal-skills/issues/41)。前兩次實測使用拆分前的共用規則，模式檔依實測結果寫成。第三次用模式檔重做一份新案件：文字、引用、底線、樣式與跨頁都正確，但長標題的第一行多擠進一個字。原因是模式檔叫 AI 用表格寬度推算版面寬度，現已改正。
 - **DOCX：** AI 在同一次新對話實測中產生 DOCX，內容與 Google 文件逐字相同，版面設定符合規則。更早以測試程式產生一份虛構 DOCX，以 LibreOffice 轉成 PDF 量測。提案說明（14 pt）續行內縮 14 pt；對照表（12 pt）的款為 12／24 pt、目為 24／36 pt、說明欄分點為 0／12 pt；25 字的標題在「修正草案對照表」之前換行，左右縮排各 32.64 pt。測試字型為 Noto Serif CJK TC。
 
-**尚未驗證：** Word 模式檔寫成後的實測、DOCX 在 Microsoft Word 與標楷體下的畫面，以及 `large-scale-reform` 切換到起草。
+**尚未驗證：** Word 長標題規則改正後的實測、DOCX 在 Microsoft Word 與標楷體下的畫面，以及 `large-scale-reform` 切換到起草。
