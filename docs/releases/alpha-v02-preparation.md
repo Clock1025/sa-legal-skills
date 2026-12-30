@@ -1,6 +1,27 @@
 # v0.2 Alpha 發布準備紀錄
 
+## v0.2.0-alpha.7（2026-12-31）
+
+**狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.7)為準。
+
+**納入內容：**
+
+- [PR #46](https://github.com/Clock1025/sa-legal-skills/pull/46)：交付前自我檢查、虛構案件範例、案件資料說明，以及 Claude 與 Muse 的比較。已合併。
+- 本準備 PR：發布流程、版本說明與試用入口。不修改 Skill。
+
+**與 alpha.6 的差別：** 發布流程與檢查步驟沒有改變，ZIP 仍是 8 個檔案。
+
+**發布步驟：**
+
+1. 合併本 PR。
+2. 核對 `develop-0.2` 的最新 commit 與 CI。
+3. 以該 commit 執行 `prepare_alpha.py`，核對附件與 SHA-256。
+4. 由維護者對該 commit 建立並推送 `v0.2.0-alpha.7` 輕量 Tag。
+5. 檢查 Actions、附件、Pre-release 標記與 Latest。
+
 ## v0.2.0-alpha.6（2026-12-31）
+
+> 以下是發布前的準備紀錄。該版已於 2026-12-31 發布，Tag 由維護者推送到 `cbf14f7dfd5c124b5c9a4ac99bd0e8babe0866d7`；[發布流程](https://github.com/Clock1025/sa-legal-skills/actions/runs/52794990544)成功，附件、Pre-release 標記與 Latest 都已核對。維護者也審查了 Word 母版，可以發給受邀試用者。
 
 **狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.6)為準。
 
