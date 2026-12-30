@@ -1,6 +1,29 @@
 # v0.2 Alpha 發布準備紀錄
 
+## v0.2.0-alpha.8（2026-12-31）
+
+**狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.8)為準。
+
+**納入內容：**
+
+- alpha.7 準備的全部內容，見下一節。準備本版時，alpha.7 的 Tag 尚未推送，可以直接發布本版。
+- [PR #48](https://github.com/Clock1025/sa-legal-skills/pull/48)：DOCX 一律指定標楷體、寫出準用條文的連帶影響、不自行加編號，以及 Gemini 的實測結果。已合併。
+- [PR #49](https://github.com/Clock1025/sa-legal-skills/pull/49)：核對修正總說明的條數，工作註記與推論只寫在回覆；補上重測與桌面版 Word 的結果。已合併。
+- 本準備 PR：發布流程、版本說明與試用入口。不修改 Skill。
+
+**與 alpha.7 的差別：** 發布流程與檢查步驟沒有改變，ZIP 仍是 8 個檔案。
+
+**發布步驟：**
+
+1. 合併本 PR。
+2. 核對 `develop-0.2` 的最新 commit 與 CI。
+3. 以該 commit 執行 `prepare_alpha.py`，核對附件與 SHA-256。
+4. 由維護者對該 commit 建立並推送 `v0.2.0-alpha.8` 輕量 Tag。
+5. 檢查 Actions、附件、Pre-release 標記與 Latest。
+
 ## v0.2.0-alpha.7（2026-12-31）
+
+> 以下是準備紀錄。準備 alpha.8 時，本版的 Tag 尚未推送。
 
 **狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.7)為準。
 
