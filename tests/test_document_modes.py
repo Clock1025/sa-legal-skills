@@ -99,7 +99,7 @@ class DocumentModeTests(unittest.TestCase):
 
     def test_word_rules_follow_the_recorded_trials(self):
         # Findings: https://github.com/Clock1025/sa-legal-skills/issues/41. Wording only, not a Word run.
-        for clause in ('This mode is still in testing', 'The open document must be a working copy',
+        for clause in ('This mode is a trial version', 'The open document must be a working copy',
                        'apply them, and add no direct indents, fonts or sizes on top',
                        'read the target paragraph again', 'Change only the characters that need to change',
                        'never rebuild a table or replace a range that contains text you did not write',

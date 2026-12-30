@@ -1,6 +1,6 @@
 ---
 mode: word
-status: testing
+status: prerelease
 ---
 
 # Word mode
@@ -9,7 +9,7 @@ Use this file with [`amendment-drafting`](../SKILL.md); read that file first. It
 
 This mode edits the document the user has open in Word, through an assistant that works inside Word, such as Claude for Word. It does not generate a separate file; for that the user has to choose DOCX mode.
 
-**This mode is still in testing.** Tell the user so, and report only what you actually did and checked.
+**This mode is a trial version.** So far it has been tested only with Claude for Word in Word on the web, with the pages checked in desktop Word. Tell the user so, and report only what you actually did and checked.
 
 ## Before writing
 
