@@ -173,11 +173,14 @@ class DocxQualityTests(unittest.TestCase):
                               'an inference that the text does not settle goes in your reply, not in 說明',
                               'The numbers of articles added, deleted and amended in 修正總說明 must match its rows',
                               'Keep drafting notes, such as a remark that half-width characters were preserved, in your reply',
+                              'look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number',
                               '原本沒有編號時不要自行加上'),
                   'modes/docx.md':('specify **標楷體** in the file, even when it is not installed in your environment',
                                    'Use a fallback font only to render a preview, and do not write its name into the file',
                                    'never claim to have seen a font that the environment does not have',
-                                   '交付前從完成的檔案讀回每個條文段落的左縮排與首行設定')}
+                                   '交付前從完成的檔案讀回每個段落的左縮排與首行設定，包含對照表以外的段落，例如修正總說明與附帶說明的各點',
+                                   '左縮排應該在 0 到 3 個字之間；超過就是單位換算錯誤',
+                                   '提案內文不小於 12 pt，對照表不小於 10 pt')}
         for name,clauses in required.items():
             text=(folder/name).read_text(encoding='utf-8')
             for literal in clauses:

@@ -167,7 +167,7 @@ Before delivery, compare each table row against the verified source and final dr
 
 Then check the finished document, by program where possible. In every row with text in both columns, take the underlined characters out of both cells, and drop line breaks and empty paragraphs. What is left must be identical, character for character. No difference is acceptable: an added or deleted 款, 目 or 項 is fully underlined and leaves nothing behind. Fix every difference; it is an unintended change or a missing underline, for example a renumbered 「（三）」→「（四）」 marked in only one column. Report how many rows were compared. Also narrow each underlined pair to the characters that changed: 「十日」→「十五日」 underlines only 「五」, and nothing in 現行條文.
 
-Check the text outside the table against the table as well. The numbers of articles added, deleted and amended in 修正總說明 must match its rows; say whether rows that change only the article number are counted. Keep drafting notes, such as a remark that half-width characters were preserved, in your reply, not in the document.
+Check the text outside the table against the table as well. The numbers of articles added, deleted and amended in 修正總說明 must match its rows; say whether rows that change only the article number are counted. For every row that cites or applies another article, look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number. For example, when 「依第二十條之標準」 becomes 「依第二十一條之標準」 and that article also raises a limit from 三千元 to 五千元, the limit that applies here changes too. Keep drafting notes, such as a remark that half-width characters were preserved, in your reply, not in the document.
 
 ## Reasons and language
 
