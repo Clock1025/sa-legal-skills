@@ -12,9 +12,9 @@ This mode generates a DOCX file, only when the user explicitly chooses it. To ed
 ## Text and fonts
 
 - Use actual editable Word text, native Word tables and genuine underline formatting; never convert provisions or tables into images.
-- Follow a supplied formal or institutional template's fonts and layout. Otherwise use **標楷體**, then **全字庫正楷體**, then a fallback font that displays Traditional Chinese correctly, and report any fallback.
-- Verify the actual font family name with system font tools or font metadata. When generating DOCX through OOXML, `python-docx` or similar tools, set the East Asian font property (`w:eastAsia`) as well as the Western one, or Word may substitute another font.
-- State whether a font was only **specified** or was **verified** in rendering, and never claim a font the environment does not have. When rendering is available, check the Chinese font, bold, underline and table text, and that fonts caused no unwanted page breaks, overflow or clipping.
+- Follow a supplied formal or institutional template's fonts and layout. Otherwise specify **標楷體** in the file, even when it is not installed in your environment: the font is taken from the computer that opens the file, not from yours. Use a fallback font only to render a preview, and do not write its name into the file. Specify another font only when the user says that the target computer has no 標楷體: first **全字庫正楷體**, then a font that displays Traditional Chinese correctly. Report the font specified in the file and the font used for the preview.
+- When the font is installed, verify its actual family name with system font tools or font metadata. When generating DOCX through OOXML, `python-docx` or similar tools, set the East Asian font property (`w:eastAsia`) as well as the Western one, or Word may substitute another font.
+- State whether a font was only **specified** or was **verified** in rendering, and never claim to have seen a font that the environment does not have. When rendering is available, check the Chinese font, bold, underline and table text, and that fonts caused no unwanted page breaks, overflow or clipping.
 - Font selection is formatting, not a policy decision. Do not add or copy font files into the repository or this Skill package; point users to official download sources.
 
 ## 沒有正式範本時的預設版面
