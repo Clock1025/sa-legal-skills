@@ -98,7 +98,7 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertEqual({'0': 0, '凸排 C': -1, '首行縮排 C': 1}[line], value[0] - value[1])
 
     def test_underline_check_is_shared_and_its_examples_hold(self):
-        self.assertIn('take the underlined characters out of both cells. What is left must be identical', shared())
+        self.assertIn('What is left must be identical, character for character. No difference is acceptable', shared())
         self.assertIn('逐段和上方的縮排表比對', mode('docx'))
         for old, new in (('第【一】條', '第【五】條'), ('第十條', '第十【一】條'), ('十日', '十【五】日')):
             with self.subTest(old=old, new=new):
@@ -130,6 +130,12 @@ class DocumentModeTests(unittest.TestCase):
         def first_line(width_used):
             indent = (width_used - planned * size - 10) / 2
             return int((usable - 2 * indent) // size)
+        self.assertIn('取整數，必須等於第一行字數', shared())
+        # Usable width, indent on each side, type size and planned characters, from real files.
+        for width, indent, points_, count, good in ((435.28, 32.64, 20, 18, True), (487.6, 38.8, 16, 25, True),
+                                                    (435.28, 24.25, 20, 18, False), (481.9, 81.95, 14, 25, False)):
+            with self.subTest(indent=indent):
+                self.assertEqual(int((width - 2 * indent) // points_) == count, good)
         self.assertEqual(first_line(usable), planned)
         self.assertEqual(first_line(table), planned + 1)
 
