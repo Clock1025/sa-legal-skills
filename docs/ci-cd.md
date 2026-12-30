@@ -6,7 +6,7 @@
 
 v0.2.0-alpha.1 的 feature／後續 PR 僅指向專用 v0.2 整合分支，不指向 main 或 v0.1.x develop。既有 `develop` 與原擬 `develop/0.2` 因 Git ref 名稱衝突不能並存，因此已確認並建立 **`develop-0.2`**；v0.2 的 feature PR 以 `develop-0.2` 為 base，PR 與 push 均納入 CI。實際分支確認與驗證見 [開發紀錄](development/v0.2.0-alpha.1.md)。以下 main／develop 規則描述 v0.1.x，不適用於 v0.2 功能 PR。
 
-本批不建立 Tag／Release，也不修改既有 v0.1.x 發布契約。後續 v0.2 Alpha／Beta／RC 發布流程須另行實作與授權，不能直接沿用檢查 origin/develop 的既有 Beta 發布器。
+本批不建立 Tag／Release，也不修改既有 v0.1.x 發布契約。v0.2 的 Alpha、Beta 與 RC 使用 [v0.2 預發布流程](#v02-預發布流程alphabetarc)，不使用檢查 origin/develop 的 v0.1 Beta 發布器。
 
 ## 分支策略與固定版本
 
@@ -61,13 +61,15 @@ Git 測試的 synthetic tags 只存在於暫存 Git fixture，不建立或推送
 
 ## Beta 發布閘門
 
+本節只適用於 v0.1.x。v0.2 的 Beta 見 [v0.2 預發布流程](#v02-預發布流程alphabetarc)。
+
 經獨立審查合併到 develop、確認想測試的版本與人工驗收範圍後，維護者才另外授權建立 Beta tag。
 Beta 必須取自包含本次新版 workflow 的 develop commit；main 上的舊 CI/CD 不由這個 PR 覆寫。
 不必先將功能合併到 main。本次分支策略遷移不建立 tag、不發布 Beta、不修改正式 `v0.1.3`。
 只接受 `v<major>.<minor>.<patch>-beta.<n>`，各數字不接受多餘前導零，例如 `v0.1.4-beta.1`。
 不支援 `workflow_dispatch`，不自動生成 tag，不接受 rc 或 stable。
 
-Beta tag push 觸發 `.github/workflows/beta-release.yml`。GitHub 的 tag glob 只是初步篩選；
+`v0.1.*-beta.*` tag push 觸發 `.github/workflows/beta-release.yml`。GitHub 的 tag glob 只是初步篩選；
 read-only validation job 再以完整正規式拒絕非法名稱，確認 checkout HEAD 等於 tag commit、
 且 commit 已在 `origin/develop` 可核對歷史，然後在該 commit 重跑上述兩個指令的全部檢查。
 任何失敗都不進入 publish job。develop 歷史需完整，checkout 使用 `fetch-depth: 0` 取得完整歷史與遠端分支 refs。
@@ -122,11 +124,11 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 實際 GitHub Release 建立、附件上傳、Latest 狀態及重跑拒絕行為在本次交付為
 **NOT LIVE-TESTED**；未建立任何專案 Beta tag 或 Release。
 
-## v0.2 Alpha 專用流程
+## v0.2 預發布流程（Alpha、Beta、RC）
 
-目前設定的版本是 `v0.2.0-alpha.8`，是否已發布以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.8)為準。`v0.2.0-alpha.2` 於 2026-10-19、`v0.2.0-alpha.3` 至 `v0.2.0-alpha.5` 於 2026-12-30、`v0.2.0-alpha.6` 於 2026-12-31 依同一流程發布，prepare 與 publish 都成功，Latest 維持 v0.1.4。準備 alpha.8 時，`v0.2.0-alpha.7` 的 Tag 尚未推送，它的內容已全部包含在 alpha.8。
+同一套流程用於 v0.2 的 Alpha、Beta 與 RC，檔名沿用 alpha。目前設定的版本是 `v0.2.0-beta.1`，是否已發布以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-beta.1)為準。`v0.2.0-alpha.2` 於 2026-10-19、`v0.2.0-alpha.3` 至 `v0.2.0-alpha.5` 於 2026-12-30、`v0.2.0-alpha.6` 與 `v0.2.0-alpha.8` 於 2026-12-31 依同一流程發布，prepare 與 publish 都成功，Latest 維持 v0.1.4。`v0.2.0-alpha.7` 沒有發布，內容併入 alpha.8。
 
-### 準備下一版 Alpha
+### 準備下一個預發布版
 
 每一版都要另開準備 PR，並同時更新：
 
@@ -139,9 +141,9 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 
 ### 流程與安全條件
 
-`.github/workflows/alpha-v02.yml` 在此準備 PR 更新時只驗證並保存候選附件，來源固定為 PR 當次的 develop-0.2 base SHA；不發布 feature-only 內容、不建立 Tag。真正發布僅接受日後經使用者另行明確授權推送的精確 `v0.2.0-alpha.8` Tag，來源為 Tag commit，且必須在 origin/develop-0.2 歷史中。現有 v0.1 Beta／Stable workflows 保持原樣；Alpha 不使用 Beta 的 origin/develop 閘門。
+`.github/workflows/alpha-v02.yml` 在此準備 PR 更新時只驗證並保存候選附件，來源固定為 PR 當次的 develop-0.2 base SHA；不發布 feature-only 內容、不建立 Tag。真正發布僅接受日後經使用者另行明確授權推送的精確 `v0.2.0-beta.1` Tag，來源為 Tag commit，且必須在 origin/develop-0.2 歷史中。v0.1 的 Beta workflow 只接受 `v0.1.*-beta.*` Tag，不會被 v0.2 的 Tag 觸發；v0.1 的 Stable workflow 保持原樣。v0.2 的預發布版不使用 v0.1 Beta 的 origin/develop 閘門。
 
-選用 Tag 觸發是因為本專案預設分支為 main，而 workflow_dispatch 的手動入口有預設分支可用性限制；不為啟用此流程而更動 main。此 PR 一律只走讀取權限的 prepare job；publish job 必須為本 repo 的精確 Alpha Tag push 且 prepare 成功，才有 contents:write。
+選用 Tag 觸發是因為本專案預設分支為 main，而 workflow_dispatch 的手動入口有預設分支可用性限制；不為啟用此流程而更動 main。此 PR 一律只走讀取權限的 prepare job；publish job 必須為本 repo 的精確預發布 Tag push 且 prepare 成功，才有 contents:write。
 
 腳本要求完整歷史、checkout HEAD 精確等於完整 40 字來源 SHA、來源乾淨且已整合 develop-0.2。PR 的 workflow／notes 來自該 PR 的 merge checkout，ZIP 則來自已整合的 base；這是可審查的舊 base 候選，不是 PR 已合併。準備 PR 另行審查並獲授權合併後，須重新核對 develop-0.2 HEAD、以最終整合 commit 重建附件／hash，確認後再另外授權建立 Tag，不能在本輪做。
 
@@ -151,7 +153,7 @@ Actions artifact 保存 7 天，包含 sa-legal-skills.zip、SHA256SUMS.txt、SO
 python3 scripts/prepare_alpha.py --source /path/to/integrated-checkout --commit FULL_SHA --output /tmp/fresh-alpha-candidate
 ```
 
-來源未整合即拒絕，不得改正式 ref 來通過驗證。`scripts/validate.py` 核對固定的封裝檔案，並保留 v0.1 Beta 契約，Alpha 不呼叫 --beta-tag。
+來源未整合即拒絕，不得改正式 ref 來通過驗證。`scripts/validate.py` 核對固定的封裝檔案，並保留 v0.1 Beta 契約，v0.2 不呼叫 --beta-tag。
 
 未來授權的 Tag push 經 prepare 後，publish job 重驗 checksum／來源 SHA、拒絕已存在 Release（包括 Draft，查詢非 404 也拒絕），核對已存在 Tag 的 peeled commit，建立 `--draft --prerelease --latest=false`，下載並逐位元組核對兩份附件後才公開 Pre-release，仍為 `--latest=false`，再確認既有 Latest 沒有替換。不建立／移動 Tag、不使用 stable --latest、不覆寫既有正式版本。
 

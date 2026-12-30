@@ -1,4 +1,5 @@
 """Source gate tests using local Git fixtures; no GitHub writes or release tags."""
+from fnmatch import fnmatchcase
 import importlib.util
 import json
 from pathlib import Path
@@ -8,6 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+PRERELEASE = r'v0\.2\.0-(?:alpha|beta|rc)\.\d+'
 spec = importlib.util.spec_from_file_location('prepare_alpha', ROOT / 'scripts/prepare_alpha.py')
 alpha = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(alpha)
@@ -54,7 +56,7 @@ class AlphaSourceTests(unittest.TestCase):
         self.assertIn('branches: [develop-0.2]', workflow)
         self.assertIn(f"tags: ['{alpha.TAG}']", workflow)
         # One explicit version everywhere: a leftover older tag must fail here.
-        self.assertEqual(set(re.findall(r'v0\.2\.0-alpha\.\d+', workflow)), {alpha.TAG})
+        self.assertEqual(set(re.findall(PRERELEASE, workflow)), {alpha.TAG})
         self.assertIn(f'RELEASE_TAG: {alpha.TAG}', workflow)
         self.assertIn("if: github.event_name == 'push'", workflow)
         self.assertIn(f"github.ref == 'refs/tags/{alpha.TAG}'", workflow)
@@ -62,6 +64,15 @@ class AlphaSourceTests(unittest.TestCase):
         self.assertIn('--draft=false --prerelease --latest=false', workflow)
         self.assertNotIn('--method POST', workflow)  # Workflow never creates tags.
         self.assertNotIn('--clobber', workflow)
+
+    def test_v01_beta_workflow_ignores_v02_tags(self):
+        # The v0.1 Beta workflow requires origin/develop, so a v0.2 tag must not start it.
+        workflow = (ROOT / '.github/workflows/beta-release.yml').read_text()
+        patterns = re.findall(r"'([^']+)'", re.search(r'tags: \[([^\]]+)\]', workflow).group(1))
+        self.assertTrue(any(fnmatchcase('v0.1.5-beta.1', pattern) for pattern in patterns))
+        for tag in (alpha.TAG, 'v0.2.0-beta.1', 'v0.2.0-rc.1', 'v0.2.0'):
+            with self.subTest(tag=tag):
+                self.assertFalse(any(fnmatchcase(tag, pattern) for pattern in patterns))
 
     def test_current_alpha_has_notes_title_and_matching_entry_pages(self):
         notes = ROOT / 'docs/releases'
@@ -81,7 +92,7 @@ class AlphaSourceTests(unittest.TestCase):
         for page in ('START-HERE.md', 'docs/first-time-user.md'):
             text = (ROOT / page).read_text()
             with self.subTest(page=page):
-                self.assertEqual(set(re.findall(r'v0\.2\.0-alpha\.\d+', text)), {alpha.TAG})
+                self.assertEqual(set(re.findall(PRERELEASE, text)), {alpha.TAG})
                 self.assertNotRegex(text, r'/(?:blob|tree)/(?:[0-9a-f]{7,40}|feature|develop|main)\b')
 
     def test_modified_source_rejected(self):
