@@ -151,13 +151,13 @@ These rules apply to every document mode. Use native underline formatting, not u
 - Unchanged wording: do not underline it.
 - Diff underlining must not cover whitespace characters in either comparison column, especially the single U+3000 between the article number and first-paragraph text. Split runs or otherwise apply formatting to changed text only; do not underline a whole run that also contains whitespace. “Entirely new provision, fully underlined” means all added textual content, excluding structural whitespace; retain the required U+3000 without underlining it.
 - Entirely new provision:
-  - 修正條文欄：新增條文的文字內容加底線，不包含結構性空白字元。
-  - 現行條文欄：填「（本條新增）」；「（本條新增）」本身不加底線。無正式範本另有規定時，在儲存格內靠左排列，不得置中。
+  - 修正條文欄：新增條文全文加底線，包含完整的條號（「第」與「條」也要），不包含結構性空白字元。
+  - 現行條文欄：填「（本條新增）」；「（本條新增）」本身不加底線。無正式範本另有規定時，在儲存格內靠左排列，縮排為 0，不得置中。
   - 說明欄：填具體增訂理由。
 - When wording is moved or copied **from another instrument into the target instrument**, judge the 現行條文欄 only against the verified current text of the **target instrument**. If the target instrument does not already contain that provision at the corresponding location, it is an entirely new provision in the target instrument: 現行條文欄 must be 「（本條新增）」, not 「○○法第 X 條」 or the source instrument's text. Record the source instrument, original article number, and migration relationship in the 說明欄 or a working-version source map. Source text may be reproduced separately for traceability, but it must not be presented as the target instrument's 現行條文.
 - Entirely deleted provision:
-  - 修正條文欄：填「（刪除）」；「（刪除）」本身不加底線。
-  - 現行條文欄：原條文全文加底線。
+  - 修正條文欄：填「（刪除）」；「（刪除）」本身不加底線，排列方式和「（本條新增）」相同。
+  - 現行條文欄：原條文全文加底線，包含完整的條號。
   - 說明欄：填具體刪除理由。
 - Renumbering alone, where the substance is unchanged: show the appropriate provision locations, explain the renumbering in 說明, and underline only the numeral characters that changed. 「第」, 「條」, unchanged numeral characters and the unchanged body stay un-underlined. For example, 「第一條」→「第五條」 underlines only 「一」 in 現行條文 and only 「五」 in 修正條文; 「第十條」→「第十一條」 underlines only the added 「一」 in 修正條文. Apply the same rule to 款 and 目 numbers and to cross-references, without underlining 「、」 or 「（）」.
 
@@ -165,9 +165,9 @@ If adding or deleting a 項, 款, or 目 changes later numbering, distinguish pu
 
 Before delivery, compare each table row against the verified source and final draft. Confirm that each underlined span corresponds to a real addition, deletion, or replacement and that no unchanged text is underlined.
 
-Then check the finished document, by program where possible. In every row with text in both columns, take the underlined characters out of both cells, and drop line breaks and empty paragraphs. What is left must be identical, character for character. No difference is acceptable: an added or deleted 款, 目 or 項 is fully underlined and leaves nothing behind. Fix every difference; it is an unintended change or a missing underline, for example a renumbered 「（三）」→「（四）」 marked in only one column. Report how many rows were compared. Also narrow each underlined pair to the characters that changed: 「十日」→「十五日」 underlines only 「五」, and nothing in 現行條文.
+Then check the finished document, by program where possible. In every row with text in both columns, take the underlined characters out of both cells, and drop line breaks and empty paragraphs. What is left must be identical, character for character. No difference is acceptable: an added or deleted 款, 目 or 項 is fully underlined and leaves nothing behind. Fix every difference; it is an unintended change or a missing underline, for example a renumbered 「（三）」→「（四）」 marked in only one column. Report how many rows were compared. In a row that adds or deletes a whole article, every character except whitespace must be underlined, including the whole article number. Also narrow each underlined pair to the characters that changed: 「十日」→「十五日」 underlines only 「五」, and nothing in 現行條文.
 
-Check the text outside the table against the table as well. The numbers of articles added, deleted and amended in 修正總說明 must match its rows; say whether rows that change only the article number are counted. Keep drafting notes, such as a remark that half-width characters were preserved, in your reply, not in the document.
+Check the text outside the table against the table as well. The numbers of articles added, deleted and amended in 修正總說明 must match its rows; say whether rows that change only the article number are counted. For every row that cites or applies another article, look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number. For example, when 「依第二十條之標準」 becomes 「依第二十一條之標準」 and that article also raises a limit from 三千元 to 五千元, the limit that applies here changes too. Keep drafting notes, such as a remark that half-width characters were preserved, in your reply, not in the document.
 
 ## Reasons and language
 
