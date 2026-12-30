@@ -115,13 +115,15 @@ class GoogleDocsContractTests(unittest.TestCase):
             'The other rows apply to 12 pt table cells',
             'A physical line wrap does not create a new 項', '款 and 目 are separate paragraphs but not 項',
             '`pinTableHeaderRows` (`pinnedHeaderRowsCount: 1`)',
-            '`updateTableRowStyle` (`preventOverflow: true`)', 'let longer rows split across pages',
+            'Let every row, short or long, continue onto the next page', 'leave `preventOverflow` off',
             '`keepLinesTogether=true`', 'only where it leaves no large blank area',
             'Never fix pagination by truncating text',
             'Earlier acceptance of the template does not verify a new copy, model or platform',
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, section)
+        # Keeping rows whole left large blank areas in the reviewed output.
+        self.assertNotIn('preventOverflow: true', drafting())
         # Stated once, so two copies of a value cannot drift apart.
         for value in ('139.5 pt', '42 / 56 pt', 'pinTableHeaderRows', '「七」→「五」', 'UTF-16'):
             with self.subTest(stated_once=value):
