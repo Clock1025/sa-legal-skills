@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from docx_reference import NS, W, check_docx, expand_row, load_cases, write_docx
+from docx_reference import INDENTS, NS, W, check_docx, expand_row, load_cases, write_docx
 
 
 class DocxQualityTests(unittest.TestCase):
@@ -142,6 +142,21 @@ class DocxQualityTests(unittest.TestCase):
                         '以使用者要求或該正式範本為準'):
             with self.subTest(clause=literal):
                 self.assertIn(literal,text)
+
+    def test_layout_rules_match_the_google_docs_profile(self):
+        # The document modes share these layout rules; units differ (C = one character).
+        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/SKILL.md').read_text()
+        for literal in ('條號＋第一項基本左縮排 C、首行使用凸排 C','因此首行 2C、續行 C',
+                        '款的基本左縮排為 2C、首行凸排 C，因此首行 C、續行 2C',
+                        '目的基本左縮排為 3C、首行凸排 C，因此首行 2C、續行 3C',
+                        '提案「說明」的各點（一、二、…）各自使用獨立 paragraph',
+                        '首行 0、續行 C，即凸排一字','對照表說明欄有分點時相同；沒有分點時不縮排',
+                        '並在「修正草案對照表」之前換行','不得縮寫名稱、縮小字級或插入換行字元'):
+            with self.subTest(clause=literal):
+                self.assertIn(literal,text)
+        # The rebuildable reference files already use the same 款／目 offsets at 12 pt.
+        self.assertEqual(INDENTS['item'],{'left':'480','hanging':'240'})
+        self.assertEqual(INDENTS['subitem'],{'left':'720','hanging':'240'})
 
     def test_skill_pagination_and_validation_limit_clauses_static_only(self):
         text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/SKILL.md').read_text()
