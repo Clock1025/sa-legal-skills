@@ -1,6 +1,30 @@
-# v0.2 Alpha 發布準備紀錄
+# v0.2 預發布準備紀錄
+
+## v0.2.0-beta.1（準備中）
+
+**狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-beta.1)為準。
+
+**發布依據：** 維護者於 2026-12-31 表示，協作者本人測試並看過成品、確認沒有問題後，可以發布 Beta 與正式版。
+
+**納入內容：**
+
+- alpha.8 的全部內容。
+- [PR #52](https://github.com/Clock1025/sa-legal-skills/pull/52)：依 ChatGPT 的實測，補上縮排、字級、連帶影響與條號底線的規則。
+- 本準備 PR：讓 v0.2 的發布流程支援 Beta，並更新版本說明與試用入口。
+
+**與 alpha.8 的差別：** v0.1 的 Beta 流程原本會被所有 Beta Tag 觸發，但它只接受 `develop` 的 commit，因此改為只接受 v0.1 的 Tag。v0.2 的來源檢查、封裝驗證與防止覆寫都沒有改變，ZIP 仍是 8 個檔案。
+
+**發布步驟：**
+
+1. 合併本 PR。
+2. 核對 `develop-0.2` 的最新 commit 與 CI。
+3. 以該 commit 執行 `prepare_alpha.py`，核對附件與 SHA-256。
+4. 由維護者對該 commit 建立並推送 `v0.2.0-beta.1` 輕量 Tag。
+5. 檢查 Actions、附件、Pre-release 標記與 Latest。
 
 ## v0.2.0-alpha.8（2026-12-31）
+
+> 以下是發布前的準備紀錄。該版已於 2026-12-31 發布，Tag 由維護者推送到 `6b5ab77cfd8486531bee4842bf6c8d9b0a2ad618`；[發布流程](https://github.com/Clock1025/sa-legal-skills/actions/runs/52822883048)成功，附件、Pre-release 標記與 Latest 都已核對。
 
 **狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.8)為準。
 
@@ -23,7 +47,7 @@
 
 ## v0.2.0-alpha.7（2026-12-31）
 
-> 以下是準備紀錄。準備 alpha.8 時，本版的 Tag 尚未推送。
+> 以下是準備紀錄。本版沒有發布，內容併入 alpha.8。
 
 **狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.7)為準。
 
@@ -134,7 +158,7 @@
 
 2026-10-16 核對：PR #33 已合併；develop-0.2 實際 HEAD 為 b52851e741052c1da009cb23068df73100b146b2，與使用者提供的 merge commit 一致。Alpha.2 Tag／Release 尚不存在；Latest 為 v0.1.4，正式 Tag 指向 6aa5c775d8ea011ea4b2380ef467591a6966070a。
 
-本準備 PR 加入獨立 Alpha workflow、來源 gate／附件產生腳本及測試、繁中 notes 和發布前後皆成立的 START-HERE 發布狀態說明。三份核心 Skill 不變。完整操作與預設不發布行為見 [CI/CD](../ci-cd.md#v02-alpha-專用流程)。
+本準備 PR 加入獨立 Alpha workflow、來源 gate／附件產生腳本及測試、繁中 notes 和發布前後皆成立的 START-HERE 發布狀態說明。三份核心 Skill 不變。完整操作與預設不發布行為見 [CI/CD](../ci-cd.md#v02-預發布流程alphabetarc)。
 
 待使用者審查：流程的 PR 僅準備、日後精確 Alpha Tag push 才發布的條件及另行授權；準備 PR 不自行合併。PR 整合後須再次核對 develop-0.2 HEAD，選最終來源 SHA、重建並審查附件／SHA256SUMS.txt，再決定實際發布。現在對 b52851e 產生的候選只證明目前已整合內容可封裝，不是尚未合併的準備 PR 已成為發布來源；入口修正整合後 ZIP hash 會改變。
 

@@ -17,6 +17,6 @@
 未來建立新版本時，先新增版本檔與 titles.json 對應項，確認 CI 檢查通過，再於正式 Release 發布流程引用。現有 `stable-release-v0.1.4.yml` 為版本專用工作流，不會因更新此目錄自動重發 v0.1.4。
 
 
-## v0.2 Alpha 發布準備
+## v0.2 預發布版
 
-[v0.2.0-alpha.8 版本說明](v0.2.0-alpha.8.md)是否已發布，以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.8)為準。它包含 [v0.2.0-alpha.7](v0.2.0-alpha.7.md) 的全部內容；準備 alpha.8 時，alpha.7 的 Tag 尚未推送。準備過程見[準備紀錄](alpha-v02-preparation.md)，操作方式見[專用流程](../ci-cd.md#v02-alpha-專用流程)。[v0.2.0-alpha.2](v0.2.0-alpha.2.md) 於 2026-10-19 發布，[v0.2.0-alpha.3](v0.2.0-alpha.3.md)、[v0.2.0-alpha.4](v0.2.0-alpha.4.md) 與 [v0.2.0-alpha.5](v0.2.0-alpha.5.md) 於 2026-12-30 發布，[v0.2.0-alpha.6](v0.2.0-alpha.6.md) 於 2026-12-31 發布。
+[v0.2.0-beta.1 版本說明](v0.2.0-beta.1.md)是否已發布，以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-beta.1)為準。準備過程見[準備紀錄](alpha-v02-preparation.md)，操作方式見[預發布流程](../ci-cd.md#v02-預發布流程alphabetarc)。[v0.2.0-alpha.2](v0.2.0-alpha.2.md) 於 2026-10-19 發布，[v0.2.0-alpha.3](v0.2.0-alpha.3.md)、[v0.2.0-alpha.4](v0.2.0-alpha.4.md) 與 [v0.2.0-alpha.5](v0.2.0-alpha.5.md) 於 2026-12-30 發布，[v0.2.0-alpha.6](v0.2.0-alpha.6.md) 與 [v0.2.0-alpha.8](v0.2.0-alpha.8.md) 於 2026-12-31 發布。[v0.2.0-alpha.7](v0.2.0-alpha.7.md) 沒有發布，內容併入 alpha.8。

@@ -1,4 +1,4 @@
-name: v0.2 Alpha preparation and release
+name: v0.2 pre-release preparation and release
 
 on:
   pull_request:
@@ -10,13 +10,13 @@ on:
       - 'docs/releases/**'
       - 'START-HERE.md'
   push:
-    tags: ['v0.2.0-alpha.8']
+    tags: ['v0.2.0-beta.1']
 
 permissions:
   contents: read
 
 concurrency:
-  group: v0.2.0-alpha.8-release
+  group: v0.2.0-beta.1-release
   cancel-in-progress: false
 
 jobs:
@@ -54,26 +54,26 @@ jobs:
       - name: Retain candidate assets, source and release notes for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: v0.2.0-alpha.8-candidate
+          name: v0.2.0-beta.1-candidate
           path: test-output/alpha/
           if-no-files-found: error
           retention-days: 7
 
   publish:
     needs: prepare
-    if: github.event_name == 'push' && github.repository == 'Clock1025/sa-legal-skills' && github.ref == 'refs/tags/v0.2.0-alpha.8'
+    if: github.event_name == 'push' && github.repository == 'Clock1025/sa-legal-skills' && github.ref == 'refs/tags/v0.2.0-beta.1'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     env:
-      RELEASE_TAG: v0.2.0-alpha.8
+      RELEASE_TAG: v0.2.0-beta.1
       SOURCE_COMMIT: ${{ needs.prepare.outputs.source_commit }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: v0.2.0-alpha.8-candidate
+          name: v0.2.0-beta.1-candidate
           path: package
       - name: Recheck artifact identity and refuse an existing release
         env:
@@ -109,7 +109,7 @@ jobs:
           test "$(gh api "repos/${GH_REPO}/commits/${RELEASE_TAG}" --jq .sha)" = "$SOURCE_COMMIT"
           gh release create "$RELEASE_TAG" package/sa-legal-skills.zip package/SHA256SUMS.txt \
             --repo "$GH_REPO" --verify-tag --draft --prerelease --latest=false \
-            --title 'v0.2.0-alpha.8 — 交付前自我檢查、連帶影響與標楷體' --notes-file package/RELEASE-NOTES.md
+            --title 'v0.2.0-beta.1 — 三種文件模式與交付前自我檢查' --notes-file package/RELEASE-NOTES.md
           test "$(gh release view "$RELEASE_TAG" --json isDraft,isPrerelease --jq '[.isDraft,.isPrerelease] | join(",")')" = 'true,true'
           test "$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[].name] | sort | join(",")')" = 'SHA256SUMS.txt,sa-legal-skills.zip'
           gh release download "$RELEASE_TAG" --dir downloaded --pattern sa-legal-skills.zip --pattern SHA256SUMS.txt

@@ -1,7 +1,8 @@
 name: Beta Pre-release
 on:
   push:
-    tags: ['v*.*.*-beta.*']
+    # v0.1.x only: v0.2 pre-releases use alpha-v02.yml and the develop-0.2 gate.
+    tags: ['v0.1.*-beta.*']
 permissions:
   contents: read
 concurrency:
