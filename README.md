@@ -2,7 +2,7 @@
 
 本 repository 提供學生自治組織使用的法規審查與修法輔助 Agent Skills。核心分工是：人負責制度與政策選擇；AI 協助整理想法、檢查漏洞與連動影響，並轉寫為正式法規文字及提案文件。
 
-**受邀參加 v0.2.0-alpha.5 封閉試用？** 請從 [固定版本試用入口](START-HERE.md#封閉-alpha-試用先從這裡開始)及 [Google Docs 新手操作卡](docs/first-time-user.md#google-docs-首次試用操作卡)開始。Alpha.5 是否已發布以 [Alpha.5 發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.5)為準；請勿使用下方最新正式版附件作本次測試。
+**受邀參加 v0.2.0-alpha.6 封閉試用？** 請從 [固定版本試用入口](START-HERE.md#封閉-alpha-試用先從這裡開始)及 [Google Docs 新手操作卡](docs/first-time-user.md#google-docs-首次試用操作卡)開始。Alpha.6 是否已發布以 [Alpha.6 發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.6)為準；請勿使用下方最新正式版附件作本次測試。
 
 第一次使用？從[新手引導](docs/first-time-user.md)開始；不確定提示詞貼哪裡或如何提供檔案，可看[平台使用指南](docs/platforms/)。
 
@@ -10,7 +10,7 @@
 
 ## v0.2 開發方向
 
-本開發線採「Google Docs 優先、DOCX 並存」：依當前工具與文件編輯權限辨識能力，優先局部編輯既有文件，逐項寫入已確認內容，使用版本條件保護協作者修改並讀回驗證；Google Docs 操作失敗、缺少權限或版本衝突無法安全解決時，停止相關操作、保留現況並回報原因、已完成部分及不確定狀態，不自動轉成 DOCX，也不擅自建立替代文件或覆蓋其他文件。只有使用者明確選擇 DOCX 時，才使用完整、獨立的 DOCX 流程。這是 prompt-only Skill 操作規範，沒有新增 Google Docs 後端或保證任何模型已有整合能力。Word 直接編輯模式還在實測，尚未放進發布包。
+本開發線採「Google Docs 優先、DOCX 並存」：依當前工具與文件編輯權限辨識能力，優先局部編輯既有文件，逐項寫入已確認內容，使用版本條件保護協作者修改並讀回驗證；Google Docs 操作失敗、缺少權限或版本衝突無法安全解決時，停止相關操作、保留現況並回報原因、已完成部分及不確定狀態，不自動轉成 DOCX，也不擅自建立替代文件或覆蓋其他文件。只有使用者明確選擇 DOCX 時，才使用完整、獨立的 DOCX 流程。這是 prompt-only Skill 操作規範，沒有新增 Google Docs 後端或保證任何模型已有整合能力。直接編輯 Word 文件的模式從 v0.2.0-alpha.6 起開放試用。
 
 詳見 [Google Docs 工作流程](docs/google-docs-workflow.md)及 [alpha.1 基礎紀錄](docs/development/v0.2.0-alpha.1.md)、[alpha.2 母版流程及驗證](docs/development/v0.2.0-alpha.2.md)、[alpha.3 排版及母版實測](docs/development/google-docs-typography.md)與 [文件模式](docs/development/document-modes.md)。Google Docs 穩定前採 Alpha／Beta／RC 預發布，不直接發布 Stable；v0.1.x 持續獨立改善法律規範與 DOCX，必要共用修正經審查同步。
 
@@ -65,7 +65,7 @@ Codespaces 不是必要條件，只是方便使用 repository 的方式；也可
 ## Skills
 
 - **[`regulation-review`](skills/regulation-review/SKILL.md)**：審查現行法規、制度、程序或行為。核實適用規範與有效版本，分析位階衝突、權限、程序、法律時點及條文一致性，並依據資料說明結論與不確定之處。
-- **[`amendment-drafting`](skills/amendment-drafting/SKILL.md)**：在制度方向已確認或足以草擬時，製作修正、制定或刪除條文、案由、修正總說明、修正條文對照表、提案 Email 草稿。正式文件的製作規則依模式分開：[Google Docs](skills/amendment-drafting/modes/google-docs.md)、[DOCX](skills/amendment-drafting/modes/docx.md)，以及實測中的 [Word](skills/amendment-drafting/modes/word.md)。
+- **[`amendment-drafting`](skills/amendment-drafting/SKILL.md)**：在制度方向已確認或足以草擬時，製作修正、制定或刪除條文、案由、修正總說明、修正條文對照表、提案 Email 草稿。正式文件的製作規則依模式分開：[Google Docs](skills/amendment-drafting/modes/google-docs.md)、[Word](skills/amendment-drafting/modes/word.md)、[DOCX](skills/amendment-drafting/modes/docx.md)。
 - **[`large-scale-reform`](skills/large-scale-reform/SKILL.md)**：管理整部章程、組織法規或多個相連制度的大規模改革；整理制度架構與問題、追蹤決策狀態、保留決策紀錄、處理暫緩事項及法規連動，再將已足夠明確的部分交由 `amendment-drafting`。
 
 ## 典型組合

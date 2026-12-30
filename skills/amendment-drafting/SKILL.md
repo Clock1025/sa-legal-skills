@@ -14,7 +14,7 @@ The legal, layout, template and underline rules in this file apply to every form
 | Mode | Use it when | Mode file | Status |
 | --- | --- | --- | --- |
 | Google Docs | The user gives a Google Docs document or template, or has not chosen a format | [`modes/google-docs.md`](modes/google-docs.md) | prerelease |
-| Word | The user asks you to edit the document open in Word, or you run inside Word | [`modes/word.md`](modes/word.md) | testing (not in release packages) |
+| Word | The user asks you to edit the document open in Word, or you run inside Word | [`modes/word.md`](modes/word.md) | prerelease |
 | DOCX | The user explicitly asks for a generated DOCX file | [`modes/docx.md`](modes/docx.md) | prerelease |
 
 - For text in the chat, this file is enough. For a document, choose one mode and read its file completely before any document work; the other mode files are not needed.
