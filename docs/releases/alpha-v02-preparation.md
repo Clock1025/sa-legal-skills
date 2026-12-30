@@ -9,6 +9,7 @@
 **納入內容：**
 
 - alpha.8 的全部內容。
+- [PR #52](https://github.com/Clock1025/sa-legal-skills/pull/52)：依 ChatGPT 的實測，補上縮排、字級、連帶影響與條號底線的規則。
 - 本準備 PR：讓 v0.2 的發布流程支援 Beta，並更新版本說明與試用入口。
 
 **與 alpha.8 的差別：** v0.1 的 Beta 流程原本會被所有 Beta Tag 觸發，但它只接受 `develop` 的 commit，因此改為只接受 v0.1 的 Tag。v0.2 的來源檢查、封裝驗證與防止覆寫都沒有改變，ZIP 仍是 8 個檔案。
