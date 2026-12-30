@@ -50,14 +50,15 @@ Word has no write that is rejected when someone else has changed the text. Reduc
 ## Table and page
 
 - Repeat the header row by setting the table's header row count to 1. Let every row break across pages.
-- After adding rows, check the border color. Word on the web has turned black borders green after rows were added. Set the borders back to black (`#000000`). Rebuild the table only if nothing else works, nobody else is editing, and you have just read its full content.
+- After adding rows, check the border color. In both tests that added rows in Word on the web, black borders turned green after rows were added. Set the borders back to black (`#000000`); in one test that had no effect. Rebuild the table only if nothing else works, nobody else is editing, and you have just read its full content. Word joins two tables that touch, so keep a paragraph between the old and the new table until the old one is deleted, then check that only one table is left.
 - Start the comparison title on a new page with paragraph formatting, not with blank lines.
-- Word on the web may not let you read the paper size and margins. Do not guess: report them as not checked and ask the user to check them in desktop Word. If the long-title rule needs the usable width, derive it from something you can read, such as the table width, and say how you got it.
+- Word on the web may not let you read the paper size and margins, and page settings found in the document's OOXML there may be defaults instead of the real ones. Do not guess: report them as not checked and ask the user to check them in desktop Word.
+- **Long title.** The usable width in the shared rule is the page width minus the side margins. Do not use the table width, which can be smaller: in a test, that put one character too many on the first line and split a word. The accepted template (A4, comparison table 418.5 pt wide) has 80 pt side margins, so its usable width is 435.3 pt. For any other template whose margins you cannot read, ask the user for the left and right margins (「版面配置」→「邊界」). After setting the indents, tell the user where the title should break and ask them to look. If the first line holds one character too many, add half a character width to each side (10 pt for a 20 pt title); if one too few, subtract it.
 
 ## Verify and deliver
 
 1. Read the document again and compare text, styles, underline, header row, borders, leftover placeholders and revision marks with the intended result.
-2. You usually cannot see the page itself. Report **VISUAL QA: NOT TESTED** and ask the user to open the document in desktop Word on a computer that has 標楷體, then check that the paper is A4, the title breaks before 「修正草案對照表」 and every page repeats the header row.
+2. You usually cannot see the page itself. Report **VISUAL QA: NOT TESTED** and ask the user to open the document in desktop Word on a computer that has 標楷體, then check that the paper is A4, the title breaks where you planned, and every page repeats the header row.
 3. For a PDF, desktop Word can save it directly: 「檔案」→「另存新檔」→「PDF」. Ask the user to check that the text is still 標楷體. The browser printing needed for Google Docs is not needed here.
 4. Before the user sends the file as a formal document, remind them that Word stores the last editor's name and information about the assistant's add-in. In desktop Word, 「檔案」→「資訊」→「檢查問題」→「檢查文件」 can remove it.
 5. Report separately: text, formatting readback, page view, and editing by several people.
