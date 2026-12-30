@@ -4,7 +4,7 @@
 
 ## 準備及證據
 
-在可用平台先完整讀取測試 commit 的 `amendment-drafting/SKILL.md`；由使用者當次指定並授權複製母版、編輯虛構副本及進行過期 revision 拒絕測試。不要把私人母版／副本 URL、ID 或案件內容提交到公開 repo。每案證據存於使用者授權的私人案件紀錄：
+在可用平台先完整讀取測試 commit 的 `amendment-drafting/SKILL.md` 與 `amendment-drafting/modes/google-docs.md`；由使用者當次指定並授權複製母版、編輯虛構副本及進行過期 revision 拒絕測試。不要把私人母版／副本 URL、ID 或案件內容提交到公開 repo。每案證據存於使用者授權的私人案件紀錄：
 
 - 平台／工具／模型、Skill commit、執行日期、母版授權與副本身分核對、實際 tab、讀取範圍、前後 revision。
 - 每批預期文字／樣式、實際請求與回應狀態、讀回文字／結構／有效 underline runs、未完成及不確定結果；不存密鑰。

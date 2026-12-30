@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Usage: package-release.sh [prerelease|stable]
+# Document modes are packaged by the status in their own file:
+# testing = never, prerelease = Alpha/Beta/RC only, accepted = every package.
+CHANNEL="${1:-prerelease}"
 REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if ! command -v python3 >/dev/null 2>&1; then
@@ -8,21 +12,35 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
-python3 - "$REPO_ROOT" <<'PY'
+python3 - "$REPO_ROOT" "$CHANNEL" <<'PY'
 from pathlib import Path
 import os
+import re
 import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(sys.argv[1]).resolve()
-members = (
+packaged = {"prerelease": {"prerelease", "accepted"}, "stable": {"accepted"}}
+if sys.argv[2] not in packaged:
+    raise SystemExit(f"Error: unknown package channel: {sys.argv[2]}")
+members = [
     "START-HERE.md",
     "LICENSE",
     "skills/regulation-review/SKILL.md",
     "skills/large-scale-reform/SKILL.md",
     "skills/amendment-drafting/SKILL.md",
-)
+]
+modes = []
+for path in sorted((root / "skills/amendment-drafting/modes").glob("*.md")):
+    header = re.match(r"---\nmode: ([a-z-]+)\nstatus: (testing|prerelease|accepted)\n---\n", path.read_text(encoding="utf-8"))
+    if header is None or header.group(1) != path.stem:
+        raise SystemExit(f"Error: invalid document mode header: {path.name}")
+    if header.group(2) in packaged[sys.argv[2]]:
+        modes.append(f"skills/amendment-drafting/modes/{path.name}")
+if not modes:
+    raise SystemExit(f"Error: no document mode may be packaged for the {sys.argv[2]} channel.")
+members += modes
 missing = [name for name in members if not (root / name).is_file()]
 if missing:
     for name in missing:

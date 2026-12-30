@@ -46,7 +46,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 驗證必要檔案、Skill name/description/heading、入口引用與唯一 canonical prompt 標題；
-實際執行既有打包腳本，核對 ZIP 精確五個檔案、來源位元組、CRC 及解壓內容。
+實際執行既有打包腳本，核對 ZIP 只有預期的檔案（五個基本檔案，加上可發布的[文件模式](development/document-modes.md#狀態與發布包)）、來源位元組、CRC 及解壓內容。
 刪除前次 ZIP 後各自打包兩次，核對 SHA-256 一致。測試涵蓋缺 Skill、名稱或入口錯誤、
 錯誤 ZIP 內容／檔案清單／格式、故障打包腳本、非法 tag、未合併 commit 及錯誤 checkout。
 任何失敗皆 non-zero exit。ZIP 位於既有 ignored `sa-legal-skills.zip`；測試使用自動清理的暫存目錄。
@@ -133,7 +133,7 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 1. `scripts/prepare_alpha.py` 的 `TAG`。
 2. `.github/workflows/alpha-v02.yml` 的觸發 Tag、發布條件、附件名稱與 Release 標題。
 3. `docs/releases/` 的版本說明與 `titles.json`。
-4. START-HERE 與新手操作卡的固定版本連結，另更新 README 與文件導覽的試用說明。
+4. START-HERE 與新手操作卡的固定版本連結，包含起草時要一併讀取的模式檔；另更新 README 與文件導覽的試用說明。
 
 `tests/test_alpha_release.py` 會檢查前三項與兩份入口文件的版本是否一致，遺漏時測試失敗。入口文件用 Tag 連到 Skill，發布前連結無法開啟，所以準備 PR 合併後應盡快完成發布。
 
@@ -151,7 +151,7 @@ Actions artifact 保存 7 天，包含 sa-legal-skills.zip、SHA256SUMS.txt、SO
 python3 scripts/prepare_alpha.py --source /path/to/integrated-checkout --commit FULL_SHA --output /tmp/fresh-alpha-candidate
 ```
 
-來源未整合即拒絕，不得改正式 ref 來通過驗證。`scripts/validate.py` 保留原有五檔封裝與 v0.1 Beta 契約，Alpha 不呼叫 --beta-tag。
+來源未整合即拒絕，不得改正式 ref 來通過驗證。`scripts/validate.py` 核對固定的封裝檔案，並保留 v0.1 Beta 契約，Alpha 不呼叫 --beta-tag。
 
 未來授權的 Tag push 經 prepare 後，publish job 重驗 checksum／來源 SHA、拒絕已存在 Release（包括 Draft，查詢非 404 也拒絕），核對已存在 Tag 的 peeled commit，建立 `--draft --prerelease --latest=false`，下載並逐位元組核對兩份附件後才公開 Pre-release，仍為 `--latest=false`，再確認既有 Latest 沒有替換。不建立／移動 Tag、不使用 stable --latest、不覆寫既有正式版本。
 
