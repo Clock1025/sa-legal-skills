@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare v0.2.0-alpha.4 artifacts from an integrated commit; never publish."""
+"""Prepare v0.2.0-alpha.5 artifacts from an integrated commit; never publish."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = 'v0.2.0-alpha.4'
+TAG = 'v0.2.0-alpha.5'
 INTEGRATION_REF = 'refs/remotes/origin/develop-0.2'
 
 

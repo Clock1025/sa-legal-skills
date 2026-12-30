@@ -1,6 +1,27 @@
 # v0.2 Alpha 發布準備紀錄
 
+## v0.2.0-alpha.5（2026-12-30）
+
+**狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。維護者已同意拆分起草 Skill，並由協作者實測後再合併；發布本版仍要另外取得同意。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.5)為準。
+
+**納入內容：**
+
+- [PR #42](https://github.com/Clock1025/sa-legal-skills/pull/42)：起草 Skill 拆成共用規則與各文件模式，並依狀態決定發布範圍。已合併。
+- 本準備 PR：發布流程、版本說明與試用入口。START-HERE 與新手操作卡改為說明製作文件要提供兩個檔案。不修改 Skill。
+
+**與 alpha.4 的差別：** 發布流程與檢查步驟沒有改變。ZIP 由 5 個檔案變成 7 個，多了 Google Docs 與 DOCX 的模式檔。Word 模式仍在測試，不在 ZIP 內。測試新增一項檢查：試用入口必須連到每一份可試用的模式檔，也不能連到測試中的模式。
+
+**發布步驟：**
+
+1. 合併本 PR。
+2. 核對 `develop-0.2` 的最新 commit 與 CI。
+3. 以該 commit 執行 `prepare_alpha.py`，核對附件與 SHA-256。
+4. 由維護者對該 commit 建立並推送 `v0.2.0-alpha.5` 輕量 Tag。
+5. 檢查 Actions、附件、Pre-release 標記與 Latest。
+
 ## v0.2.0-alpha.4（2026-12-30）
+
+> 以下是發布前的準備紀錄。該版已於 2026-12-30 發布，Tag 由維護者推送到 `398183f97e82a5f3bfa231e4f5e0b7dcff5c4dbb`；[發布流程](https://github.com/Clock1025/sa-legal-skills/actions/runs/52736348590)成功，附件、Pre-release 標記與 Latest 都已核對。
 
 **狀態：** 準備時 Tag 與 Release 都不存在，Latest 為 v0.1.4。維護者已同意先發布本版，再開始開發 Word 模式。發布結果以[發布頁](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.2.0-alpha.4)為準。
 
