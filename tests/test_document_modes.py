@@ -53,7 +53,7 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertIn(clause, shared())
 
     def test_tool_settings_stay_in_their_own_mode_file(self):
-        only = {'google-docs': ('pinTableHeaderRows', 'indentFirstLine', '139.5 pt', '`DFKai-SB`', 'UTF-16'),
+        only = {'google-docs': ('pinTableHeaderRows', 'indentFirstLine', '`DFKai-SB`', 'UTF-16'),
                 'word': ('header row count', 'Track Changes', '「檢查文件」'),
                 'docx': ('w:tblHeader', 'w:cantSplit', 'w:eastAsia', 'python-docx')}
         for owner, names in only.items():
@@ -88,13 +88,15 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertEqual(points(left.replace('base +', '')), value[1] * size)
                 self.assertEqual(points(line), (value[0] - value[1]) * size)
 
-        docx = rows(mode('docx'), '| 段落 | 左縮排 | 首行 |')
-        size = {'0': 0, 'C': 1, '2C': 2, '3C': 3}
-        for label, value in (('條號＋第一項', first), ('第二項及後續無編號項', later), ('款', k), ('目', m),
-                             ('提案「說明」的各點、對照表說明欄的分點', reason), ('沒有分點的說明欄', plain)):
+        # The 說明 items start three characters in, level with the continuation lines of 案由.
+        docx = rows(mode('docx'), '| 段落 | 母版樣式 | 左縮排 | 首行 |')
+        size = {'0': 0, 'C': 1, '2C': 2, '3C': 3, '4C': 4}
+        for label, value, base in (('條號＋第一項', first, 0), ('第二項及後續無編號項', later, 0), ('款', k, 0), ('目', m, 0),
+                                   ('提案「說明」的各點', proposal, 3), ('對照表說明欄的分點', reason, 0),
+                                   ('沒有分點的說明欄、「（本條新增）」、「（刪除）」', plain, 0)):
             with self.subTest(mode='docx', paragraph=label):
-                left, line = docx[label]
-                self.assertEqual(size[left], value[1])
+                _, left, line = docx[label]
+                self.assertEqual(size[left], base + value[1])
                 self.assertEqual({'0': 0, '凸排 C': -1, '首行縮排 C': 1}[line], value[0] - value[1])
 
     def test_underline_check_is_shared_and_its_examples_hold(self):

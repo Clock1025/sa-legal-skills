@@ -68,7 +68,8 @@ class StableReleaseTests(unittest.TestCase):
             validation.validate_package(root, 'stable')
             with ZipFile(root / 'sa-legal-skills.zip') as archive:
                 names = set(archive.namelist())
-        self.assertEqual(names, {*validation.BASE_MEMBERS, *(f'{validation.MODES}/{name}.md' for name in accepted)})
+        self.assertEqual(names, {*validation.BASE_MEMBERS, validation.WORD_TEMPLATE,
+                                 *(f'{validation.MODES}/{name}.md' for name in accepted)})
         # The notes state the number of files that users will find.
         self.assertIn(f'共有 {len(names)} 個檔案', (ROOT / f'docs/releases/{self.tag}.md').read_text(encoding='utf-8'))
 
@@ -103,7 +104,8 @@ class EntryPageTests(unittest.TestCase):
             text = (ROOT / page).read_text(encoding='utf-8')
             with self.subTest(page=page):
                 self.assertEqual(set(re.findall(VERSION, text)), {version})
-                self.assertNotRegex(text, r'/(?:blob|tree)/(?:[0-9a-f]{7,40}|feature|develop|main)\b')
+                self.assertNotRegex(text, r'/(?:blob|tree|raw)/(?:[0-9a-f]{7,40}|feature|develop|main)\b')
+                self.assertIn(f'/raw/{version}/{validation.WORD_TEMPLATE}', text)
 
     def test_replies_start_with_a_plain_summary(self):
         entry = (ROOT / 'START-HERE.md').read_text(encoding='utf-8')

@@ -8,12 +8,12 @@
 
 | 這次想做什麼 | 需要的檔案 |
 | --- | --- |
-| 在 Google 文件的母版副本裡做修法提案 | 兩個檔案都要：[amendment-drafting：共用規則](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/SKILL.md)、[Google Docs 模式檔](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/modes/google-docs.md) |
-| 產生 DOCX 修法提案 | 兩個檔案都要：[amendment-drafting：共用規則](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/SKILL.md)、[DOCX 模式檔](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/modes/docx.md) |
+| 在 Google 文件做修法提案 | 兩個檔案都要：[amendment-drafting：共用規則](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/SKILL.md)、[Google Docs 模式檔](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/modes/google-docs.md) |
+| 產生 DOCX 修法提案 | 三個檔案都要：[amendment-drafting：共用規則](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/SKILL.md)、[DOCX 模式檔](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/amendment-drafting/modes/docx.md)、[Word 母版](https://github.com/Clock1025/sa-legal-skills/raw/v0.2.0/skills/amendment-drafting/assets/proposal-template.docx) |
 | 核對現行規定或程序 | [regulation-review：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/regulation-review/SKILL.md) |
 | 規劃整體改革、整理待決事項 | [large-scale-reform：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/large-scale-reform/SKILL.md) |
 
-把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。下方唯一提示詞已指定同一個版本。讀完 Skill 才提供案件資料，也就是現行條文全文與版本、已經決定的修改內容和原因，以及提案人。想先試試看，可以用[虛構案件範例](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/examples/fictional-amendment-case.txt)。第一次做文件，可照 [Google Docs 操作卡](docs/first-time-user.md#google-docs-首次操作卡)或 [DOCX 操作卡](docs/first-time-user.md#docx-首次操作卡)逐步進行；只拿到 ZIP 時，可在線看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/first-time-user.md#google-docs-首次操作卡)。
+把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。Word 母版點連結就會下載，直接上傳即可。下方唯一提示詞已指定同一個版本。讀完 Skill 才提供案件資料，也就是現行條文全文與版本、已經決定的修改內容和原因，以及提案人。想先試試看，可以用[虛構案件範例](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/examples/fictional-amendment-case.txt)。第一次做文件，可照 [Google Docs 操作卡](docs/first-time-user.md#google-docs-首次操作卡)或 [DOCX 操作卡](docs/first-time-user.md#docx-首次操作卡)逐步進行；只拿到 ZIP 時，可在線看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/first-time-user.md#google-docs-首次操作卡)。
 
 ## 選擇 Skill
 
@@ -29,9 +29,18 @@
 
 Google Docs 優先，DOCX 完整保留。讀完本次 Skill 後，AI 應依實際工具及文件權限確認能否安全操作 Google Docs，不能只看模型名稱。有既有文件就先讀現況並局部修改；每項已確認修改及時寫入、再讀回核對，保護人工修改。Google Docs 建立、讀取、寫入失敗、缺少權限或版本衝突無法安全解決時，停止相關操作並保留現況，回報原因、已完成部分與未確認結果；不得擅自建立替代 Google Docs、DOCX 或覆蓋其他文件。只有使用者明確選擇 Word 或 DOCX 時，才改用那個模式。這不改變下方完整讀取 Skill 與政策確認的前置要求。
 
-DOCX 模式會另外產生一個檔案，有母版就照母版，沒有就用預設版面。讓 AI 直接編輯打開的 Word 文件（Word 模式）仍在試用，不在本版提供；想試用請看[預發布版](https://github.com/Clock1025/sa-legal-skills/releases)。
+DOCX 模式會另外產生一個檔案。讓 AI 直接編輯打開的 Word 文件（Word 模式）仍在試用，不在本版提供；想試用請看[預發布版](https://github.com/Clock1025/sa-legal-skills/releases)。
 
-母版模式須由你提供並授權使用當次母版；AI 先驗證讀取／複製及安全編輯能力，僅修改經身分核對的副本，原母版不動。已有工作文件時優先續寫原文件；沒有母版或不支援時停止詢問，不擅建替代文件或轉 DOCX。逐條原生填表及擴列、真正底線與格式讀回規範寫在 `amendment-drafting` 的 `SKILL.md` 與 `google-docs.md`，填母版前一定要完整讀取這兩個檔案；無 docs 的 ZIP 也可使用；真人視覺仍須另驗收。
+## 母版
+
+不用自己準備母版。你沒有提供時，AI 會使用本專案的公開空白母版，大家的版面都以同一份為準：
+
+- **Google 文件：** AI 會把[公開母版](https://docs.google.com/document/d/1TYdBxb17cW9CVYCr-OYX53Kb3vx9dtbsyTnq2RNr2Wk/edit)複製到你的雲端硬碟，只修改副本，原本的母版不動。AI 不能複製時，請自己開啟[建立副本的頁面](https://docs.google.com/document/d/1TYdBxb17cW9CVYCr-OYX53Kb3vx9dtbsyTnq2RNr2Wk/copy)，按「建立副本」，再把副本的連結交給 AI。
+- **DOCX：** 使用上方表格裡的 Word 母版。AI 讀不到這個檔案時，會照模式檔做出相同的版面。
+
+想用自己的母版，把連結或檔案交給 AI，它就會改用你的。請確認你有權使用，也不要把私人母版的連結貼到公開的地方。已經有寫到一半的文件時，請直接提供那份文件，AI 會接著寫，不會重新複製。
+
+公開母版適合修正一部現有法規。要制定或廢止整部法規，或你們的文件標題不是「學生議會關係文書」時，請先告訴 AI。完成後請自己看一次內容與畫面。
 
 ## 可複製提示詞
 
@@ -54,7 +63,7 @@ Skill 來源：https://github.com/Clock1025/sa-legal-skills/tree/v0.2.0
 ```
 
 1. **AI 能讀 GitHub 時：**直接提供本頁的固定版本連結與需要的 Skill 路徑，例如 `skills/regulation-review/SKILL.md`，要求 AI 先實際讀取檔案再工作。
-2. **AI 不能讀 GitHub 時：**從下載或解壓縮的資料夾找到 `skills/<Skill 名稱>/SKILL.md`，上傳或貼入 ChatGPT 或其他 AI。製作文件時，再加上 `skills/amendment-drafting/modes/` 裡這次使用的 `google-docs.md` 或 `docx.md`。AI 若讀取失敗，應明確告知，不得宣稱已讀取。
+2. **AI 不能讀 GitHub 時：**從下載或解壓縮的資料夾找到 `skills/<Skill 名稱>/SKILL.md`，上傳或貼入 ChatGPT 或其他 AI。製作文件時，再加上 `skills/amendment-drafting/modes/` 裡這次使用的 `google-docs.md` 或 `docx.md`；做 DOCX 時，也加上 `skills/amendment-drafting/assets/proposal-template.docx`。AI 若讀取失敗，應明確告知，不得宣稱已讀取。
 3. **讀完 Skill 後再提供案件資料：**依該 Skill 要求，逐步提供正式現行法規文本、版本或生效資訊及必要事實；若引用其他法規，也一併提供相關文本。
 
 請接著簡述要處理的問題；待 AI 完整讀取 Skill 後，再依其要求上傳相關正式文件。不同 AI 模型對長文件、規則遵循及 DOCX 產生或格式驗證的能力可能不同；請核對輸出內容與正式來源。實際使用前，請另參閱 README 的「使用限制與免責聲明」。使用本專案不需要 GitHub Codespaces。

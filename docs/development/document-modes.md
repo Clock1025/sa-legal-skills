@@ -9,9 +9,10 @@
 | [`amendment-drafting/SKILL.md`](../../skills/amendment-drafting/SKILL.md) | 各模式共用：法律規則、縮排字數、填母版的原則、底線與理由寫法 |
 | [`modes/google-docs.md`](../../skills/amendment-drafting/modes/google-docs.md) | 複製母版、條件寫入、原生設定、用瀏覽器列印 PDF |
 | [`modes/word.md`](../../skills/amendment-drafting/modes/word.md) | 直接編輯開著的 Word 文件：套用樣式、保護他人修改、交付前檢查 |
-| [`modes/docx.md`](../../skills/amendment-drafting/modes/docx.md) | 產生獨立 DOCX 檔：字型、預設版面、檔案檢查 |
+| [`modes/docx.md`](../../skills/amendment-drafting/modes/docx.md) | 產生獨立 DOCX 檔：字型、母版版面與樣式、檔案檢查 |
+| [`assets/proposal-template.docx`](../../skills/amendment-drafting/assets/proposal-template.docx) | 公開的空白 Word 母版，DOCX 與 Word 模式共用 |
 
-製作正式文件時，AI 要讀兩份：`SKILL.md` 和這次使用的模式檔。只在對話中討論或寫條文時，讀 `SKILL.md` 就夠了。審查與改革兩個 Skill 遇到正式提案時，會先要求讀這兩份。
+製作正式文件時，AI 要讀兩份：`SKILL.md` 和這次使用的模式檔；做 DOCX 時再加上 Word 母版。只在對話中討論或寫條文時，讀 `SKILL.md` 就夠了。審查與改革兩個 Skill 遇到正式提案時，會先要求讀這兩份。
 
 ## 狀態與發布包
 
@@ -31,10 +32,24 @@
 
 `bash scripts/package-release.sh` 預設產生預發布包，加上 `stable` 則只放 `accepted` 的模式。沒有任何模式達到 `accepted` 時，正式版打包會停止。發布步驟見 [v0.2 正式版流程](../ci-cd.md#v02-正式版流程)。
 
+## 公開母版
+
+使用者沒有提供母版時，AI 一律使用本專案的公開空白母版。維護者於 2026-12-31 同意公開，先前測試用的母版仍然不公開。
+
+| 用途 | 位置 | 誰可以修改 |
+| --- | --- | --- |
+| Google 文件 | [學生議會關係文書母版](https://docs.google.com/document/d/1TYdBxb17cW9CVYCr-OYX53Kb3vx9dtbsyTnq2RNr2Wk/edit) | 只有擁有者，由協作者保管；其他人只能檢視和複製 |
+| DOCX 與 Word | [`assets/proposal-template.docx`](../../skills/amendment-drafting/assets/proposal-template.docx) | 以 PR 修改 |
+
+- **兩份要一致。** 修改版面時，Google 文件、Word 母版和模式檔的數值要一起改。`tests/test_public_template.py` 會核對 Word 母版、模式檔與連結；Google 文件的內容無法自動檢查，發布前要讀回比對。
+- **已發布的母版不要改。** 舊版本會一直連到同一份 Google 文件。需要新設計時另建一份，在下一版更換連結，舊的那份保留。
+- **只能是空白的。** 不放案件、姓名或其他私人資料。用 Word 另存母版會寫入姓名，`scripts/validate.py` 會拒絕這種檔案。
+- **其他母版與副本不公開。** 使用者自己的母版、測試副本的連結與文件 ID，都不寫進本 repo。
+
 ## 修改規則時
 
 - 各模式都適用的規則只寫在 `SKILL.md`，不在模式檔重複。
-- 縮排字數以 `SKILL.md` 的縮排表為準。修改時同步更新三個模式檔的換算值，測試會核對四處是否一致。
+- 縮排字數以 `SKILL.md` 的縮排表為準。修改時同步更新三個模式檔的換算值與 Word 母版的樣式，測試會核對各處是否一致。
 - 工具專用的名稱、數值與限制只寫在該模式檔。
 
 ## 三種模式的差別
@@ -43,10 +58,10 @@
 
 | 項目 | Google Docs | Word | DOCX |
 | --- | --- | --- | --- |
-| 縮排怎麼設定 | 換算成 pt | 優先套用母版的段落樣式，沒有樣式才設定縮排 | 換算成一個字寬 C |
+| 縮排怎麼設定 | 換算成 pt | 優先套用母版的段落樣式，沒有樣式才設定縮排 | 和 Word 相同；沒有樣式時換算成一個字寬 C |
 | 表頭重複 | `pinTableHeaderRows` | 表格的標題列數 | `w:tblHeader` |
 | 字型 | 標楷體 | 依母版樣式 | 標楷體；AI 的環境沒有安裝時也照樣指定 |
-| 字級與行距 | 依母版 | 依母版 | 依範本；沒有範本時單行，提案內文至少 12 pt、對照表至少 10 pt |
+| 字級與行距 | 依母版 | 依母版 | 依母版 |
 | 紙張與邊界 | 可以讀回 | 網頁版外掛讀不到，要請使用者確認 | 由產生的檔案設定 |
 | PDF | 用瀏覽器列印 | 桌面版 Word 直接另存 | 依執行環境 |
 | 避免覆蓋他人修改 | 版本不符就拒絕寫入 | 無法拒絕，只能寫入前重讀、只改必要的字 | 不適用，另外產生檔案 |

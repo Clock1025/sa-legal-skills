@@ -46,7 +46,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 驗證必要檔案、Skill name/description/heading、入口引用與唯一 canonical prompt 標題；
-實際執行既有打包腳本，核對 ZIP 只有預期的檔案（五個基本檔案，加上可發布的[文件模式](development/document-modes.md#狀態與發布包)）、來源位元組、CRC 及解壓內容。
+實際執行既有打包腳本，核對 ZIP 只有預期的檔案（五個基本檔案、Word 母版，加上可發布的[文件模式](development/document-modes.md#狀態與發布包)）、來源位元組、CRC 及解壓內容。
 刪除前次 ZIP 後各自打包兩次，核對 SHA-256 一致。測試涵蓋缺 Skill、名稱或入口錯誤、
 錯誤 ZIP 內容／檔案清單／格式、故障打包腳本、非法 tag、未合併 commit 及錯誤 checkout。
 任何失敗皆 non-zero exit。ZIP 位於既有 ignored `sa-legal-skills.zip`；測試使用自動清理的暫存目錄。
@@ -129,9 +129,10 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 正式版由 `.github/workflows/stable-release-v0.2.0.yml` 發布，只能在 `main` 手動執行，推送 commit 或 Tag 都不會觸發。
 
 1. 模式檔的 `status` 改為 `accepted`，驗收結果寫進[正式版驗收紀錄](acceptance/v0.2.0-stable.md)。
-2. `develop-0.2` 以 PR 合併到 `main`，確認 `main` 的 CI 通過。
-3. 由維護者或經維護者授權的協作者，在 GitHub 的 Actions 頁面選「Stable Release v0.2.0」，按「Run workflow」，分支選 `main`，並輸入 `v0.2.0` 確認。
-4. 檢查發布頁、附件與 Latest。
+2. 讀回 Google 文件的[公開母版](development/document-modes.md#公開母版)，確認內容沒有改變，而且其他人只能檢視和複製。
+3. `develop-0.2` 以 PR 合併到 `main`，確認 `main` 的 CI 通過。
+4. 由維護者或經維護者授權的協作者，在 GitHub 的 Actions 頁面選「Stable Release v0.2.0」，按「Run workflow」，分支選 `main`，並輸入 `v0.2.0` 確認。
+5. 檢查發布頁、附件與 Latest。
 
 流程只接受 `main` 最新的 commit，會重跑全部測試，並以 `python3 scripts/validate.py --channel stable` 打包：只放 `accepted` 的模式。發布前若已有同名 Tag 或 Release（包含草稿）就停止。通過後，對該 commit 建立 Tag 與草稿、下載附件逐位元組比對，最後才公開並設為 Latest。中途失敗時保留現況，由維護者判斷，不自動刪除 Tag 或 Release。
 

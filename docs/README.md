@@ -53,6 +53,6 @@
 
 ### 哪些內容在 Release ZIP？
 
-v0.1 正式版 ZIP 固定只有 `START-HERE.md`、`LICENSE` 及三份 `skills/*/SKILL.md`。v0.2.0 起，正式版另外包含通過驗收的[文件模式](development/document-modes.md)檔案：`google-docs.md` 與 `docx.md`。預發布版還會包含試用中的模式。這些網頁指南與開發者工具不在 ZIP 內。
+v0.1 正式版 ZIP 固定只有 `START-HERE.md`、`LICENSE` 及三份 `skills/*/SKILL.md`。v0.2.0 起，正式版另外包含 [Word 母版](development/document-modes.md#公開母版)，以及通過驗收的[文件模式](development/document-modes.md)檔案：`google-docs.md` 與 `docx.md`。預發布版還會包含試用中的模式。這些網頁指南與開發者工具不在 ZIP 內。
 
 [返回專案首頁](../README.md)

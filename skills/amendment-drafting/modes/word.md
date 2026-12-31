@@ -15,6 +15,7 @@ This mode edits the document the user has open in Word, through an assistant tha
 
 - Confirm that you can read and edit the open document, and that it is the document the user means. If you can only chat, say so and give the text instead.
 - The open document must be a working copy. If it could be the user's original template, ask before the first write, unless the user has already said that it is a copy.
+- If the user has no template, offer this project's public blank Word template, [`assets/proposal-template.docx`](../assets/proposal-template.docx): the user saves a copy, opens it in Word and asks you again there.
 - Keep the document's current Track Changes setting; do not turn it on or off without being asked. Word shows tracked insertions with an underline, so never treat revision marks as the formal underline, which is always real font formatting.
 
 ## Use the template's styles
@@ -36,7 +37,7 @@ Styles are the most reliable way to keep the layout stable, for you and for peop
 
 - "Base" is the first-line position the template gives the 說明 items. At other font sizes, one character equals the font size of that paragraph.
 - New rows and paragraphs copy the formatting around them. Set the right style on each, and clear inherited underline.
-- If the document has no template formatting at all, ask for the user's template. If there is none, use 標楷體, single line spacing, black table borders and the shared indents, and say that these are defaults.
+- If the document has no template formatting at all, ask whether to move to a copy of a template. If the user wants to keep this document, use 標楷體, black table borders and the shared indents, and say that these are defaults.
 
 ## Write without overwriting others
 
@@ -53,7 +54,7 @@ Word has no write that is rejected when someone else has changed the text. Reduc
 - After adding rows, check the border color. In both tests that added rows in Word on the web, black borders turned green after rows were added. Set the borders back to black (`#000000`); in one test that had no effect. Rebuild the table only if nothing else works, nobody else is editing, and you have just read its full content. Word joins two tables that touch, so keep a paragraph between the old and the new table until the old one is deleted, then check that only one table is left.
 - Start the comparison title on a new page with paragraph formatting, not with blank lines.
 - Word on the web may not let you read the paper size and margins, and page settings found in the document's OOXML there may be defaults instead of the real ones. Do not guess: report them as not checked and ask the user to check them in desktop Word.
-- **Long title.** The usable width in the shared rule is the page width minus the side margins. Do not use the table width, which can be smaller: in a test, that put one character too many on the first line and split a word. The accepted template (A4, comparison table 418.5 pt wide) has 80 pt side margins, so its usable width is 435.3 pt. For any other template whose margins you cannot read, ask the user for the left and right margins (「版面配置」→「邊界」). After setting the indents, tell the user where the title should break and ask them to look. If the first line holds one character too many, add half a character width to each side (10 pt for a 20 pt title); if one too few, subtract it.
+- **Long title.** The usable width in the shared rule is the page width minus the side margins. Do not use the table width, which can be smaller: in a test, that put one character too many on the first line and split a word. The public template (A4, comparison table 418.5 pt wide) has 80 pt side margins, so its usable width is 435.3 pt. For any other template whose margins you cannot read, ask the user for the left and right margins (「版面配置」→「邊界」). After setting the indents, tell the user where the title should break and ask them to look. If the first line holds one character too many, add half a character width to each side (10 pt for a 20 pt title); if one too few, subtract it.
 
 ## Verify and deliver
 
