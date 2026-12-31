@@ -131,7 +131,8 @@ The comparison table's **現行條文** column must faithfully preserve the veri
 - 縮排、表格與底線只用原生段落設定、樣式與表格，不得用全形空白、半形空白、Tab、空白行、Markdown 或圖片模擬，也不得插入 U+000B、U+200B 等看不見的字元調整換行。清除先前由 AI 插入的縮排空白時，先核對確切位置，並保留來源原有的空白。
 - 除條號格式與上述分隔外，來源沒有的空白、Tab 或其他字元，不得為排版自行新增。工具無法同時維持版面與原文時，保留原文並揭露版面限制。
 - 每一條文的「修正條文｜現行條文｜說明」保留在同一邏輯列。表頭每頁重複，長短列都可跨頁。不得為了版面截斷、拆開、重複或改寫法律文字，不得固定列高或縮小字型，也不得到處強制換頁。兩欄長短不同而留下的空白是正常的，不得塞入別條或重複原文補滿。
-- 對照表標題一行放不下時，保留完整法規名稱與字級，並在「修正草案對照表」之前換行：置中段落的左、右縮排各設為（版面可用寬度 − 第一行字數 × 標題字級 − 10 pt）÷ 2，首行不另外縮排。版面可用寬度是紙張寬度減去左右邊界，不是表格寬度。字數用程式計算，不要目測；設定後反算（版面可用寬度 − 左縮排 − 右縮排）÷ 標題字級，取整數，必須等於第一行字數。名稱本身超過一行時，在詞語交界處換行，第一行不短於其餘各行。不得縮寫名稱、縮小字級、插入換行字元或把標題拆成兩個段落。
+- 對照表標題一行放不下時，保留完整法規名稱與字級，並在「修正草案對照表」之前換行；名稱本身就超過一行時，改在名稱裡的詞語交界處換行。換行位置用置中段落的左、右縮排控制，兩側各設為（版面可用寬度 − 第一行字數 × 標題字級 − 10 pt）÷ 2，首行不另外縮排。版面可用寬度是紙張寬度減去左右邊界，不是表格寬度。不得縮寫名稱、縮小字級、插入換行字元或把標題拆成兩個段落。
+- 標題的每一行都要檢查，不能只看第一行。第一行至少要有整個標題一半的字數，其餘的字才能在第二行放完。設定後用程式反算（版面可用寬度 − 左縮排 − 右縮排）÷ 標題字級，取整數，必須等於第一行字數；再把整個標題依這個字數逐行切開，確認沒有任何一行拆開詞語。例如 30 個字的標題以 14 個字為第一行，第二行也只能排 14 個字，最後 2 個字會掉到第三行；改以 16 個字為第一行，就剛好兩行。
 
 ## Filling a proposal template
 
@@ -171,7 +172,7 @@ Before delivery, compare each table row against the verified source and final dr
 
 Then check the finished document, by program where possible. In every row with text in both columns, take the underlined characters out of both cells, and drop line breaks and empty paragraphs. What is left must be identical, character for character. No difference is acceptable: an added or deleted 款, 目 or 項 is fully underlined and leaves nothing behind. Fix every difference; it is an unintended change or a missing underline, for example a renumbered 「（三）」→「（四）」 marked in only one column. Report how many rows were compared. In a row that adds or deletes a whole article, every character except whitespace must be underlined, including the whole article number. Also narrow each underlined pair to the characters that changed: 「十日」→「十五日」 underlines only 「五」, and nothing in 現行條文.
 
-Check the text outside the table against the table as well. The numbers of articles added, deleted and amended in 修正總說明 must match its rows; say whether rows that change only the article number are counted. For every row that cites or applies another article, look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number. For example, when 「依第二十條之標準」 becomes 「依第二十一條之標準」 and that article also raises a limit from 三千元 to 五千元, the limit that applies here changes too. Keep drafting notes, such as a remark that half-width characters were preserved, in your reply, not in the document.
+Check the text outside the table against the table as well. The numbers of articles added, deleted and amended in 修正總說明 must match its rows; say whether rows that change only the article number are counted. For every row that cites or applies another article, look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number. For example, when 「依第二十條之標準」 becomes 「依第二十一條之標準」 and that article also raises a limit from 三千元 to 五千元, the limit that applies here changes too. Keep drafting notes and undecided matters in your reply, not in the document: for example, a remark that half-width characters were preserved, or that another change is still being discussed and is not included.
 
 ## Reasons and language
 

@@ -141,6 +141,22 @@ class DocumentModeTests(unittest.TestCase):
         self.assertEqual(first_line(usable), planned)
         self.assertEqual(first_line(table), planned + 1)
 
+    def test_every_line_of_a_long_title_is_checked(self):
+        # One real file planned three lines but got 「…修正草案對」 and 「照表」, because later lines fill up as well.
+        self.assertIn('標題的每一行都要檢查，不能只看第一行', shared())
+        self.assertIn('第一行至少要有整個標題一半的字數', shared())
+
+        def lines(total, first):
+            return [min(first, total - start) for start in range(0, total, first)]
+        self.assertIn('30 個字的標題以 14 個字為第一行', shared())
+        self.assertEqual(lines(30, 14), [14, 14, 2])
+        self.assertIn('改以 16 個字為第一行，就剛好兩行', shared())
+        self.assertEqual(lines(30, 16), [16, 14])
+        title = '虛構科技大學學生聯合會學生議會委員會組織及議事辦法修正草案對照表'
+        cut = lambda first: [title[i:i + first] for i in range(0, len(title), first)]
+        self.assertEqual(cut(15)[1:], ['委員會組織及議事辦法修正草案對', '照表'])
+        self.assertEqual(cut(18), ['虛構科技大學學生聯合會學生議會委員會', '組織及議事辦法修正草案對照表'])
+
 
 class ModePackagingTests(unittest.TestCase):
     def setUp(self):
