@@ -168,8 +168,9 @@ class DocxQualityTests(unittest.TestCase):
         """Findings recorded in docs/platforms/model-compatibility.md; rule presence only, not model behavior."""
         folder=Path(__file__).resolve().parents[1]/'skills/amendment-drafting'
         required={'SKILL.md':('What is left must be identical, character for character','Report how many rows were compared',
-                              '新增條文全文加底線，包含完整的條號（「第」與「條」也要）','原條文全文加底線，包含完整的條號',
+                              '新增條文全文加底線，包含完整的條號（「第」與「條」也要）','條次保留時，條號沒有改變，不加底線',
                               'every character except whitespace must be underlined, including the whole article number',
+                              'a kept article number is not underlined in either column',
                               'its effect changes too, even if only the cross-reference is edited',
                               'State that effect in 說明 and point it out to the user; do not describe the provision as unchanged',
                               'an inference that the text does not settle goes in your reply, not in 說明',

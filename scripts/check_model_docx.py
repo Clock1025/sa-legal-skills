@@ -146,6 +146,9 @@ def changed_masks(new, old):
     n, o = '\n'.join(new), '\n'.join(old)
     if old == ['（本條新增）']: return [not c.isspace() for c in n], [False]*len(o)
     if new == ['（刪除）']: return [False]*len(n), [not c.isspace() for c in o]
+    kept = re.fullmatch(r'(第\S+條(?:之\S+)?)\u3000（刪除）', n)
+    if kept and o.startswith(kept[1] + '\u3000'):
+        return [False]*len(n), [i >= len(kept[1]) and not c.isspace() for i, c in enumerate(o)]
     return masks([{'text':p} for p in new], [{'text':p} for p in old])
 
 

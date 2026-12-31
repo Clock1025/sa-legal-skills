@@ -96,6 +96,17 @@ Adjust this structure when the user, the template or applicable formal procedure
 - **正式提案 Email 草稿** with an appropriate subject, recipient placeholder if unknown, concise submission text, and attachments or enclosures as applicable. It remains a draft for the user to send.
 - **正式文件** in the chosen [document mode](#document-modes). When useful, provide an annotated working version and a separate clean formal proposal containing only confirmed choices. If the environment cannot create or edit the document, provide complete, structured formal content, say clearly that the document could not be created, and never claim that it was.
 
+### Article numbers
+
+If the organization has its own drafting rules on numbering, follow them. Otherwise keep the number of every existing article by default:
+
+- Place a new article after the appropriate one and number it 「第○條之一」, 「第○條之二」.
+- Keep the number of a deleted article: 「第○條　（刪除）」.
+
+This is the usual practice for partial amendments in Taiwan. 中央法規標準法第十條 permits it but does not require it, and that law does not by itself bind student bodies. Renumber articles only when the user or a confirmed decision says so, for example when the whole instrument is being rewritten; then check every reference to the old numbers, including those in other instruments. Say in your reply which method you used.
+
+Even when no article number changes, a new article changes what a nearby 「前條」 or 「次條」 refers to; check them. Within an amended article, 項, 款 and 目 may be renumbered in order; update every reference to them.
+
 ### Proposal separation across instruments
 
 Each formal proposal must target **one legal instrument or regulation**. When one policy package requires amendments, enactments or repeals across several instruments:
@@ -161,8 +172,8 @@ These rules apply to every document mode. Use native underline formatting, not u
   - 說明欄：填具體增訂理由。
 - When wording is moved or copied **from another instrument into the target instrument**, judge the 現行條文欄 only against the verified current text of the **target instrument**. If the target instrument does not already contain that provision at the corresponding location, it is an entirely new provision in the target instrument: 現行條文欄 must be 「（本條新增）」, not 「○○法第 X 條」 or the source instrument's text. Record the source instrument, original article number, and migration relationship in the 說明欄 or a working-version source map. Source text may be reproduced separately for traceability, but it must not be presented as the target instrument's 現行條文.
 - Entirely deleted provision:
-  - 修正條文欄：填「（刪除）」；「（刪除）」本身不加底線，排列方式和「（本條新增）」相同。
-  - 現行條文欄：原條文全文加底線，包含完整的條號。
+  - 修正條文欄：條次保留時填「第○條　（刪除）」，排版和條號＋第一項相同；已決定重新編號、不保留條次時，只填「（刪除）」，排列方式和「（本條新增）」相同。這一欄都不加底線。
+  - 現行條文欄：原條文全文加底線。條次保留時，條號沒有改變，不加底線；不保留條次時，完整的條號也要加底線。
   - 說明欄：填具體刪除理由。
 - Renumbering alone, where the substance is unchanged: show the appropriate provision locations, explain the renumbering in 說明, and underline only the numeral characters that changed. 「第」, 「條」, unchanged numeral characters and the unchanged body stay un-underlined. For example, 「第一條」→「第五條」 underlines only 「一」 in 現行條文 and only 「五」 in 修正條文; 「第十條」→「第十一條」 underlines only the added 「一」 in 修正條文. Apply the same rule to 款 and 目 numbers and to cross-references, without underlining 「、」 or 「（）」.
 
@@ -170,7 +181,7 @@ If adding or deleting a 項, 款, or 目 changes later numbering, distinguish pu
 
 Before delivery, compare each table row against the verified source and final draft. Confirm that each underlined span corresponds to a real addition, deletion, or replacement and that no unchanged text is underlined.
 
-Then check the finished document, by program where possible. In every row with text in both columns, take the underlined characters out of both cells, and drop line breaks and empty paragraphs. What is left must be identical, character for character. No difference is acceptable: an added or deleted 款, 目 or 項 is fully underlined and leaves nothing behind. Fix every difference; it is an unintended change or a missing underline, for example a renumbered 「（三）」→「（四）」 marked in only one column. Report how many rows were compared. In a row that adds or deletes a whole article, every character except whitespace must be underlined, including the whole article number. Also narrow each underlined pair to the characters that changed: 「十日」→「十五日」 underlines only 「五」, and nothing in 現行條文.
+Then check the finished document, by program where possible. In every row with text in both columns, take the underlined characters out of both cells, and drop line breaks and empty paragraphs. What is left must be identical, character for character, apart from the marker 「（刪除）」. No other difference is acceptable: an added or deleted 款, 目 or 項 is fully underlined and leaves nothing behind. Fix every difference; it is an unintended change or a missing underline, for example a renumbered 「（三）」→「（四）」 marked in only one column. Report how many rows were compared. In a row that adds a whole article, every character except whitespace must be underlined, including the whole article number. The same applies to 現行條文 in a row that deletes one, except that a kept article number is not underlined in either column. Also narrow each underlined pair to the characters that changed: 「十日」→「十五日」 underlines only 「五」, and nothing in 現行條文.
 
 Check the text outside the table against the table as well. Count the data rows of the finished table by kind: added, deleted, amended (any change besides the article's own number, including a changed cross-reference) and renumbered only. The four numbers must add up to the number of data rows. Use exactly these numbers in 修正總說明 and say whether renumbered-only rows are counted as amended. Report the sum in your reply, for example 「增訂 2＋刪除 1＋修正 4＋僅變更條次 3＝10 列」. For every row that cites or applies another article, look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number. For example, when 「依第二十條之標準」 becomes 「依第二十一條之標準」 and that article also raises a limit from 三千元 to 五千元, the limit that applies here changes too. Keep drafting notes and undecided matters in your reply, not in the document: for example, a remark that half-width characters were preserved, or that another change is still being discussed and is not included.
 

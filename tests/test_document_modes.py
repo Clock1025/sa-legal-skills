@@ -100,13 +100,30 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertEqual({'0': 0, '凸排 C': -1, '首行縮排 C': 1}[line], value[0] - value[1])
 
     def test_underline_check_is_shared_and_its_examples_hold(self):
-        self.assertIn('What is left must be identical, character for character. No difference is acceptable', shared())
+        self.assertIn('What is left must be identical, character for character, apart from the marker 「（刪除）」', shared())
         self.assertIn('逐段和上方的縮排表比對', mode('docx'))
         for old, new in (('第【一】條', '第【五】條'), ('第十條', '第十【一】條'), ('十日', '十【五】日')):
             with self.subTest(old=old, new=new):
                 self.assertEqual(*(re.sub('【.*?】', '', text) for text in (old, new)))
         # A missed renumbering, as found in one real file, breaks the rule.
         self.assertNotEqual(*(re.sub('【.*?】', '', text) for text in ('（三）審查', '（【四】）審查')))
+
+    def test_article_numbers_are_kept_by_default(self):
+        # 中央法規標準法第十條 lets a partial amendment keep the numbers; it is not mandatory.
+        rules = shared().split('### Article numbers', 1)[1].split('### ', 1)[0]
+        for clause in ('If the organization has its own drafting rules on numbering, follow them',
+                       'keep the number of every existing article by default', '「第○條之一」', '「第○條　（刪除）」',
+                       'permits it but does not require it', 'Renumber articles only when the user or a confirmed decision says so',
+                       'Say in your reply which method you used', 'a new article changes what a nearby 「前條」 or 「次條」 refers to'):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, rules)
+        self.assertIn('條次保留時填「第○條　（刪除）」', shared())
+        amended, current = '第九條　（刪除）', '第九條　【舊規定。】'
+        self.assertEqual(amended.replace('（刪除）', ''), re.sub('【.*?】', '', current))
+        # The practice case leaves numbering to this default.
+        case = (ROOT / 'docs/examples/fictional-amendment-case.txt').read_text(encoding='utf-8')
+        self.assertNotIn('條次依序調整', case)
+        self.assertNotIn('不保留條次', case)
 
     def test_word_rules_follow_the_recorded_trials(self):
         # Findings: https://github.com/Clock1025/sa-legal-skills/issues/41. Wording only, not a Word run.
