@@ -13,7 +13,7 @@
 | 核對現行規定或程序 | [regulation-review：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/regulation-review/SKILL.md) |
 | 規劃整體改革、整理待決事項 | [large-scale-reform：完整檔案](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/skills/large-scale-reform/SKILL.md) |
 
-把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。Word 母版點連結就會下載，直接上傳即可。下方唯一提示詞已指定同一個版本。讀完 Skill 才提供案件資料，也就是現行條文全文與版本、已經決定的修改內容和原因，以及提案人。想先試試看，可以用[虛構案件範例](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/examples/fictional-amendment-case.txt)。第一次做文件，可照 [Google Docs 操作卡](docs/first-time-user.md#google-docs-首次操作卡)或 [DOCX 操作卡](docs/first-time-user.md#docx-首次操作卡)逐步進行；只拿到 ZIP 時，可在線看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/first-time-user.md#google-docs-首次操作卡)。
+把連結交給 AI，請它完整讀取；讀不到時，開啟檔案頁面的 **Raw**，複製完整內容貼入或儲存後上傳，不要只貼檔名或截圖。Word 母版點連結就會下載，直接上傳即可。下方唯一提示詞已指定同一個版本。讀完 Skill 才提供案件資料，也就是現行條文全文與版本、已經決定的修改內容和原因，以及提案人。想先試試看，可以用[虛構案件範例](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/examples/fictional-amendment-case.txt)。第一次做文件，可照 [Google Docs 操作卡](docs/first-time-user.md#google-docs-首次操作卡)或 [DOCX 操作卡](docs/first-time-user.md#docx-首次操作卡)逐步進行；只拿到 ZIP 時，可在線上看[同一份操作卡](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/first-time-user.md#google-docs-首次操作卡)。
 
 ## 選擇 Skill
 
@@ -68,4 +68,4 @@ Skill 來源：https://github.com/Clock1025/sa-legal-skills/tree/v0.2.0
 
 請接著簡述要處理的問題；待 AI 完整讀取 Skill 後，再依其要求上傳相關正式文件。不同 AI 模型對長文件、規則遵循及 DOCX 產生或格式驗證的能力可能不同；請核對輸出內容與正式來源。實際使用前，請另參閱 README 的「使用限制與免責聲明」。使用本專案不需要 GitHub Codespaces。
 
-需要更多操作說明，可在線閱讀[新手引導](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/first-time-user.md)與[平台指南](https://github.com/Clock1025/sa-legal-skills/tree/v0.2.0/docs/platforms)。平台指南含歷史紀錄，Skill 來源仍以上方固定版本為準，不使用其中 main 的 Skill 連結。這些指南未包含在 ZIP 中；上面的步驟已可獨立使用。
+需要更多操作說明，可在線上閱讀[新手引導](https://github.com/Clock1025/sa-legal-skills/blob/v0.2.0/docs/first-time-user.md)與[平台指南](https://github.com/Clock1025/sa-legal-skills/tree/v0.2.0/docs/platforms)。平台指南含歷史紀錄，Skill 來源仍以上方固定版本為準，不使用其中 main 的 Skill 連結。這些指南未包含在 ZIP 中；上面的步驟已可獨立使用。
