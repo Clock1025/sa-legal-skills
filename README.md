@@ -16,13 +16,13 @@
 
 ## 給 AI
 
-這個專案可以幫使用者做下面三件事。使用者只貼了這個網址、沒說要做什麼時，可以直接問想做哪一件；選好後，請把對應的網頁從頭讀到最後一行，再照裡面的說明開始：
+這個專案可以幫使用者做下面三件事。使用者只貼了這個網址、沒說要做什麼時，可以直接問想做哪一件；選好後，請把對應的檔案從頭讀到最後一行，再照裡面的說明開始：
 
-1. 看懂或檢查現在的規定：<https://clock1025.github.io/sa-legal-skills/check/>
-2. 已經知道要怎麼改，想寫成正式提案：<https://clock1025.github.io/sa-legal-skills/proposal/>
-3. 要大改整套制度，還有很多事沒決定：<https://clock1025.github.io/sa-legal-skills/reform/>
+1. 看懂或檢查現在的規定：<https://github.com/Clock1025/sa-legal-skills/blob/website/check.txt>
+2. 已經知道要怎麼改，想寫成正式提案：<https://github.com/Clock1025/sa-legal-skills/blob/website/proposal.txt>
+3. 要大改整套制度，還有很多事沒決定：<https://github.com/Clock1025/sa-legal-skills/blob/website/reform.txt>
 
-對應的網頁打不開，或讀不到最後一行時，請使用者到 <https://clock1025.github.io/sa-legal-skills/>，按那件事的「下載檔案」，把檔案傳給你。還沒讀到規則前，請不要憑印象開始。
+檔案打不開時，改讀網站上內容相同的頁面：<https://clock1025.github.io/sa-legal-skills/check/>、<https://clock1025.github.io/sa-legal-skills/proposal/>、<https://clock1025.github.io/sa-legal-skills/reform/>。都讀不到最後一行時，請使用者到 <https://clock1025.github.io/sa-legal-skills/>，按那件事的「下載檔案」，把檔案傳給你。還沒讀到規則前，請不要憑印象開始。
 
 使用者是請你開發或維護這個專案時，不適用這一段。
 

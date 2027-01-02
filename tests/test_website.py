@@ -72,7 +72,8 @@ class WebsiteTests(unittest.TestCase):
             with self.subTest(page=job['page']):
                 for start in (page, text):
                     self.assertIn('看不到確認碼，或只拿到摘要時，不要說讀完了，改回這句：', start[:start.index('# 給 AI：開始說明')])
-                self.assertIn(f'請到 {site.SITE} ，在『{job["title"]}』按『下載檔案』，把檔案傳給我，再輸入『開始』。」', page)
+                    # The file may be uploaded or read from a link, so its reply names the download too.
+                    self.assertIn(f'請到 {site.SITE} ，在『{job["title"]}』按『下載檔案』，把檔案傳給我，再輸入『開始』。', start)
 
     def test_every_job_has_one_main_button_for_all_ai_tools(self):
         self.assertEqual(self.home.count('<a class="action"'), len(site.JOBS))
@@ -92,10 +93,12 @@ class WebsiteTests(unittest.TestCase):
         home = html.unescape(re.sub(r'<[^>]+>', '', self.home[self.home.index('<h2>給 AI</h2>'):]))
         for number, job in enumerate(site.JOBS, 1):
             address = f'{site.SITE}{job["page"]}/'
-            self.assertIn(f'{number}. {job["choice"]}：<{address}>', block)
+            # ChatGPT read GitHub but not the website, so this page points to the files on GitHub first.
+            self.assertIn(f'{number}. {job["choice"]}：<{site.FILES}{job["page"]}.txt>', block)
+            self.assertIn(f'<{address}>', block)
             self.assertIn(f'{job["choice"]}：{address}', home)
             self.assertIn(f'<{address}>', read('FOR-AI.md'))
-        for sentence in ('可以直接問想做哪一件；選好後，請把對應的網頁從頭讀到最後一行，再照裡面的說明開始', '按那件事的「下載檔案」，把檔案傳給你', '還沒讀到規則前，請不要憑印象開始'):
+        for sentence in ('可以直接問想做哪一件；選好後，請把對應的', '從頭讀到最後一行，再照裡面的說明開始', '按那件事的「下載檔案」，把檔案傳給你', '還沒讀到規則前，請不要憑印象開始'):
             self.assertIn(sentence, block)
             self.assertIn(sentence, home)
 

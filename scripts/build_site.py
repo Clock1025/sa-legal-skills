@@ -17,6 +17,7 @@ validation = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validation)
 
 SITE = 'https://clock1025.github.io/sa-legal-skills/'
+FILES = 'https://github.com/Clock1025/sa-legal-skills/blob/website/'  # The same text files, for AI tools that read GitHub better.
 GUIDE = 'FOR-AI.md'
 CASE = 'docs/examples/fictional-amendment-case.txt'
 APPS = (('ChatGPT', 'https://chatgpt.com/'), ('Claude', 'https://claude.ai/new'), ('Gemini', 'https://gemini.google.com/app'))
@@ -63,8 +64,7 @@ def fill(template, **values):
 
 def guide(job, place):
     """How the AI starts. The same steps open the web page and the text file."""
-    failed = (f'我讀不到完整的規則。請到 {SITE} ，在「{job["title"]}」按「下載檔案」，把檔案傳給我，再輸入「開始」。' if place == '這一頁' else
-              '這個檔案我沒有讀到最後一行。請再傳一次，或換一個能讀完長檔案的 AI。').replace('「', '『').replace('」', '』')
+    failed = f'我讀不到完整的規則。請到 {SITE} ，在『{job["title"]}』按『下載檔案』，把檔案傳給我，再輸入『開始』。如果你已經傳過檔案，請換一個 AI。'
     steps = ['從頭讀到最後一行，只拿到摘要不算讀完。這次需要的規則都已經在裡面，不必開其他網址。',
              f'讀完後，第一次回覆只寫這幾句，先不附紀錄，○○換成你讀到的確認碼：「規則讀完了，確認碼是○○。我會一步一步帶你做，一次只問一件事。{job["first"]}」',
              f'看不到確認碼，或只拿到摘要時，不要說讀完了，改回這句：「{failed}」',
