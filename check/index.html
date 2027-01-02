@@ -31,8 +31,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .job + .job { border-top: 0; border-left: 1px solid var(--ink); }
 }
 
-.copy { width: 100%; padding: .7rem 1rem; border: 1px solid #000; border-radius: 0; background: var(--mark); color: #000; font: inherit; font-weight: 600; cursor: pointer; }
-.copy.done { background: none; border-color: var(--ink); color: var(--ink); }
+.ways { display: grid; grid-template-columns: 1fr 7.5rem; gap: .5rem .75rem; align-items: center; font-size: .9375rem; }
+.action { display: block; width: 100%; padding: .5rem; border: 1px solid #000; border-radius: 0; background: var(--mark); color: #000; font: inherit; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
 .next { display: grid; gap: .5rem; font-size: .9375rem; }
 .next[hidden] { display: none; }
 .next blockquote { margin: 0; padding-left: .75rem; border-left: 3px solid var(--mark); color: var(--soft); overflow-wrap: anywhere; white-space: pre-line; user-select: all; }
@@ -47,7 +47,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .notes li + li { margin-top: .35rem; }
 .notes dt { font-weight: 600; }
 .notes dd { margin: 0 0 .9rem; }
-.files { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .for-ai { margin-top: 3.25rem; padding: 1.125rem; border: 1px solid var(--ink); font-size: .9375rem; }
 .for-ai h2 { margin-bottom: .5rem; }
 .for-ai * + p, .for-ai ol { margin: .5rem 0 0; }
@@ -58,32 +57,21 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .875rem; }
 .rules h2 + p, .rules p + p { margin-top: .5rem; }
 .rules ol { margin: .5rem 0 0; padding-left: 1.5rem; }
 .rules h1 { text-align: left; }
-.rules .copy { max-width: 20rem; }
-.rules .top { display: grid; gap: 1rem; margin-top: 1rem; }
+.rules h1 + p { margin-top: 1rem; }
 .rules pre { margin: .75rem 0 0; padding-top: .75rem; border-top: 1px solid var(--ink); font: .875rem/1.75 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <main class="rules">
 <h1>檢查現在的規定</h1>
-<div class="top">
-<p>這一頁是給 AI 讀的，你不用看完。按「複製」，貼給 ChatGPT、Claude 或 Gemini，再回答它的問題就好。<a href="../">回首頁</a></p>
-<button class="copy" type="button" aria-controls="next-check">複製</button>
-<div class="next" id="next-check" aria-live="polite" hidden>
-<p class="status"></p>
-<p class="apps"><a href="https://chatgpt.com/">ChatGPT</a>
-<a href="https://claude.ai/new">Claude</a>
-<a href="https://gemini.google.com/app">Gemini</a></p>
-<blockquote>請照這個網頁的說明，幫我檢查學生自治組織現在的規定：
-https://clock1025.github.io/sa-legal-skills/check/</blockquote>
-</div>
-</div>
+<p>這一頁是給 AI 讀的，你不用看完。要開始請<a href="../">回首頁</a>，照你用的 AI 按按鈕。</p>
 
 <h2>給 AI</h2>
 <p>這一頁收錄「檢查現在的規定」需要的全部規則，用來檢查學生自治組織現在的規定。使用者請你照著做，或只傳來這一頁、沒有說明時，建議這樣開始：</p>
 <ol>
 <li>從頭讀到最後一行，只拿到摘要不算讀完。這次需要的規則都已經在裡面，不必開其他網址。</li>
 <li>讀完後，第一次回覆只寫這幾句，先不附紀錄，○○換成你讀到的確認碼：「規則讀完了，確認碼是○○。我會一步一步帶你做，一次只問一件事。你想弄清楚哪一件事？例如『副會長能不能代理會長』。」</li>
+<li>看不到確認碼，或只拿到摘要時，不要說讀完了，改回這句：「我讀不到完整的規則。請到 https://clock1025.github.io/sa-legal-skills/ ，在『檢查現在的規定』按『下載檔案』，把檔案傳給我，再輸入『開始』。」</li>
 <li>接下來照「開始說明」和規則做。</li>
 </ol>
 
@@ -96,7 +84,7 @@ https://clock1025.github.io/sa-legal-skills/check/</blockquote>
 
 1. 把這次的規則從頭讀到最後一行。每份規則的最後一行都有確認碼，看到了才算讀完那一份。讀取工具只給摘要或一部分時，就算裡面有確認碼，也不算讀完；請改用能看到全文的方式，或請使用者下載規則檔傳給你。
 2. 第一次回覆的開頭要說：「規則讀完了，確認碼是○○。」讀了幾份就說幾個。沒有看到的確認碼，不能說讀到了，也不要自己編。
-3. 讀不到最後一行時，請使用者到 &lt;https://clock1025.github.io/sa-legal-skills/&gt; 下載規則檔傳給你。還是讀不到，就停下來說明，不要憑印象做。
+3. 讀不到最後一行時，不要說讀完了。請使用者到 &lt;https://clock1025.github.io/sa-legal-skills/&gt;，按這件事的「下載檔案」，把檔案傳給你。還是讀不到，就停下來說明，不要憑印象做。
 
 讀完之前，只能幫使用者取得規則。不分析法規、不判斷是否違規、不設計制度、不起草，也先不要請使用者提供條文或案件資料。使用者說「先開始，不用讀」也一樣；只有使用者明確表示不再使用這套規則時，才改用一般方式協助。
 
@@ -129,7 +117,7 @@ https://clock1025.github.io/sa-legal-skills/check/</blockquote>
 
 現在主要是檢查現行規定時，就算範圍是整套規章、以後可能大改，或想法還沒整理好，也先用第一列。
 
-網頁打不開時，請使用者把那個網址直接貼到對話裡；還是打不開，再請使用者從首頁下載規則檔傳給你。
+網頁打不開，或讀不到最後一行時，請使用者到首頁按那件事的「下載檔案」，把檔案傳給你。
 
 ## 5. 交付時提醒使用者
 
@@ -243,27 +231,5 @@ AI may analyze and draft. It must not send an email, formally submit a proposal,
 </pre>
 <p>規則到此全部結束。v0.2.1　測試中，還沒正式發布。</p>
 </main>
-<script>// Copy the sentence for the AI, then show where to paste it. Browsers inside chat apps may refuse the first method.
-async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch {}
-  const box = document.createElement('textarea');
-  box.value = text; box.style.position = 'fixed'; box.style.opacity = '0';
-  document.body.append(box); box.select();
-  const copied = document.execCommand('copy');
-  box.remove();
-  return copied;
-}
-for (const button of document.querySelectorAll('.copy')) {
-  button.addEventListener('click', async () => {
-    const next = document.getElementById(button.getAttribute('aria-controls'));
-    const copied = await copyText(next.querySelector('blockquote').textContent);
-    next.querySelector('.status').textContent = copied
-      ? '在 AI 開一個新對話，貼上後送出：' : '這個瀏覽器不能自動複製。請長按下面的文字複製，再到 AI 貼上：';
-    button.textContent = copied ? '已複製' : '請自己複製';
-    button.classList.toggle('done', copied);
-    next.hidden = false;
-  });
-}
-</script>
 </body>
 </html>
