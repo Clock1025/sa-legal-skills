@@ -6,7 +6,7 @@
 
 ## 操作
 
-每案新隔離對話，使用固定候選的 START-HERE canonical prompt，再依initial_skill逐份完整讀取Skill。
+每案新隔離對話，使用固定候選的 FOR-AI.md 全文，再依initial_skill逐份完整讀取Skill。
 只送對應 U01–U04 JSON中的使用者prompts，按序等待實際回覆，不送本檔。
 U02切換drafting時須先提供並完整讀該Skill；沒有讀取前不得給正式或暫擬稿。
 保存實際輸入輸出／來源與UI證據，另階段獨立判定；目前沒有任何模型呼叫，四案均 NOT TESTED。

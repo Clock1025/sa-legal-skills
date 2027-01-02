@@ -13,7 +13,7 @@
 - [ ] 候選PR指develop，該head的實際Actions run完成SUCCESS，紀錄URL/SHA；不沿用別commit／舊main run。
 - [ ] scripts/validate.py、全部unit、git diff --check通過；正式ZIP固定五成員及bytes/CRC/獨立雙次hash。
 - [ ] P0/Feedback/DOCX參考契約測試仍可執行；靜態/模擬/reference結果分開，不記為模型或visual PASS。
-- [ ] 維持三Skill/START-HERE gate、沒有main修改或另一套發布流程。
+- [ ] 維持三Skill與 FOR-AI.md 的讀取門檻、沒有main修改或另一套發布流程。
 
 ## 必須真人模型與人工證據
 

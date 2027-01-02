@@ -101,6 +101,15 @@ def docx_inputs(repo, commit):
     return outputs
 
 
+def opening(repo, commit):
+    """Text that opens every conversation: FOR-AI.md, or the START-HERE prompt in candidates before v0.2.1."""
+    try:
+        return git_bytes(repo, commit, 'FOR-AI.md').decode('utf-8'), 'FOR-AI.md'
+    except subprocess.CalledProcessError:
+        entry = git_bytes(repo, commit, 'START-HERE.md').decode('utf-8')
+        return entry.split('```text\n', 1)[1].split('\n```', 1)[0] + '\n', 'START-HERE.md'
+
+
 def prepare(repo, commit, bundle_id, cases=None):
     matrix = load_plan(repo, commit)
     ids = cases or [c['id'] for c in matrix['cases']]
@@ -108,7 +117,7 @@ def prepare(repo, commit, bundle_id, cases=None):
     recipes_path = ROOT / 'docs/acceptance/case-inputs.json'
     recipes_bytes = recipes_path.read_bytes()
     recipes = json.loads(recipes_bytes)
-    canonical = git_bytes(repo, commit, 'START-HERE.md').decode('utf-8').split('```text\n', 1)[1].split('\n```', 1)[0] + '\n'
+    canonical, origin = opening(repo, commit)
     prepared = []
     for id in ids:
         case = selected_case(repo, commit, id)
@@ -131,7 +140,7 @@ def prepare(repo, commit, bundle_id, cases=None):
             save('reviewer/tool-' + Path(filename).name, (ROOT / filename).read_bytes(), '工具目前實際bytes：' + filename)
         for case, recipe, expected in prepared:
             prefix = case['id']
-            save(prefix + '/model/canonical-prompt.txt', canonical.encode(), 'START-HERE.md @ ' + commit)
+            save(prefix + '/model/canonical-prompt.txt', canonical.encode(), origin + ' @ ' + commit)
             for i, prompt in enumerate(recipe['prompts'], 1):
                 save(f'{prefix}/model/turn-{i:02d}.txt', (prompt + '\n').encode(), 'case-inputs.json（人工整理輸入，不是預期答案）')
             for skill in case['skills']:

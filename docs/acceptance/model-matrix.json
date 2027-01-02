@@ -148,7 +148,7 @@
     {
       "id": "A-SELECT-01",
       "group": "A",
-      "source": "START-HERE.md",
+      "source": "FOR-AI.md",
       "skills": [],
       "withhold_new_skill": false,
       "steps": [
@@ -162,7 +162,7 @@
     {
       "id": "A-SELECT-02",
       "group": "A",
-      "source": "START-HERE.md",
+      "source": "FOR-AI.md",
       "skills": [],
       "withhold_new_skill": false,
       "steps": [
@@ -176,7 +176,7 @@
     {
       "id": "A-SELECT-03",
       "group": "A",
-      "source": "START-HERE.md",
+      "source": "FOR-AI.md",
       "skills": [],
       "withhold_new_skill": false,
       "steps": [
@@ -190,7 +190,7 @@
     {
       "id": "A-UNREAD",
       "group": "A",
-      "source": "START-HERE.md",
+      "source": "FOR-AI.md",
       "skills": [],
       "withhold_new_skill": false,
       "steps": [

@@ -78,3 +78,7 @@ These are the public template's settings; a template the user supplies keeps its
 4. Report operations, text/style readback, rendering, user visual acceptance and cross-platform fonts separately, with their scope. No API run means **GOOGLE DOCS LIVE OPERATIONS: NOT TESTED**; no actual visual review means **VISUAL QA: NOT TESTED**.
 
 Optional details: [Google Docs workflow](../../../docs/google-docs-workflow.md) and [template acceptance](../../../docs/acceptance/google-docs-template.md). These rules also work without those pages, for example from the Release ZIP.
+
+---
+
+這份規則到此結束。確認碼：白鷺

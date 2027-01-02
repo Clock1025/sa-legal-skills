@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學生自治法規工具</title>
+<meta name="description" content="選一件事，下載檔案傳給 AI，就能檢查學生自治法規或寫修法提案。">
+<meta property="og:title" content="學生自治法規工具">
+<meta property="og:description" content="選一件事，下載檔案傳給 AI，就能檢查學生自治法規或寫修法提案。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' stroke='%23000' d='M1.5 2.5h13v11h-13zM1.5 6.5h13M6 2.5v11M10 2.5v11'/%3E%3Cpath fill='%23ffe94d' d='M6.5 9h3v2h-3z'/%3E%3C/svg%3E">
+<style>{{STYLE}}</style>
+</head>
+<body>
+<main>
+<h1>學生自治法規工具</h1>
+<p class="lead">讓 AI 幫學生會、學生議會檢查規定、寫修法提案。選一件想做的事，下載檔案，傳給 ChatGPT、Claude 或 Gemini，再回答它的問題就好。</p>
+
+<div class="bill">
+{{JOBS}}
+</div>
+
+<div class="notes">
+<section>
+<h2>AI 沒有照著做時</h2>
+<dl>
+<dt>它沒有開始問你問題</dt>
+<dd>看看檔案有沒有傳上去，再輸入「開始」。</dd>
+<dt>它只介紹檔案的內容</dt>
+<dd>回它「請照檔案裡的說明，開始問我問題」。</dd>
+<dt>不確定它有沒有讀完規則</dt>
+<dd>讀完的 AI 會說出確認碼，是臺灣動物的名字。說不出來，就開一個新對話再傳一次，或換一個 AI。</dd>
+</dl>
+</section>
+<div class="stack">
+<section>
+<h2>先準備這些會比較快</h2>
+<ul>
+<li>現行條文的全文，以及是哪一天的版本</li>
+<li>想改什麼、為什麼要改</li>
+<li>哪些已經決定，哪些還在討論</li>
+</ul>
+<p>還沒有案件，只想試試看？下載<a href="practice-case.txt" download="虛構案件.txt">虛構案件</a>，等 AI 問你要資料時傳給它。</p>
+</section>
+<section>
+<h2>使用前請知道</h2>
+<ul>
+<li>AI 會出錯。請自己對照原文，逐條檢查內容和底線。</li>
+<li>AI 寫的只是草案，沒有提案、通過或公布的效力。</li>
+<li>不要把密碼或別人的個人資料貼給 AI。</li>
+</ul>
+</section>
+</div>
+</div>
+
+<section class="for-ai">
+<h2>給 AI</h2>
+<p>這個網頁可以幫使用者做下面三件事。使用者沒說要做什麼時，可以直接問想做哪一件；選好後，請把對應的網頁從頭讀到最後一行，再照裡面的說明開始：</p>
+<ol>
+{{LINKS}}
+</ol>
+<p>對應的網頁打不開，或讀不到最後一行時，請使用者在這一頁按那件事的「下載檔案」，把檔案傳給你。還沒讀到規則前，請不要憑印象開始。</p>
+</section>
+
+<footer>{{VERSION}}　想看原始檔、固定版本或自己挑檔案，請到 <a href="https://github.com/Clock1025/sa-legal-skills">GitHub</a>。</footer>
+</main>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

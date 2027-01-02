@@ -126,17 +126,30 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 
 ## v0.2 正式版流程
 
-正式版由 `.github/workflows/stable-release-v0.2.0.yml` 發布，只能在 `main` 手動執行，推送 commit 或 Tag 都不會觸發。
+正式版由 `.github/workflows/stable-release-v0.2.yml` 發布，只能在 `main` 手動執行，推送 commit 或 Tag 都不會觸發。目前設定的版本是 `v0.2.1`。
 
-1. 模式檔的 `status` 改為 `accepted`，驗收結果寫進[正式版驗收紀錄](acceptance/v0.2.0-stable.md)。
-2. 讀回 Google 文件的[公開母版](development/document-modes.md#公開母版)，確認內容沒有改變，而且其他人只能檢視和複製。
-3. `develop-0.2` 以 PR 合併到 `main`，確認 `main` 的 CI 通過。
-4. 由維護者或經維護者授權的協作者，在 GitHub 的 Actions 頁面選「Stable Release v0.2.0」，按「Run workflow」，分支選 `main`，並輸入 `v0.2.0` 確認。
-5. 檢查發布頁、附件與 Latest。
+1. 準備 PR 同時更新流程裡的版本與 Release 標題、`docs/releases/` 的版本說明與 `titles.json`，以及 `FOR-AI.md`、START-HERE、[新手操作卡](first-time-user.md)和[進階使用](choose-files.md)的版本。
+2. 完成必要的真人驗收，寫進該版的驗收紀錄，例如 [v0.2.1](acceptance/v0.2.1-stable.md)。新模式要放進正式版時，把模式檔的 `status` 改為 `accepted`。
+3. 讀回 Google 文件的[公開母版](development/document-modes.md#公開母版)，確認內容沒有改變，而且其他人只能檢視和複製。
+4. `develop-0.2` 以 PR 合併到 `main`，確認 `main` 的 CI 通過。
+5. 由維護者或經維護者授權的協作者，在 GitHub 的 Actions 頁面選「Stable Release v0.2.1」，按「Run workflow」，分支選 `main`，並輸入 `v0.2.1` 確認。
+6. 檢查發布頁、附件與 Latest，再更新[網站](#網站)。
 
 流程只接受 `main` 最新的 commit，會重跑全部測試，並以 `python3 scripts/validate.py --channel stable` 打包：只放 `accepted` 的模式。發布前若已有同名 Tag 或 Release（包含草稿）就停止。通過後，對該 commit 建立 Tag 與草稿、下載附件逐位元組比對，最後才公開並設為 Latest。中途失敗時保留現況，由維護者判斷，不自動刪除 Tag 或 Release。
 
-START-HERE 的連結使用正式版 Tag，發布前無法開啟，所以合併到 `main` 後要盡快發布。`tests/test_stable_release.py` 會檢查流程、版本說明、入口連結與打包內容是否一致。
+固定版本的連結使用正式版 Tag，發布前無法開啟，所以合併到 `main` 後要盡快發布。`tests/test_stable_release.py` 會檢查流程、版本說明、入口連結與打包內容是否一致。
+
+## 網站
+
+[網站](https://clock1025.github.io/sa-legal-skills/)是一般使用者的入口。`scripts/build_site.py` 把 `FOR-AI.md`、三份 Skill 和 `accepted` 的模式檔合成三頁規則與三個規則檔。一般使用者用檔案，因為部分 AI 讀不完整個網頁，見[實測結果](acceptance/v0.2.1-stable.md)；`website/` 是版面與文字的來源。成品放在 `website` 分支，由 GitHub Pages 發布：Settings → Pages 的 Source 是 Deploy from a branch，Branch 是 `website`，資料夾是 `/ (root)`。只有維護者能改這項設定。
+
+- **更新時機：** 正式版發布後才更新，網站只放最新的正式版。
+- **更新方式：** 在該版 Tag 執行 `python3 scripts/build_site.py --output <新資料夾>`，把成品提交到 `website` 分支。不直接修改這個分支，也不 force push。
+- **測試版：** 加上 `--draft`，每一頁都會標示測試中。
+- **不放進 Actions：** 用內建的 `GITHUB_TOKEN` 推送時，GitHub 不會重新產生網站，所以由協作者推送。
+- **重新測試：** 有些 AI 會讀到快取的舊頁面。更新後再測時，在網址後面加上 `?v=2` 之類的參數。
+
+`tests/test_website.py` 會檢查每一頁的規則是否和原始檔逐字相同、沒有放進試用中的模式、沒有載入外部資源，以及首頁和 GitHub 首頁給 AI 的說明是否一致。
 
 ## v0.2 預發布流程（Alpha、Beta、RC）
 

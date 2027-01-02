@@ -181,7 +181,7 @@ class ModePackagingTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         shutil.copytree(ROOT / 'skills', self.root / 'skills')
-        for name in ('START-HERE.md', 'LICENSE', 'README.md', 'scripts/package-release.sh'):
+        for name in ('START-HERE.md', 'FOR-AI.md', 'LICENSE', 'README.md', 'scripts/package-release.sh'):
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, self.root / name)
 

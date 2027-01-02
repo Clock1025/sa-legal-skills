@@ -10,7 +10,7 @@ import unittest
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / '.github/workflows/stable-release-v0.2.0.yml'
+WORKFLOW = ROOT / '.github/workflows/stable-release-v0.2.yml'
 VERSION = r'v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?'
 
 
@@ -62,7 +62,7 @@ class StableReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='sa-stable-test-') as directory:
             root = Path(directory)
             shutil.copytree(ROOT / 'skills', root / 'skills')
-            for name in ('START-HERE.md', 'LICENSE', 'README.md', 'scripts/package-release.sh'):
+            for name in ('START-HERE.md', 'FOR-AI.md', 'LICENSE', 'README.md', 'scripts/package-release.sh'):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / name, root / name)
             validation.validate_package(root, 'stable')
@@ -77,7 +77,7 @@ class StableReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='sa-stable-cli-') as directory:
             root = Path(directory)
             shutil.copytree(ROOT / 'skills', root / 'skills')
-            for name in ('START-HERE.md', 'LICENSE', 'README.md', 'scripts/package-release.sh', 'scripts/validate.py'):
+            for name in ('START-HERE.md', 'FOR-AI.md', 'LICENSE', 'README.md', 'scripts/package-release.sh', 'scripts/validate.py'):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / name, root / name)
             result = subprocess.run(['python3', 'scripts/validate.py', '--channel', 'stable'], cwd=root,
@@ -88,28 +88,39 @@ class StableReleaseTests(unittest.TestCase):
 
 class EntryPageTests(unittest.TestCase):
     def test_entry_pages_use_one_configured_version_and_its_files(self):
-        entry = (ROOT / 'START-HERE.md').read_text(encoding='utf-8')
-        version = re.search(rf'/tree/({VERSION})\n', entry).group(1)  # Source line of the canonical prompt.
+        version = re.search(VERSION, (ROOT / 'FOR-AI.md').read_text(encoding='utf-8')).group(0)
         stable = re.search(r'^  RELEASE_TAG: (\S+)$', WORKFLOW.read_text(encoding='utf-8'), re.M).group(1)
         self.assertIn(version, {prerelease.TAG, stable})
         channel = 'stable' if version == stable else 'prerelease'
+        files = (ROOT / 'docs/choose-files.md').read_text(encoding='utf-8')
+        self.assertIn(f'/raw/{version}/{validation.WORD_TEMPLATE}', files)
         for skill in validation.SKILLS:
-            self.assertIn(f'/blob/{version}/skills/{skill}/SKILL.md', entry)
+            self.assertIn(f'/blob/{version}/skills/{skill}/SKILL.md', files)
         # Link the mode files that ship with this version, and only those.
         for name, status in validation.mode_statuses(ROOT).items():
             with self.subTest(mode=name):
-                self.assertEqual(f'/blob/{version}/{validation.MODES}/{name}.md' in entry,
+                self.assertEqual(f'/blob/{version}/{validation.MODES}/{name}.md' in files,
                                  status in validation.PACKAGED[channel])
-        for page in ('START-HERE.md', 'docs/first-time-user.md'):
+        for page in ('FOR-AI.md', 'START-HERE.md', 'docs/choose-files.md', 'docs/first-time-user.md'):
             text = (ROOT / page).read_text(encoding='utf-8')
             with self.subTest(page=page):
                 self.assertEqual(set(re.findall(VERSION, text)), {version})
                 self.assertNotRegex(text, r'/(?:blob|tree|raw)/(?:[0-9a-f]{7,40}|feature|develop|main)\b')
-                self.assertIn(f'/raw/{version}/{validation.WORD_TEMPLATE}', text)
+        self.assertIn(f'這個頁面說明的是 {version}；', (ROOT / 'README.md').read_text(encoding='utf-8'))
+
+    def test_people_start_from_the_website(self):
+        address = 'https://clock1025.github.io/sa-legal-skills/'
+        pages = ('README.md', 'START-HERE.md', 'docs/README.md', 'docs/first-time-user.md', 'docs/choose-files.md',
+                 *(f'docs/platforms/{name}.md' for name in ('chatgpt', 'claude', 'gemini', 'generic-agent')))
+        for page in pages:
+            text = (ROOT / page).read_text(encoding='utf-8')
+            with self.subTest(page=page):
+                self.assertIn(address, text)
+                # The earlier entry asked people to pick files and copy a long prompt.
+                self.assertNotRegex(text, r'START-HERE\.md#|唯一可複製提示詞')
 
     def test_replies_start_with_a_plain_summary(self):
-        entry = (ROOT / 'START-HERE.md').read_text(encoding='utf-8')
-        self.assertIn('每次回覆請先用幾句白話講重點，再列詳細紀錄。', entry)
+        self.assertIn('每次回覆先用幾句白話講重點，再列詳細紀錄。', (ROOT / 'FOR-AI.md').read_text(encoding='utf-8'))
         for skill in validation.SKILLS:
             text = (ROOT / f'skills/{skill}/SKILL.md').read_text(encoding='utf-8')
             with self.subTest(skill=skill):

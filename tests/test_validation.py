@@ -68,6 +68,22 @@ class PackageTests(unittest.TestCase):
         p.write_text(p.read_text().replace('regulation-review', 'wrong-review'))
         self.assertNotEqual(self.cli().returncode, 0)
 
+    def test_read_to_end_codes_are_required_distinct_and_not_given_away(self):
+        rules = self.root / 'skills/regulation-review/SKILL.md'
+        original = rules.read_text()
+        code = validation.READ_TO_END.search(original).group(1)
+        for text, message in ((original + '\n後來加的內容\n', 'missing read-to-end code'),
+                              (original.replace(code, validation.READ_TO_END.search(
+                                  (self.root / 'skills/large-scale-reform/SKILL.md').read_text()).group(1)), 'must differ')):
+            rules.write_text(text)
+            result = self.cli()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+        rules.write_text(original)
+        guide = self.root / validation.GUIDE
+        guide.write_text(guide.read_text() + code)
+        self.assertIn('given away', self.cli().stderr)
+
     def write_zip(self, names, changed=None):
         with ZipFile(self.archive, 'w') as z:
             for name in names:
