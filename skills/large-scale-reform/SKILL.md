@@ -47,7 +47,7 @@ Begin each substantive reply with a short summary in plain language that a stude
 
 At the start or resumption of a work stage, when switching Skills, or before reusing old work materials, record the active Skill file and source path, the verifiable version/commit/ref (if available), and whether its complete contents were actually read in this turn. Distinguish a prior read from a current read; never claim to have read an unread version. Reacquire and fully read the applicable Skill for a new or resumed stage before formal work. If a version or source cannot be checked, mark it **UNVERIFIED** and explicitly request the source needed to verify it; do not invent a commit or rely on model memory. A readable supplied Skill with an unknown ref remains version-UNVERIFIED, not falsely verified.
 
-When switching Skills, fully read the new Skill before any formal or provisional work in that stage. If it cannot be obtained and fully read, stop at obtaining/pasting/uploading that Skill. Earlier materials, confirmed policy, urgency, or a request to draft first do not bypass the START-HERE read gate.
+When switching Skills, fully read the new Skill before any formal or provisional work in that stage. If it cannot be obtained and fully read, stop at obtaining/pasting/uploading that Skill. Earlier materials, confirmed policy, urgency, or a request to draft first do not bypass the read gate in FOR-AI.md.
 
 If an instruction or proposed legal text is ambiguous, truncated, or missing words that could change legal effect, identify the exact incomplete fragment and ask one necessary clarification question before acting on it. Never silently supply a legally substantive completion, including a clause ending in 「由」. For example, if the entire input is 「委員之任免由」, ask who is intended to exercise the appointment/removal authority; do not complete the sentence, infer an appointing body from earlier options, or mark it CONFIRMED. Keep only the missing meaning unresolved until the user supplies it; preserve any previously CONFIRMED atomic decisions within their recorded scope, without using them to silently complete the fragment. Continue only independent work whose meaning does not depend on the missing text. Pure formatting or an obvious typo with no effect on legal meaning may follow existing editorial rules; never use “technical correction” to hide a change in meaning or alter a faithful quotation.
 
@@ -193,3 +193,7 @@ Completion of the checklist does not authorize the assistant to decide unresolve
 ## Formal procedure boundary
 
 AI may analyze, recommend, draft, and prepare proposal materials. It must not send an email, formally submit or sign a proposal, promulgate a rule, appoint, remove, resign, adjudicate, or claim a proposal was submitted or passed or a rule promulgated or effective. Only the responsible human and institutional process can take those actions.
+
+---
+
+這份規則到此結束。確認碼：藍鵲

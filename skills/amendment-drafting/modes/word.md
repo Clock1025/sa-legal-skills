@@ -63,3 +63,7 @@ Word has no write that is rejected when someone else has changed the text. Reduc
 3. For a PDF, desktop Word can save it directly: 「檔案」→「另存新檔」→「PDF」. Ask the user to check that the text is still 標楷體. The browser printing needed for Google Docs is not needed here.
 4. Before the user sends the file as a formal document, remind them that Word stores the last editor's name and information about the assistant's add-in. In desktop Word, 「檔案」→「資訊」→「檢查問題」→「檢查文件」 can remove it.
 5. Report separately: text, formatting readback, page view, and editing by several people.
+
+---
+
+這份規則到此結束。確認碼：獼猴

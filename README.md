@@ -1,43 +1,47 @@
 # 學生自治法規審查與修法 Skills
 
-本 repository 提供學生自治組織使用的法規審查與修法輔助 Agent Skills。核心分工是：人負責制度與政策選擇；AI 協助整理想法、檢查漏洞與連動影響，並轉寫為正式法規文字及提案文件。
+讓 AI 幫學生會、學生議會檢查規定、寫修法提案。人負責決定制度；AI 負責整理想法、找出漏洞和連帶影響，再寫成正式條文與提案文件。
 
-**第一次使用：** 從 [START-HERE](START-HERE.md#先拿到需要的檔案)取得這次需要的檔案與提示詞，想逐步操作可看[新手引導](docs/first-time-user.md)。不確定提示詞貼哪裡或如何提供檔案，可看[平台使用指南](docs/platforms/)。
+## 開始使用
 
-這個頁面說明的是 v0.2.0；目前的正式版本以[最新正式 Release](https://github.com/Clock1025/sa-legal-skills/releases/latest)為準。
+不用懂 GitHub，也不用安裝。打開這個網站，選一件想做的事，按「複製」，貼給 ChatGPT、Claude 或 Gemini，再回答它的問題就好：
 
-快速查找新手、各平台已知問題、版本資訊及維護者工具，可看[文件導覽](docs/README.md)。
+**<https://clock1025.github.io/sa-legal-skills/>**
 
-## v0.2.0 的重點
+用 ChatGPT 或 Claude 時，也可以直接把這個 GitHub 網址貼給它。Gemini 打不開 GitHub，請用上面的網站。
 
-- **兩種正式的文件模式：** 在 Google 文件裡逐條填寫，或另外產生 DOCX。兩種模式共用同一套法律規則，AI 只要再讀這次使用的模式檔。
+## 給 AI
+
+使用者把這個 GitHub 網址貼給你，是想請你幫忙處理學生自治組織的法規，不是要你介紹這個專案。使用者還沒說要做什麼時，先問想做下面哪一件事，再打開對應的網頁，從頭讀到最後一行，照裡面的說明做：
+
+1. 看懂或檢查現在的規定：<https://clock1025.github.io/sa-legal-skills/check/>
+2. 已經知道要怎麼改，想寫成正式提案：<https://clock1025.github.io/sa-legal-skills/proposal/>
+3. 要大改整套制度，還有很多事沒決定：<https://clock1025.github.io/sa-legal-skills/reform/>
+
+對應的網頁打不開時，請使用者把那個網址直接貼給你。還是打不開，再請使用者到 <https://clock1025.github.io/sa-legal-skills/> 下載規則檔傳給你。不要憑印象開始。
+
+使用者是請你開發或維護這個專案時，不適用這一段。
+
+## 版本與功能
+
+這個頁面說明的是 v0.2.1；目前的正式版本以[最新正式 Release](https://github.com/Clock1025/sa-legal-skills/releases/latest)為準。各平台已知問題、版本資訊及維護者工具，可看[文件導覽](docs/README.md)。
+
+- **貼一個連結就能開始：** 網站把每件事需要的規則放在同一頁，AI 讀完會說出確認碼，再一次問一個問題。
+- **兩種正式的文件模式：** 在 Google 文件裡逐條填寫，或另外產生 DOCX。兩種模式共用同一套法律規則。
 - **共用同一份母版：** 不用自己準備母版，AI 會複製本專案的公開空白母版來填；有自己的母版時，會改用你的。
 - **保護原稿與其他人的修改：** AI 只修改副本，母版不動。寫入 Google 文件時，版本不符就停止；失敗時會回報原因，不會自動改用其他模式，也不會另建替代文件。
 - **固定的對照表格式：** 標楷體、A4 直式、條項款目的縮排、每頁重複表頭；底線只畫真正改變的字。
 - **交付前自我檢查：** AI 要逐列比對條文與底線、讀回縮排，也要核對總說明的條數，以及引用條文改變後的連帶影響。
-- **先講重點：** AI 先用幾句白話說明結論與待決定的事，再列詳細紀錄。
 
 讓 AI 直接編輯打開的 Word 文件（Word 模式）仍在試用，只放在[預發布版](https://github.com/Clock1025/sa-legal-skills/releases)。本專案是 prompt-only 的操作規範，沒有自己的後端，也不保證每個 AI 都能操作 Google 文件或產生檔案。
 
-想進一步了解，可看[文件模式](docs/development/document-modes.md)、[Google Docs 工作流程](docs/google-docs-workflow.md)、[字型與排版實測](docs/development/google-docs-typography.md)與[正式版驗收紀錄](docs/acceptance/v0.2.0-stable.md)。
-
-## 快速開始
-
-不需要會 Git，也不需要執行安裝程式；可依 AI 的讀取能力選擇使用方式：
-
-1. **最快：能讀取 GitHub 的 Agent。** 提供 repository URL：<https://github.com/Clock1025/sa-legal-skills>，再指定 Skill 路徑，例如 `skills/regulation-review/SKILL.md`。Agent 應先實際讀取檔案；若無法讀取 GitHub 或該檔案，必須明確告知，不得宣稱已讀取。
-2. **最通用：直接提供 `SKILL.md`。** 取得本次需要的檔案，完整貼入或上傳到 ChatGPT 或其他 AI，再提供法規文件與案件資料。用 `amendment-drafting` 製作正式文件時，還要一併提供使用的[模式檔](docs/development/document-modes.md#檔案分工)。
-3. **長期／進階：** Clone repository、使用 GitHub Codespaces，或依 Agent 支援方式安裝到 Skills 目錄；詳見下方進階使用方式。
-
-選擇 Skill：現行規定與合規問題用 `regulation-review`；整體制度設計及未決事項追蹤用 `large-scale-reform`；制度方向已定、要起草正式文件用 `amendment-drafting`。相關檔案見下方 Skills 說明。
-
-新手可複製唯一的[完整提示詞](START-HERE.md#可複製提示詞)開始；Skill 選擇與讀取前限制也以該提示詞為準。
-
-一般正式版使用者可從[最新正式 Release](https://github.com/Clock1025/sa-legal-skills/releases/latest)的附件下載 `sa-legal-skills.zip`，解壓後先讀 `START-HERE.md`。
+想進一步了解，可看[文件模式](docs/development/document-modes.md)、[Google Docs 工作流程](docs/google-docs-workflow.md)、[字型與排版實測](docs/development/google-docs-typography.md)，以及 [v0.2.0](docs/acceptance/v0.2.0-stable.md) 與 [v0.2.1](docs/acceptance/v0.2.1-stable.md) 的驗收紀錄。
 
 ## 進階使用方式
 
-三個 Skill 的核心規則都在各自的 `SKILL.md`，製作正式文件的操作規則另在 `amendment-drafting` 的模式檔；只要完整讀取，GitHub、附件或完整貼入方式都可使用。以下方式適合長期工作；支援安裝的 Agent 可能可自動發現 Skill，減少每次重新指定的操作。實際行為依 Agent 支援方式而定，Codespaces 不是必要條件。
+一般使用者用上面的網站就好。想自己挑規則檔、下載 ZIP 或固定版本，可看[進階使用](docs/choose-files.md)。
+
+三個 Skill 的核心規則都在各自的 `SKILL.md`，製作正式文件的操作規則另在 `amendment-drafting` 的模式檔。以下方式適合長期工作；支援安裝的 Agent 可能可自動發現 Skill，減少每次重新指定的操作。實際行為依 Agent 支援方式而定，Codespaces 不是必要條件。
 
 ### 方法一：Clone repository
 
@@ -171,7 +175,7 @@ fc-list | grep -i -E 'CNS|Kai|楷'
 
 `main` 是預設的穩定主線。v0.2 的開發與預發布在 `develop-0.2` 整合，v0.1.x 使用 `develop`；一般功能分支從對應的整合分支建立，PR 也指向它。正式發布準備才經人工審查合併至 main，正式版 Tag／Release 另需人工授權。
 
-main 與 Latest 正式 Release 可能有 CI、文件等非 Skill 內容差異。若要固定版本，請使用該版的 Release 或 Tag 路徑，例如 [START-HERE](START-HERE.md#先拿到需要的檔案) 列出的連結，不要以 main 或 Latest 代替固定版本識別。
+main 與 Latest 正式 Release 可能有 CI、文件等非 Skill 內容差異。若要固定版本，請使用該版的 Release 或 Tag 路徑，例如[進階使用](docs/choose-files.md#檔案清單)列出的連結，不要以 main 或 Latest 代替固定版本識別。
 
 PR／Beta 操作、測試與尚未啟用之保護設定建議見[自動驗證與 Beta Pre-release](docs/ci-cd.md)。
 

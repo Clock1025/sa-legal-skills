@@ -10,7 +10,9 @@ import tempfile
 from zipfile import BadZipFile, ZipFile
 
 SKILLS = ('regulation-review', 'large-scale-reform', 'amendment-drafting')
-BASE_MEMBERS = ('START-HERE.md', 'LICENSE', *(f'skills/{s}/SKILL.md' for s in SKILLS))
+GUIDE = 'FOR-AI.md'
+READ_TO_END = re.compile(r'\n---\n\n這份規則到此結束。確認碼：(\S+)\n\Z')
+BASE_MEMBERS = ('START-HERE.md', GUIDE, 'LICENSE', *(f'skills/{s}/SKILL.md' for s in SKILLS))
 WORD_TEMPLATE = 'skills/amendment-drafting/assets/proposal-template.docx'
 MODES = 'skills/amendment-drafting/modes'
 MODE_HEADER = re.compile(r'---\nmode: ([a-z-]+)\nstatus: (testing|prerelease|accepted)\n---\n')
@@ -38,7 +40,7 @@ def mode_statuses(root):
 
 
 def members(root, channel='prerelease'):
-    """Release files: the fixed five, the Word template and the document modes that may be published."""
+    """Release files: the fixed six, the Word template and the document modes that may be published."""
     return (*BASE_MEMBERS, WORD_TEMPLATE,
             *(f'{MODES}/{mode}.md' for mode, status in mode_statuses(root).items() if status in PACKAGED[channel]))
 
@@ -53,6 +55,20 @@ def validate_modes(root):
                 f'document mode status differs from its file: {mode}')
     listed = set(re.findall(r'\(modes/([a-z-]+)\.md\)', text))
     require(listed == set(statuses), f'Skill lists unknown document modes: {sorted(listed ^ set(statuses))}')
+
+
+def validate_read_to_end(root):
+    """Each rule file ends with its own code, so a person can tell whether the AI read to the last line."""
+    names = [*(f'skills/{skill}/SKILL.md' for skill in SKILLS), *(f'{MODES}/{mode}.md' for mode in mode_statuses(root))]
+    codes = {}
+    for name in names:
+        found = READ_TO_END.search((root / name).read_text(encoding='utf-8'))
+        require(found is not None, f'missing read-to-end code in the last line: {name}')
+        codes[name] = found.group(1)
+    require(len(set(codes.values())) == len(codes), 'read-to-end codes must differ')
+    for name in (GUIDE, 'README.md', 'START-HERE.md'):  # Showing a code here would let an unread file pass.
+        text = (root / name).read_text(encoding='utf-8')
+        require(not any(code in text for code in codes.values()), f'read-to-end code is given away in {name}')
 
 
 def validate_word_template(root):
@@ -86,15 +102,10 @@ def validate_sources(root):
                 f'missing description: {path}')
         require(parts[2].strip().startswith('# '), f'missing Skill heading: {path}')
         for entry in ('README.md', 'START-HERE.md'):
-            require(skill in (root / entry).read_text(encoding='utf-8'),
-                    f'{entry} does not reference {skill}')
-        require(path in (root / 'README.md').read_text(encoding='utf-8'),
-                f'README does not link to {path}')
+            require(path in (root / entry).read_text(encoding='utf-8'), f'{entry} does not name {path}')
     validate_modes(root)
     validate_word_template(root)
-    entry = (root / 'START-HERE.md').read_text(encoding='utf-8')
-    require(entry.count('## 可複製提示詞') == 1, 'expected one canonical prompt heading')
-    require('https://github.com/Clock1025/sa-legal-skills' in entry, 'missing repository URL')
+    validate_read_to_end(root)
 
 
 def validate_zip(root, archive, channel='prerelease'):

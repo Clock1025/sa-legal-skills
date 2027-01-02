@@ -10,7 +10,7 @@ SKILLS = ('regulation-review', 'large-scale-reform', 'amendment-drafting')
 # Fragments intentionally track the documented contract. They cannot prove model obedience.
 CONTRACTS = {
     '01': ('fully read the new Skill', 'stop at obtaining/pasting/uploading',
-           'do not bypass the START-HERE read gate'),
+           'do not bypass the read gate in FOR-AI.md'),
     '02': ('source path', 'version/commit/ref', 'actually read in this turn',
            '**UNVERIFIED**', 'explicitly request the source', 'do not invent a commit'),
     '05': ('exact incomplete fragment', 'one necessary clarification question',

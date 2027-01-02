@@ -317,8 +317,6 @@ class FeedbackStaticTests(unittest.TestCase):
         doc = (ROOT / 'docs/feedback-package.md').read_text()
         for code, (product, surface) in feedback.PLATFORMS.items():
             self.assertIn(f'| {code} | {product} | {surface} |', doc)
-        entry = (ROOT / 'START-HERE.md').read_text()
-        self.assertEqual(entry.count('## 可複製提示詞'), 1)
 
 
 if __name__ == '__main__':

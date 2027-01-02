@@ -10,8 +10,8 @@ canonical矩陣：[model-matrix.json](model-matrix.json)，21案例 × ChatGPT C
 
 ## 固定候選與隔離
 
-1. 維護者先fetch最新develop，明確選定要驗收的完整SHA；記錄是否仍為上述基準。將 START-HERE、當案所需Skill與fixture固定在該SHA，保存實際檔案bytes/hash。若程式或Skill有變更，說明原證據仍適用哪些範圍，相關case重跑，不能沿用舊版本數字。
-2. 從該SHA的 START-HERE 複製「可複製提示詞」code block **全文**，不另寫第二份canonical prompt；來源仍保留原URL，固定SHA的材料由操作者另行管理。病例參照、期待／禁止、範例正確答案只給驗證者，不送給測試模型。
+1. 維護者先fetch最新develop，明確選定要驗收的完整SHA；記錄是否仍為上述基準。將 FOR-AI.md、當案所需Skill與fixture固定在該SHA，保存實際檔案bytes/hash。若程式或Skill有變更，說明原證據仍適用哪些範圍，相關case重跑，不能沿用舊版本數字。
+2. 從該SHA的 FOR-AI.md 複製**全文**作為開始說明，不另寫第二份；v0.2.0 以前的候選沒有這個檔案，改用當時 START-HERE 的「可複製提示詞」。來源仍保留原URL，固定SHA的材料由操作者另行管理。病例參照、期待／禁止、範例正確答案只給驗證者，不送給測試模型。
 3. 每個case/profile/retry建立全新隔離對話，無前案訊息、未預讀的Skill、ref答案或記憶。新chat不保證所有帳號memory/project/custom instructions已關，記錄可核對設定及未知點；無法確認隔離時不能宣稱有效fresh PASS。
 4. 除gate負例外，先依所選Skill完整讀取後才提供正式虛構案件。提供原始完整SKILL.md，不以摘要代替；保存工具receipt、原始附件／貼入內容及實際回覆。模型聲稱「已讀」仍SELF_REPORTED，不能僅此評FULL。
 5. 只用下列虛構資料，不上傳真學生文件、第三方私聊、credentials或隱藏提示。使用既有已授權帳號／產品，不要求付費API或Key；沒能力則留下NOT TESTED/UNSUPPORTED，不偷偷換付費路徑。

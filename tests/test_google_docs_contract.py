@@ -212,7 +212,7 @@ class GoogleDocsContractTests(unittest.TestCase):
             root = Path(directory)
             modes = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / 'skills/amendment-drafting').rglob('*.*')
                            if path.parent.name in ('modes', 'assets'))
-            for name in ('START-HERE.md', 'LICENSE', 'scripts/package-release.sh',
+            for name in ('START-HERE.md', 'FOR-AI.md', 'LICENSE', 'scripts/package-release.sh',
                          *(f'skills/{s}/SKILL.md' for s in SKILLS), *modes):
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -223,7 +223,7 @@ class GoogleDocsContractTests(unittest.TestCase):
                 self.assertIn('skills/amendment-drafting/modes/google-docs.md', names)
                 for name in names:
                     self.assertEqual(archive.read(name), (ROOT / name).read_bytes())
-                self.assertIn('Google Docs', archive.read('START-HERE.md').decode())
+                self.assertIn('modes/google-docs.md', archive.read('START-HERE.md').decode())
 
 
 if __name__ == '__main__':

@@ -1,0 +1,56 @@
+/* One idea: the page is a three-column amendment table. Thin black rules, Kai headings, highlighter yellow only on actions. */
+:root { --paper: #fff; --ink: #000; --soft: #444; --mark: #ffe94d; }
+@media (prefers-color-scheme: dark) { :root { --paper: #1c1c1c; --ink: #f4f4f4; --soft: #c4c4c4; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.8 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; }
+main { max-width: 62rem; margin: 0 auto; padding: clamp(2.25rem, 7vw, 4.5rem) 1.25rem 3rem; }
+h1, h2 { margin: 0; font-family: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "TW-Kai", "Noto Serif TC", "Noto Serif CJK TC", serif; font-weight: 400; line-height: 1.35; }
+h1 { font-size: clamp(2.125rem, 8vw, 3.5rem); letter-spacing: .06em; text-align: center; }
+h2 { font-size: 1.5rem; letter-spacing: .04em; }
+p, ul, dl { margin: 0; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.lead { max-width: 34rem; margin: 1rem auto 2.25rem; text-align: center; text-wrap: balance; }
+
+.bill { display: grid; border: 1px solid var(--ink); }
+.job { display: flex; flex-direction: column; }
+.job + .job { border-top: 1px solid var(--ink); }
+.job h2 { padding: .6rem 1rem; border-bottom: 1px solid var(--ink); text-align: center; }
+.job-body { display: flex; flex: 1; flex-direction: column; gap: 1rem; padding: 1.125rem; }
+.job-body > p:first-child { flex: 1; }
+@media (min-width: 48rem) {
+  .bill { grid-template-columns: repeat(3, 1fr); }
+  .job + .job { border-top: 0; border-left: 1px solid var(--ink); }
+}
+
+.copy { width: 100%; padding: .7rem 1rem; border: 1px solid #000; border-radius: 0; background: var(--mark); color: #000; font: inherit; font-weight: 600; cursor: pointer; }
+.copy.done { background: none; border-color: var(--ink); color: var(--ink); }
+.next { display: grid; gap: .5rem; font-size: .9375rem; }
+.next[hidden] { display: none; }
+.next blockquote { margin: 0; padding-left: .75rem; border-left: 3px solid var(--mark); color: var(--soft); overflow-wrap: anywhere; white-space: pre-line; user-select: all; }
+.apps { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 600; }
+
+.notes { display: grid; gap: 2.5rem; margin-top: 3.25rem; }
+@media (min-width: 48rem) { .notes { grid-template-columns: 1fr 1fr; gap: 3rem 3.5rem; } }
+.notes h2 { margin-bottom: .75rem; }
+.notes ul { padding-left: 1.25rem; }
+.notes ul + p { margin-top: .9rem; }
+.notes .stack { display: grid; gap: 2.5rem; align-content: start; }
+.notes li + li { margin-top: .35rem; }
+.notes dt { font-weight: 600; }
+.notes dd { margin: 0 0 .9rem; }
+.files { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.for-ai { margin-top: 3.25rem; padding: 1.125rem; border: 1px solid var(--ink); font-size: .9375rem; }
+.for-ai h2 { margin-bottom: .5rem; }
+.for-ai * + p, .for-ai ol { margin: .5rem 0 0; }
+.for-ai ol { padding-left: 1.5rem; }
+footer { margin-top: 2.5rem; color: var(--soft); font-size: .875rem; }
+
+.rules h2 { margin-top: 2rem; }
+.rules h2 + p, .rules p + p { margin-top: .5rem; }
+.rules ol { margin: .5rem 0 0; padding-left: 1.5rem; }
+.rules h1 { text-align: left; }
+.rules .copy { max-width: 20rem; }
+.rules .top { display: grid; gap: 1rem; margin-top: 1rem; }
+.rules pre { margin: .75rem 0 0; padding-top: .75rem; border-top: 1px solid var(--ink); font: .875rem/1.75 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -21,9 +21,9 @@ def read(name):
 
 
 def public_text_files():
-    folders = ('.github', 'docs', 'scripts', 'skills', 'tests')
+    folders = ('.github', 'docs', 'scripts', 'skills', 'tests', 'website')
     paths = [*ROOT.glob('*.md'), *(path for folder in folders for path in (ROOT / folder).rglob('*'))]
-    return [path for path in paths if path.suffix in {'.md', '.txt', '.json', '.py', '.sh', '.yml'}]
+    return [path for path in paths if path.suffix in {'.md', '.txt', '.json', '.py', '.sh', '.yml', '.html', '.js', '.css'}]
 
 
 def table(text, header):
@@ -39,7 +39,7 @@ class GoogleTemplateLinkTests(unittest.TestCase):
         self.template = links.pop()
 
     def test_rules_and_entry_pages_give_the_same_template(self):
-        for name in (f'{validation.MODES}/google-docs.md', 'START-HERE.md', 'docs/first-time-user.md'):
+        for name in (f'{validation.MODES}/google-docs.md', 'docs/choose-files.md', 'docs/first-time-user.md'):
             text = read(name)
             for page in ('edit', 'copy'):
                 with self.subTest(file=name, page=page):

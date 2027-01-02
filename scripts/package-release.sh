@@ -26,6 +26,7 @@ if sys.argv[2] not in packaged:
     raise SystemExit(f"Error: unknown package channel: {sys.argv[2]}")
 members = [
     "START-HERE.md",
+    "FOR-AI.md",
     "LICENSE",
     "skills/regulation-review/SKILL.md",
     "skills/large-scale-reform/SKILL.md",

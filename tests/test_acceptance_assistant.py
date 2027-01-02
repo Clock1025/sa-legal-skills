@@ -27,7 +27,7 @@ class AssistantTests(unittest.TestCase):
         shutil.copytree(ROOT / 'docs', self.repo / 'docs')
         shutil.copytree(ROOT / 'skills', self.repo / 'skills')
         shutil.copytree(ROOT / 'tests/fixtures/docx', self.repo / 'tests/fixtures/docx')
-        shutil.copy(ROOT / 'START-HERE.md', self.repo)
+        shutil.copy(ROOT / 'FOR-AI.md', self.repo)
         def git(*args):
             return subprocess.check_output(['git', *args], cwd=self.repo, stderr=subprocess.DEVNULL).decode().strip()
         git('init', '-q'); git('add', '.')
@@ -57,6 +57,15 @@ class AssistantTests(unittest.TestCase):
         for entry in index['files']:
             self.assertEqual(entry['sha256'], hashlib.sha256((result / entry['path']).read_bytes()).hexdigest())
         self.assertEqual(index['status'], 'NOT TESTED')
+
+    def test_opening_text_is_the_guide_or_the_older_prompt(self):
+        self.assertEqual(assistant.opening(self.repo, self.sha), ((ROOT / 'FOR-AI.md').read_text(), 'FOR-AI.md'))
+        (self.repo / 'FOR-AI.md').unlink()
+        (self.repo / 'START-HERE.md').write_text('# 舊入口\n\n```text\n舊提示詞\n第二行\n```\n')
+        for args in (('add', '-A'), ('-c', 'user.name=Offline fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'v0.2.0 以前的候選')):
+            subprocess.check_output(['git', *args], cwd=self.repo, stderr=subprocess.DEVNULL)
+        sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.repo).decode().strip()
+        self.assertEqual(assistant.opening(self.repo, sha), ('舊提示詞\n第二行\n', 'START-HERE.md'))
 
     def test_prepare_all_matrix_cases_and_expand_docx_inputs_only(self):
         result = assistant.prepare(self.repo, self.sha, 'all-cards')
