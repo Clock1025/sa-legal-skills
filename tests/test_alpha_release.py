@@ -74,26 +74,12 @@ class AlphaSourceTests(unittest.TestCase):
             with self.subTest(tag=tag):
                 self.assertFalse(any(fnmatchcase(tag, pattern) for pattern in patterns))
 
-    def test_current_alpha_has_notes_title_and_matching_entry_pages(self):
+    def test_current_prerelease_has_notes_and_a_matching_title(self):
         notes = ROOT / 'docs/releases'
         title = json.loads((notes / 'titles.json').read_text())[alpha.TAG]
         self.assertTrue((notes / f'{alpha.TAG}.md').is_file())
         self.assertIn(f"--title '{title}'", (ROOT / '.github/workflows/alpha-v02.yml').read_text())
-        entry = (ROOT / 'START-HERE.md').read_text()
-        for skill in ('amendment-drafting', 'regulation-review', 'large-scale-reform'):
-            self.assertIn(f'/blob/{alpha.TAG}/skills/{skill}/SKILL.md', entry)
-        # Testers need the mode files that ship with this version, and only those.
-        for path in (ROOT / 'skills/amendment-drafting/modes').glob('*.md'):
-            testing = '\nstatus: testing\n' in path.read_text()
-            link = f'/blob/{alpha.TAG}/skills/amendment-drafting/modes/{path.name}'
-            with self.subTest(mode=path.stem):
-                self.assertEqual(link in entry, not testing)
-        self.assertIn(f'/tree/{alpha.TAG}\n', entry)  # Source line of the canonical prompt.
-        for page in ('START-HERE.md', 'docs/first-time-user.md'):
-            text = (ROOT / page).read_text()
-            with self.subTest(page=page):
-                self.assertEqual(set(re.findall(PRERELEASE, text)), {alpha.TAG})
-                self.assertNotRegex(text, r'/(?:blob|tree)/(?:[0-9a-f]{7,40}|feature|develop|main)\b')
+        # tests/test_stable_release.py checks which version the entry pages use.
 
     def test_modified_source_rejected(self):
         (self.root / 'unreviewed.txt').write_text('unreviewed')

@@ -1,6 +1,6 @@
 ---
 mode: google-docs
-status: prerelease
+status: accepted
 ---
 
 # Google Docs mode
@@ -11,9 +11,11 @@ Every write, including row and style changes, follows the Document workflow in `
 
 ## Copy the template
 
-- Accept a template URL or authorized resource only from the user, and copy it only when the user wants a new template-based proposal.
-- Before copying, confirm read/copy permission and that the tools can copy natively, read, edit locally and write conditionally. If any of these is unsupported or denied, stop and report.
-- Copy only the designated template, after authorization, and keep the template read-only. Record the copy's document ID, tab IDs and current revision, and verify that the editable destination differs from the template before any write. Do not assume tab IDs, indices or permissions survive copying.
+- **Which template.** Use the template the user supplies. If there is none, use this project's public blank template, which anyone can view and copy but only its owner can edit: <https://docs.google.com/document/d/1TYdBxb17cW9CVYCr-OYX53Kb3vx9dtbsyTnq2RNr2Wk/edit>
+- **Authorization.** A request for a new proposal document in Google Docs authorizes one private copy in the user's own Drive. Name the copy after the instrument, so that nobody mistakes it for the template, and leave its sharing settings alone.
+- Before copying, confirm that the tools can read, edit locally and write conditionally. If any of these is unsupported or denied, stop and report.
+- **If only copying fails**, ask the user to open the template's address with `/copy` at the end instead of `/edit`, press 「建立副本」 and send you the link of the new copy. For the public template, that page is <https://docs.google.com/document/d/1TYdBxb17cW9CVYCr-OYX53Kb3vx9dtbsyTnq2RNr2Wk/copy>. Continue in that copy; do not switch modes or build a substitute.
+- Copy only the chosen template and keep the template read-only. Record the copy's document ID, tab IDs and current revision, and verify that the editable destination differs from the template before any write. Do not assume tab IDs, indices or permissions survive copying.
 - If the copy result is ambiguous, reconcile the returned resource or an authorized listing before retrying; if identity stays unclear, stop rather than create duplicates. Resume the verified working copy on later turns instead of copying again.
 
 ## Write rows and text
@@ -34,7 +36,7 @@ Apply [Comparison table markup](../SKILL.md#comparison-table-markup) as native t
 
 ## Layout
 
-These are the accepted template's settings, not defaults for other modes. Set them natively, only within the authorized scope, and read back the effective values. They never justify changing legal text or human edits.
+These are the public template's settings; a template the user supplies keeps its own. Set them natively, only within the authorized scope, and read back the effective values. They never justify changing legal text or human edits.
 
 | Element | Setting |
 | --- | --- |

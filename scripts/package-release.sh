@@ -30,6 +30,7 @@ members = [
     "skills/regulation-review/SKILL.md",
     "skills/large-scale-reform/SKILL.md",
     "skills/amendment-drafting/SKILL.md",
+    "skills/amendment-drafting/assets/proposal-template.docx",
 ]
 modes = []
 for path in sorted((root / "skills/amendment-drafting/modes").glob("*.md")):

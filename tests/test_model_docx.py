@@ -184,7 +184,12 @@ class ModelDocxTests(unittest.TestCase):
         new,old=quality.changed_masks(['第一條　新增規定。'],['（本條新增）'])
         self.assertFalse(new[3]);self.assertFalse(any(old))
         new,old=quality.changed_masks(['（刪除）'],['第一條　舊規定。'])
-        self.assertFalse(any(new));self.assertFalse(old[3]);self.assertTrue(old[-1])
+        self.assertFalse(any(new));self.assertTrue(old[0]);self.assertFalse(old[3]);self.assertTrue(old[-1])
+        # A kept article number has not changed, so it is not underlined in either column.
+        for number in ('第一條','第十二條之一'):
+            with self.subTest(number=number):
+                new,old=quality.changed_masks([number+'　（刪除）'],[number+'　舊規定。'])
+                self.assertFalse(any(new));self.assertEqual(old,[False]*(len(number)+1)+[True]*4)
 
     def test_zip_traversal_duplicate_and_doctype_rejected_without_extraction(self):
         for name in ('../escape.txt','/absolute','word\\bad.xml'):

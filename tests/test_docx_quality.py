@@ -147,10 +147,10 @@ class DocxQualityTests(unittest.TestCase):
         # The document modes share these layout rules; units differ (C = one character).
         # tests/test_document_modes.py compares every mode's numbers with the shared table.
         text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/modes/docx.md').read_text()
-        for literal in ('| 條號＋第一項 | C | 凸排 C |','| 第二項及後續無編號項 | C | 首行縮排 C |',
-                        '| 款 | 2C | 凸排 C |','| 目 | 3C | 凸排 C |',
-                        '| 提案「說明」的各點、對照表說明欄的分點 | C | 凸排 C |',
-                        '| 沒有分點的說明欄 | 0 | 0 |','不得凌駕使用者提供的正式範本'):
+        for literal in ('欄寬要同時設在表格的 `w:tblGrid` 與每個儲存格的 `w:tcW`','| 條號＋第一項 | 條文第一項 | C | 凸排 C |','| 第二項及後續無編號項 | 條文後續項 | C | 首行縮排 C |',
+                        '| 款 | 條文款 | 2C | 凸排 C |','| 目 | 條文目 | 3C | 凸排 C |',
+                        '| 對照表說明欄的分點 | 對照表說明分點 | C | 凸排 C |',
+                        '使用者自己的母版另有規定時，以該母版為準'):
             with self.subTest(clause=literal):
                 self.assertIn(literal,text)
         # The rebuildable reference files already use the same 款／目 offsets at 12 pt.
@@ -168,21 +168,25 @@ class DocxQualityTests(unittest.TestCase):
         """Findings recorded in docs/platforms/model-compatibility.md; rule presence only, not model behavior."""
         folder=Path(__file__).resolve().parents[1]/'skills/amendment-drafting'
         required={'SKILL.md':('What is left must be identical, character for character','Report how many rows were compared',
-                              '新增條文全文加底線，包含完整的條號（「第」與「條」也要）','原條文全文加底線，包含完整的條號',
+                              '新增條文全文加底線，包含完整的條號（「第」與「條」也要）','條次保留時，條號沒有改變，不加底線',
                               'every character except whitespace must be underlined, including the whole article number',
+                              'a kept article number is not underlined in either column',
                               'its effect changes too, even if only the cross-reference is edited',
                               'State that effect in 說明 and point it out to the user; do not describe the provision as unchanged',
                               'an inference that the text does not settle goes in your reply, not in 說明',
-                              'The numbers of articles added, deleted and amended in 修正總說明 must match its rows',
-                              'Keep drafting notes, such as a remark that half-width characters were preserved, in your reply',
+                              'The four numbers must add up to the number of data rows',
+                              'Use exactly these numbers in 修正總說明, counted as 條 and not as table rows','if none is, do not mention that kind',
+                              'State only the part that is actually applied','「增訂 2＋刪除 1＋修正 4＋僅變更條次 3＝10 列」',
+                              'Keep drafting notes and undecided matters in your reply, not in the document',
+                              'or that another change is still being discussed and is not included',
                               'look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number',
                               '原本沒有編號時不要自行加上'),
                   'modes/docx.md':('specify **標楷體** in the file, even when it is not installed in your environment',
                                    'Use a fallback font only to render a preview, and do not write its name into the file',
                                    'never claim to have seen a font that the environment does not have',
-                                   '交付前從完成的檔案讀回每個段落的左縮排與首行設定，包含對照表以外的段落，例如修正總說明與附帶說明的各點',
-                                   '左縮排應該在 0 到 3 個字之間；超過就是單位換算錯誤',
-                                   '提案內文不小於 12 pt，對照表不小於 10 pt')}
+                                   '交付前從完成的檔案讀回每個段落的左縮排與首行設定，包含對照表以外的段落，例如提案說明的各點',
+                                   '左縮排應該在 0 到 4 個字之間；超過就是單位換算錯誤',
+                                   '都不得為了減少頁數縮小字級；放不下就增加頁數')}
         for name,clauses in required.items():
             text=(folder/name).read_text(encoding='utf-8')
             for literal in clauses:

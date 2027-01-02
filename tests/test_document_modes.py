@@ -53,7 +53,7 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertIn(clause, shared())
 
     def test_tool_settings_stay_in_their_own_mode_file(self):
-        only = {'google-docs': ('pinTableHeaderRows', 'indentFirstLine', '139.5 pt', '`DFKai-SB`', 'UTF-16'),
+        only = {'google-docs': ('pinTableHeaderRows', 'indentFirstLine', '`DFKai-SB`', 'UTF-16'),
                 'word': ('header row count', 'Track Changes', '「檢查文件」'),
                 'docx': ('w:tblHeader', 'w:cantSplit', 'w:eastAsia', 'python-docx')}
         for owner, names in only.items():
@@ -88,23 +88,42 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertEqual(points(left.replace('base +', '')), value[1] * size)
                 self.assertEqual(points(line), (value[0] - value[1]) * size)
 
-        docx = rows(mode('docx'), '| 段落 | 左縮排 | 首行 |')
-        size = {'0': 0, 'C': 1, '2C': 2, '3C': 3}
-        for label, value in (('條號＋第一項', first), ('第二項及後續無編號項', later), ('款', k), ('目', m),
-                             ('提案「說明」的各點、對照表說明欄的分點', reason), ('沒有分點的說明欄', plain)):
+        # The 說明 items start three characters in, level with the continuation lines of 案由.
+        docx = rows(mode('docx'), '| 段落 | 母版樣式 | 左縮排 | 首行 |')
+        size = {'0': 0, 'C': 1, '2C': 2, '3C': 3, '4C': 4}
+        for label, value, base in (('條號＋第一項', first, 0), ('第二項及後續無編號項', later, 0), ('款', k, 0), ('目', m, 0),
+                                   ('提案「說明」的各點', proposal, 3), ('對照表說明欄的分點', reason, 0),
+                                   ('沒有分點的說明欄、「（本條新增）」、「（刪除）」', plain, 0)):
             with self.subTest(mode='docx', paragraph=label):
-                left, line = docx[label]
-                self.assertEqual(size[left], value[1])
+                _, left, line = docx[label]
+                self.assertEqual(size[left], base + value[1])
                 self.assertEqual({'0': 0, '凸排 C': -1, '首行縮排 C': 1}[line], value[0] - value[1])
 
     def test_underline_check_is_shared_and_its_examples_hold(self):
-        self.assertIn('What is left must be identical, character for character. No difference is acceptable', shared())
+        self.assertIn('What is left must be identical, character for character, apart from the marker 「（刪除）」', shared())
         self.assertIn('逐段和上方的縮排表比對', mode('docx'))
         for old, new in (('第【一】條', '第【五】條'), ('第十條', '第十【一】條'), ('十日', '十【五】日')):
             with self.subTest(old=old, new=new):
                 self.assertEqual(*(re.sub('【.*?】', '', text) for text in (old, new)))
         # A missed renumbering, as found in one real file, breaks the rule.
         self.assertNotEqual(*(re.sub('【.*?】', '', text) for text in ('（三）審查', '（【四】）審查')))
+
+    def test_article_numbers_are_kept_by_default(self):
+        # 中央法規標準法第十條 lets a partial amendment keep the numbers; it is not mandatory.
+        rules = shared().split('### Article numbers', 1)[1].split('### ', 1)[0]
+        for clause in ('If the organization has its own drafting rules on numbering, follow them',
+                       'keep the number of every existing article by default', '「第○條之一」', '「第○條　（刪除）」',
+                       'permits it but does not require it', 'Renumber articles only when the user or a confirmed decision says so',
+                       'Say in your reply which method you used', 'a new article changes what a nearby 「前條」 or 「次條」 refers to'):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, rules)
+        self.assertIn('條次保留時填「第○條　（刪除）」', shared())
+        amended, current = '第九條　（刪除）', '第九條　【舊規定。】'
+        self.assertEqual(amended.replace('（刪除）', ''), re.sub('【.*?】', '', current))
+        # The practice case leaves numbering to this default.
+        case = (ROOT / 'docs/examples/fictional-amendment-case.txt').read_text(encoding='utf-8')
+        self.assertNotIn('條次依序調整', case)
+        self.assertNotIn('不保留條次', case)
 
     def test_word_rules_follow_the_recorded_trials(self):
         # Findings: https://github.com/Clock1025/sa-legal-skills/issues/41. Wording only, not a Word run.
@@ -138,6 +157,22 @@ class DocumentModeTests(unittest.TestCase):
                 self.assertEqual(int((width - 2 * indent) // points_) == count, good)
         self.assertEqual(first_line(usable), planned)
         self.assertEqual(first_line(table), planned + 1)
+
+    def test_every_line_of_a_long_title_is_checked(self):
+        # One real file planned three lines but got 「…修正草案對」 and 「照表」, because later lines fill up as well.
+        self.assertIn('標題的每一行都要檢查，不能只看第一行', shared())
+        self.assertIn('第一行至少要有整個標題一半的字數', shared())
+
+        def lines(total, first):
+            return [min(first, total - start) for start in range(0, total, first)]
+        self.assertIn('30 個字的標題以 14 個字為第一行', shared())
+        self.assertEqual(lines(30, 14), [14, 14, 2])
+        self.assertIn('改以 16 個字為第一行，就剛好兩行', shared())
+        self.assertEqual(lines(30, 16), [16, 14])
+        title = '虛構科技大學學生聯合會學生議會委員會組織及議事辦法修正草案對照表'
+        cut = lambda first: [title[i:i + first] for i in range(0, len(title), first)]
+        self.assertEqual(cut(15)[1:], ['委員會組織及議事辦法修正草案對', '照表'])
+        self.assertEqual(cut(18), ['虛構科技大學學生聯合會學生議會委員會', '組織及議事辦法修正草案對照表'])
 
 
 class ModePackagingTests(unittest.TestCase):

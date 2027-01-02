@@ -22,7 +22,7 @@ class PackageTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.members = validation.members(ROOT)
         modes = (path.relative_to(ROOT).as_posix() for path in (ROOT / validation.MODES).glob('*.md'))
-        for name in (*validation.BASE_MEMBERS, *modes, 'README.md', 'scripts/package-release.sh'):
+        for name in (*validation.BASE_MEMBERS, validation.WORD_TEMPLATE, *modes, 'README.md', 'scripts/package-release.sh'):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, target)
