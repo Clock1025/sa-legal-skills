@@ -11,7 +11,7 @@
 - **ChatGPT、Claude：** 按「複製」，貼到新對話送出。
 - **Gemini、其他 AI：** 按「下載檔案」，傳到新對話，再輸入「開始」。
 
-用 ChatGPT 或 Claude 時，也可以直接把這個 GitHub 網址貼給它。
+用 ChatGPT 或 Claude 時，也可以試著直接貼這個 GitHub 網址；它沒有開始問你問題時，請改用網站。
 
 ## 給 AI
 
