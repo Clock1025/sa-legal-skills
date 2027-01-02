@@ -24,18 +24,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .job { display: flex; flex-direction: column; }
 .job + .job { border-top: 1px solid var(--ink); }
 .job h2 { padding: .6rem 1rem; border-bottom: 1px solid var(--ink); text-align: center; }
-.job-body { display: flex; flex: 1; flex-direction: column; gap: 1rem; padding: 1.125rem; }
-.job-body > p:first-child { flex: 1; }
+.job-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.125rem; }
 @media (min-width: 48rem) {
   .bill { grid-template-columns: repeat(3, 1fr); }
+  .job-body > p:first-child { min-height: 3.6em; } /* Two lines, so the buttons line up and stay put when one cell opens. */
   .job + .job { border-top: 0; border-left: 1px solid var(--ink); }
 }
 
-.ways { display: grid; grid-template-columns: 1fr 7.5rem; gap: .5rem .75rem; align-items: center; font-size: .9375rem; }
-.action { display: block; width: 100%; padding: .5rem; border: 1px solid #000; border-radius: 0; background: var(--mark); color: #000; font: inherit; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+.action { display: block; width: 100%; padding: .65rem; border: 1px solid #000; border-radius: 0; background: var(--mark); color: #000; font: inherit; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+.short { justify-self: center; align-self: center; margin-top: -.25rem; padding: .25rem; border: 0; background: none; color: var(--soft); font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 .next { display: grid; gap: .5rem; font-size: .9375rem; }
 .next[hidden] { display: none; }
 .next blockquote { margin: 0; padding-left: .75rem; border-left: 3px solid var(--mark); color: var(--soft); overflow-wrap: anywhere; white-space: pre-line; user-select: all; }
+.next ol { margin: 0; padding-left: 2.25rem; list-style: trad-chinese-informal; }
 .apps { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 600; }
 
 .notes { display: grid; gap: 2.5rem; margin-top: 3.25rem; }
@@ -64,7 +65,7 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .875rem; }
 <body>
 <main class="rules">
 <h1>大改整套制度</h1>
-<p>這一頁是給 AI 讀的，你不用看完。要開始請<a href="../">回首頁</a>，照你用的 AI 按按鈕。</p>
+<p>這一頁是給 AI 讀的，你不用看完。要開始請<a href="../">回首頁</a>下載檔案。</p>
 
 <h2>給 AI</h2>
 <p>這一頁收錄「大改整套制度」需要的全部規則，用來規劃學生自治制度的大改革。使用者請你照著做，或只傳來這一頁、沒有說明時，建議這樣開始：</p>
