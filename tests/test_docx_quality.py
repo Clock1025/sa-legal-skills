@@ -175,7 +175,7 @@ class DocxQualityTests(unittest.TestCase):
                               'State that effect in 說明 and point it out to the user; do not describe the provision as unchanged',
                               'an inference that the text does not settle goes in your reply, not in 說明',
                               'The four numbers must add up to the number of data rows',
-                              'Use exactly these numbers in 修正總說明','「增訂 2＋刪除 1＋修正 4＋僅變更條次 3＝10 列」',
+                              'Use exactly these numbers in 修正總說明','if none is, do not mention that kind','「增訂 2＋刪除 1＋修正 4＋僅變更條次 3＝10 列」',
                               'Keep drafting notes and undecided matters in your reply, not in the document',
                               'or that another change is still being discussed and is not included',
                               'look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number',
