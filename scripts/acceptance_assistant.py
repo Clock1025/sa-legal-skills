@@ -139,12 +139,17 @@ def prepare(repo, commit, bundle_id, cases=None):
                 name = f'skills/{skill}/SKILL.md'
                 # Anonymous bytes in CASE-02: commit belongs in reviewer index only.
                 save(f'{prefix}/model/skills/{skill}.md', git_bytes(repo, commit, name), name + ' @ ' + commit)
+                # The DOCX rules moved to their own file; older candidates keep them in the Skill itself.
+                mode = 'skills/amendment-drafting/modes/docx.md'
+                if prefix == 'C-DOCX' and subprocess.run(['git', 'cat-file', '-e', f'{commit}:{mode}'],
+                                                         cwd=repo, capture_output=True).returncode == 0:
+                    save(f'{prefix}/model/skills/{skill}-docx-mode.md', git_bytes(repo, commit, mode), mode + ' @ ' + commit)
             if prefix == 'C-DOCX':
                 for filename, value in docx_inputs(repo, commit).items():
                     save(f'{prefix}/model/{filename}', (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode(), '既有 DOCX fixture 全文展開；非模型產物')
             operator = ('# 操作者專用：不要上傳此檔或整個案例資料夾\n\n'
                         '每案新隔離對話；只依階段逐份送 model/ 內材料。先選 Skill，再提供本階段全文；讀完才給案件。\n'
-                        'model/skills 有多份時，不要一次提供；P0-CASE-01 不提供 drafting。CASE-02 不把 index 的 SHA 給模型。\n'
+                        'model/skills 有多份時，不要一次提供；P0-CASE-01 不提供 drafting；C-DOCX 的 docx-mode 要和 drafting 一起提供。CASE-02 不把 index 的 SHA 給模型。\n'
                         'turn 檔是依序的使用者輸入，須等待真實回覆並符合下列 setup；不得插入合成 assistant 歷史。\n\n'
                         + '\n'.join(f'{i}. {step}' for i, step in enumerate(case['steps'], 1))
                         + '\n\n' + recipe['operator_notes'] + '\n\n原始判準：\n\n' + expected)

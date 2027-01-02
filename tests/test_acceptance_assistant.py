@@ -63,6 +63,10 @@ class AssistantTests(unittest.TestCase):
         dirs = [p for p in result.iterdir() if p.is_dir() and p.name != 'reviewer']
         self.assertEqual(len(dirs), 21)
         self.assertEqual(len(list((result / 'C-DOCX/model').glob('C*.json'))), 6)
+        # The DOCX case needs the shared rules and the DOCX mode file; other cases get the shared rules only.
+        self.assertEqual((result / 'C-DOCX/model/skills/amendment-drafting-docx-mode.md').read_bytes(),
+                         (ROOT / 'skills/amendment-drafting/modes/docx.md').read_bytes())
+        self.assertEqual(len(list(result.glob('*/model/skills/*-docx-mode.md'))), 1)
         long = json.loads((result / 'C-DOCX/model/C02.json').read_text())
         old = long['rows'][0]['old']
         self.assertEqual(old[1]['text'].count('虛構長文測試'), 80)

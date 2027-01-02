@@ -1,9 +1,9 @@
 name: CI
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, develop-0.2]
   push:
-    branches: [main, develop]
+    branches: [main, develop, develop-0.2]
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,9 @@ jobs:
       - name: Check pull request whitespace
         if: github.event_name == 'pull_request'
         run: git diff --check "origin/${{ github.base_ref }}...HEAD"
-      - name: Validate sources and release package
-        run: python3 scripts/validate.py
+      - name: Validate sources and both release packages
+        run: |
+          python3 scripts/validate.py --channel stable
+          python3 scripts/validate.py
       - name: Run smoke and negative tests
         run: python3 -m unittest discover -s tests -v

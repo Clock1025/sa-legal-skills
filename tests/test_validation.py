@@ -20,7 +20,9 @@ class PackageTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix='sa-package-test-')
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in (*validation.MEMBERS, 'README.md', 'scripts/package-release.sh'):
+        self.members = validation.members(ROOT)
+        modes = (path.relative_to(ROOT).as_posix() for path in (ROOT / validation.MODES).glob('*.md'))
+        for name in (*validation.BASE_MEMBERS, validation.WORD_TEMPLATE, *modes, 'README.md', 'scripts/package-release.sh'):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, target)
@@ -45,7 +47,7 @@ class PackageTests(unittest.TestCase):
         validation.validate_zip(self.root, self.archive)
 
     def test_missing_skill_exits_nonzero(self):
-        (self.root / validation.MEMBERS[-1]).unlink()
+        (self.root / 'skills/amendment-drafting/SKILL.md').unlink()
         result = self.cli()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('missing required file:', result.stderr)
@@ -55,7 +57,7 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(self.archive.exists())
 
     def test_wrong_skill_name(self):
-        p = self.root / validation.MEMBERS[-1]
+        p = self.root / 'skills/amendment-drafting/SKILL.md'
         p.write_text(p.read_text().replace('name: amendment-drafting', 'name: wrong'))
         result = self.cli()
         self.assertNotEqual(result.returncode, 0)
@@ -70,16 +72,16 @@ class PackageTests(unittest.TestCase):
         with ZipFile(self.archive, 'w') as z:
             for name in names:
                 z.writestr(name, b'wrong content' if name == changed else
-                           (self.root / name).read_bytes() if name in validation.MEMBERS else b'extra')
+                           (self.root / name).read_bytes() if name in self.members else b'extra')
 
     def test_content_mismatch(self):
-        self.write_zip(validation.MEMBERS, changed='START-HERE.md')
+        self.write_zip(self.members, changed='START-HERE.md')
         with self.assertRaisesRegex(ValueError, 'content mismatch'):
             validation.validate_zip(self.root, self.archive)
 
     def test_extra_missing_and_unsafe_member(self):
-        for names in (validation.MEMBERS[:-1], (*validation.MEMBERS, 'extra.md'),
-                      (*validation.MEMBERS, '../escape.md')):
+        for names in (self.members[:-1], (*self.members, 'extra.md'),
+                      (*self.members, '../escape.md')):
             with self.subTest(names=names):
                 self.write_zip(names)
                 with self.assertRaisesRegex(ValueError, 'members mismatch'):

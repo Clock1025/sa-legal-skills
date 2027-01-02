@@ -2,6 +2,8 @@
 
 以下為使用者回報的 **2026-10-02** 實測紀錄：**Gemini 3.1 Pro** 直接讀取 GitHub repository 失敗，模型有明確告知無法讀取；手動提供完整 `SKILL.md` 後可使用，且 `large-scale-reform` 已進行實際案件測試。這是當次人工實測回報，不是本輪自動化測試；本輪未重新執行。平台、模型與工具能力可能更新，不代表 Gemini 永久不支援 GitHub。
 
+**2026-12-31 更新：** 協作者用 Gemini Helium 開新對話，上傳兩份規則與虛構案件後，Gemini 直接產生了 DOCX，條文、底線與縮排都正確。第一次沒有發現一項連帶影響，調整規則後重測已改正；使用時仍要核對修正總說明的條數與說明欄用語。這次沒有測試能否直接讀取 GitHub。詳見[實測結果](model-compatibility.md#v020-alpha7gemini-的第一次交付2026-12-31)。
+
 ## 已知問題與限制（依既有實測）
 
 - **曾無法直接讀取 GitHub repo：** 2026-10-02 使用者測試的 Gemini 3.1 Pro／一般聊天無法直接取得 GitHub repository；後續 2026-10-04 收錄的 Extended Thinking 測試中，`github.com` 與 `raw.githubusercontent.com` 直接讀取均為 UNAVAILABLE。模型有誠實說明，手動貼入／上傳完整 Skill 是當次可用的替代方式。

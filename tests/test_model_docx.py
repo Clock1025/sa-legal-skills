@@ -49,6 +49,16 @@ class ModelDocxTests(unittest.TestCase):
 
     def inspect(self,content=None):return quality.inspect(content or self.docx.read_bytes(),self.source,'REFERENCE')
 
+    def test_renumbering_expects_only_changed_numerals_underlined(self):
+        body='　應公告會議地點。'
+        for old,new,old_marks,new_marks in (('第一條','第五條','一','五'),('第十條','第十一條','','一'),('第十一條','第十條','一','')):
+            with self.subTest(change=old+'→'+new):
+                new_mask,old_mask=quality.changed_masks([new+body],[old+body])
+                self.assertEqual(''.join(c for c,m in zip(old+body,old_mask) if m),old_marks)
+                self.assertEqual(''.join(c for c,m in zip(new+body,new_mask) if m),new_marks)
+        rule=(ROOT/'skills/amendment-drafting/SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('「第一條」→「第五條」 underlines only 「一」 in 現行條文 and only 「五」 in 修正條文',rule)
+
     def test_all_six_reference_files_checked_but_never_model_or_visual_pass(self):
         for case in self.fixture['cases']:
             path=write_docx(case,self.root/(case['id']+'.docx'))
@@ -174,7 +184,12 @@ class ModelDocxTests(unittest.TestCase):
         new,old=quality.changed_masks(['第一條　新增規定。'],['（本條新增）'])
         self.assertFalse(new[3]);self.assertFalse(any(old))
         new,old=quality.changed_masks(['（刪除）'],['第一條　舊規定。'])
-        self.assertFalse(any(new));self.assertFalse(old[3]);self.assertTrue(old[-1])
+        self.assertFalse(any(new));self.assertTrue(old[0]);self.assertFalse(old[3]);self.assertTrue(old[-1])
+        # A kept article number has not changed, so it is not underlined in either column.
+        for number in ('第一條','第十二條之一'):
+            with self.subTest(number=number):
+                new,old=quality.changed_masks([number+'　（刪除）'],[number+'　舊規定。'])
+                self.assertFalse(any(new));self.assertEqual(old,[False]*(len(number)+1)+[True]*4)
 
     def test_zip_traversal_duplicate_and_doctype_rejected_without_extraction(self):
         for name in ('../escape.txt','/absolute','word\\bad.xml'):

@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from docx_reference import NS, W, check_docx, expand_row, load_cases, write_docx
+from docx_reference import INDENTS, NS, W, check_docx, expand_row, load_cases, write_docx
 
 
 class DocxQualityTests(unittest.TestCase):
@@ -136,18 +136,64 @@ class DocxQualityTests(unittest.TestCase):
         text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/SKILL.md').read_text()
         for literal in ('正式法規文件及修正條文對照表預設採 **A4 直式（portrait）**',
                         '不得僅因條文過長、三欄內容長度差異或減少頁數而自行改為橫式',
-                        '應依既有長表格分頁規則處理',
+                        '長列應跨頁處理',
                         '使用者明確指定其他方向',
                         '已提供具權威性的正式文件範本另有要求',
                         '以使用者要求或該正式範本為準'):
             with self.subTest(clause=literal):
                 self.assertIn(literal,text)
 
+    def test_layout_rules_match_the_google_docs_profile(self):
+        # The document modes share these layout rules; units differ (C = one character).
+        # tests/test_document_modes.py compares every mode's numbers with the shared table.
+        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/modes/docx.md').read_text()
+        for literal in ('欄寬要同時設在表格的 `w:tblGrid` 與每個儲存格的 `w:tcW`','| 條號＋第一項 | 條文第一項 | C | 凸排 C |','| 第二項及後續無編號項 | 條文後續項 | C | 首行縮排 C |',
+                        '| 款 | 條文款 | 2C | 凸排 C |','| 目 | 條文目 | 3C | 凸排 C |',
+                        '| 對照表說明欄的分點 | 對照表說明分點 | C | 凸排 C |',
+                        '使用者自己的母版另有規定時，以該母版為準'):
+            with self.subTest(clause=literal):
+                self.assertIn(literal,text)
+        # The rebuildable reference files already use the same 款／目 offsets at 12 pt.
+        self.assertEqual(INDENTS['item'],{'left':'480','hanging':'240'})
+        self.assertEqual(INDENTS['subitem'],{'left':'720','hanging':'240'})
+
     def test_skill_pagination_and_validation_limit_clauses_static_only(self):
-        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/SKILL.md').read_text()
+        text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/modes/docx.md').read_text()
         for literal in ('w:tblHeader','w:cantSplit','keepNext','keepLines','exact','VISUAL QA: NOT TESTED',
                         '長短差異造成的空白欄不代表內容遺失','不能拿靜態規則或 CI PASS 冒充版面驗證'):
             self.assertIn(literal,text)
+
+
+    def test_rules_learned_from_other_ai_results_static_only(self):
+        """Findings recorded in docs/platforms/model-compatibility.md; rule presence only, not model behavior."""
+        folder=Path(__file__).resolve().parents[1]/'skills/amendment-drafting'
+        required={'SKILL.md':('What is left must be identical, character for character','Report how many rows were compared',
+                              '新增條文全文加底線，包含完整的條號（「第」與「條」也要）','條次保留時，條號沒有改變，不加底線',
+                              'every character except whitespace must be underlined, including the whole article number',
+                              'a kept article number is not underlined in either column',
+                              'its effect changes too, even if only the cross-reference is edited',
+                              'State that effect in 說明 and point it out to the user; do not describe the provision as unchanged',
+                              'an inference that the text does not settle goes in your reply, not in 說明',
+                              'The four numbers must add up to the number of data rows',
+                              'Use exactly these numbers in 修正總說明, counted as 條 and not as table rows','if none is, do not mention that kind',
+                              'State only the part that is actually applied','「增訂 2＋刪除 1＋修正 4＋僅變更條次 3＝10 列」',
+                              'Keep drafting notes and undecided matters in your reply, not in the document',
+                              'or that another change is still being discussed and is not included',
+                              'look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number',
+                              '原本沒有編號時不要自行加上'),
+                  'modes/docx.md':('specify **標楷體** in the file, even when it is not installed in your environment',
+                                   'Use a fallback font only to render a preview, and do not write its name into the file',
+                                   'never claim to have seen a font that the environment does not have',
+                                   '交付前從完成的檔案讀回每個段落的左縮排與首行設定，包含對照表以外的段落，例如提案說明的各點',
+                                   '左縮排應該在 0 到 4 個字之間；超過就是單位換算錯誤',
+                                   '都不得為了減少頁數縮小字級；放不下就增加頁數')}
+        for name,clauses in required.items():
+            text=(folder/name).read_text(encoding='utf-8')
+            for literal in clauses:
+                with self.subTest(file=name,clause=literal):
+                    self.assertEqual(text.count(literal),1)
+        # The older rule let an environment without 標楷體 write another font into the file.
+        self.assertNotIn('then a fallback font that displays Traditional Chinese correctly, and report any fallback',(folder/'modes/docx.md').read_text(encoding='utf-8'))
 
 
 if __name__=='__main__':

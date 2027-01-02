@@ -2,27 +2,42 @@
 
 本 repository 提供學生自治組織使用的法規審查與修法輔助 Agent Skills。核心分工是：人負責制度與政策選擇；AI 協助整理想法、檢查漏洞與連動影響，並轉寫為正式法規文字及提案文件。
 
-第一次使用？從[新手引導](docs/first-time-user.md)開始；不確定提示詞貼哪裡或如何提供檔案，可看[平台使用指南](docs/platforms/)。
+**第一次使用：** 從 [START-HERE](START-HERE.md#先拿到需要的檔案)取得這次需要的檔案與提示詞，想逐步操作可看[新手引導](docs/first-time-user.md)。不確定提示詞貼哪裡或如何提供檔案，可看[平台使用指南](docs/platforms/)。
+
+這個頁面說明的是 v0.2.0；目前的正式版本以[最新正式 Release](https://github.com/Clock1025/sa-legal-skills/releases/latest)為準。
 
 快速查找新手、各平台已知問題、版本資訊及維護者工具，可看[文件導覽](docs/README.md)。
+
+## v0.2.0 的重點
+
+- **兩種正式的文件模式：** 在 Google 文件裡逐條填寫，或另外產生 DOCX。兩種模式共用同一套法律規則，AI 只要再讀這次使用的模式檔。
+- **共用同一份母版：** 不用自己準備母版，AI 會複製本專案的公開空白母版來填；有自己的母版時，會改用你的。
+- **保護原稿與其他人的修改：** AI 只修改副本，母版不動。寫入 Google 文件時，版本不符就停止；失敗時會回報原因，不會自動改用其他模式，也不會另建替代文件。
+- **固定的對照表格式：** 標楷體、A4 直式、條項款目的縮排、每頁重複表頭；底線只畫真正改變的字。
+- **交付前自我檢查：** AI 要逐列比對條文與底線、讀回縮排，也要核對總說明的條數，以及引用條文改變後的連帶影響。
+- **先講重點：** AI 先用幾句白話說明結論與待決定的事，再列詳細紀錄。
+
+讓 AI 直接編輯打開的 Word 文件（Word 模式）仍在試用，只放在[預發布版](https://github.com/Clock1025/sa-legal-skills/releases)。本專案是 prompt-only 的操作規範，沒有自己的後端，也不保證每個 AI 都能操作 Google 文件或產生檔案。
+
+想進一步了解，可看[文件模式](docs/development/document-modes.md)、[Google Docs 工作流程](docs/google-docs-workflow.md)、[字型與排版實測](docs/development/google-docs-typography.md)與[正式版驗收紀錄](docs/acceptance/v0.2.0-stable.md)。
 
 ## 快速開始
 
 不需要會 Git，也不需要執行安裝程式；可依 AI 的讀取能力選擇使用方式：
 
 1. **最快：能讀取 GitHub 的 Agent。** 提供 repository URL：<https://github.com/Clock1025/sa-legal-skills>，再指定 Skill 路徑，例如 `skills/regulation-review/SKILL.md`。Agent 應先實際讀取檔案；若無法讀取 GitHub 或該檔案，必須明確告知，不得宣稱已讀取。
-2. **最通用：直接提供 `SKILL.md`。** 取得本次需要的檔案，完整貼入或上傳到 ChatGPT 或其他 AI，再提供法規文件與案件資料。
+2. **最通用：直接提供 `SKILL.md`。** 取得本次需要的檔案，完整貼入或上傳到 ChatGPT 或其他 AI，再提供法規文件與案件資料。用 `amendment-drafting` 製作正式文件時，還要一併提供使用的[模式檔](docs/development/document-modes.md#檔案分工)。
 3. **長期／進階：** Clone repository、使用 GitHub Codespaces，或依 Agent 支援方式安裝到 Skills 目錄；詳見下方進階使用方式。
 
 選擇 Skill：現行規定與合規問題用 `regulation-review`；整體制度設計及未決事項追蹤用 `large-scale-reform`；制度方向已定、要起草正式文件用 `amendment-drafting`。相關檔案見下方 Skills 說明。
 
 新手可複製唯一的[完整提示詞](START-HERE.md#可複製提示詞)開始；Skill 選擇與讀取前限制也以該提示詞為準。
 
-可從[最新正式 Release](https://github.com/Clock1025/sa-legal-skills/releases/latest)的附件下載 `sa-legal-skills.zip`，解壓後先讀 `START-HERE.md`。
+一般正式版使用者可從[最新正式 Release](https://github.com/Clock1025/sa-legal-skills/releases/latest)的附件下載 `sa-legal-skills.zip`，解壓後先讀 `START-HERE.md`。
 
 ## 進階使用方式
 
-三個 Skill 的核心規則都在各自的 `SKILL.md`；只要完整讀取，GitHub、附件或完整貼入方式都可使用。以下方式適合長期工作；支援安裝的 Agent 可能可自動發現 Skill，減少每次重新指定的操作。實際行為依 Agent 支援方式而定，Codespaces 不是必要條件。
+三個 Skill 的核心規則都在各自的 `SKILL.md`，製作正式文件的操作規則另在 `amendment-drafting` 的模式檔；只要完整讀取，GitHub、附件或完整貼入方式都可使用。以下方式適合長期工作；支援安裝的 Agent 可能可自動發現 Skill，減少每次重新指定的操作。實際行為依 Agent 支援方式而定，Codespaces 不是必要條件。
 
 ### 方法一：Clone repository
 
@@ -55,7 +70,7 @@ Codespaces 不是必要條件，只是方便使用 repository 的方式；也可
 ## Skills
 
 - **[`regulation-review`](skills/regulation-review/SKILL.md)**：審查現行法規、制度、程序或行為。核實適用規範與有效版本，分析位階衝突、權限、程序、法律時點及條文一致性，並依據資料說明結論與不確定之處。
-- **[`amendment-drafting`](skills/amendment-drafting/SKILL.md)**：在制度方向已確認或足以草擬時，製作修正、制定或刪除條文、案由、修正總說明、修正條文對照表、提案 Email 草稿，並在執行環境支援時產生可編輯 DOCX。
+- **[`amendment-drafting`](skills/amendment-drafting/SKILL.md)**：在制度方向已確認或足以草擬時，製作修正、制定或刪除條文、案由、修正總說明、修正條文對照表、提案 Email 草稿。正式文件的製作規則依模式分開：[Google Docs](skills/amendment-drafting/modes/google-docs.md)、[DOCX](skills/amendment-drafting/modes/docx.md)，以及試用中的 [Word](skills/amendment-drafting/modes/word.md)。
 - **[`large-scale-reform`](skills/large-scale-reform/SKILL.md)**：管理整部章程、組織法規或多個相連制度的大規模改革；整理制度架構與問題、追蹤決策狀態、保留決策紀錄、處理暫緩事項及法規連動，再將已足夠明確的部分交由 `amendment-drafting`。
 
 ## 典型組合
@@ -77,14 +92,18 @@ amendment-drafting
 
 ## DOCX 輸出
 
+使用者明確選擇 DOCX 時，依[模式檔](skills/amendment-drafting/modes/docx.md)製作；Google Docs 操作失敗不會自動啟動此流程。
+
 `amendment-drafting` 在執行環境支援 DOCX 產生時，可依需求提供：
 
 - 可編輯的 Word 文字及 Word 原生表格。
 - 固定欄序的修正條文對照表：`修正條文｜現行條文｜說明`。
 - 真正的 Word underline formatting。
 - 精確的法規結構位置：`條 → 項 → 款 → 目`。
-- 整條新增時，現行條文欄填「（本條新增）」；整條刪除時，修正條文欄填「（刪除）」。這些標記本身不加底線。
-- 有既有正式文件或機關範本時，沿用其格式；否則依環境可用字型選用標楷體、全字庫正楷體或繁體中文 fallback。
+- 整條新增時，現行條文欄填「（本條新增）」；整條刪除時，條次保留，修正條文欄填「第○條　（刪除）」。這些標記本身不加底線。
+- 修正部分條文時，預設不改現有條次；新增的條文編為「第○條之一」。
+- 有自己的正式文件或機關範本時，沿用其格式；沒有時，使用本專案的 [Word 母版](skills/amendment-drafting/assets/proposal-template.docx)。
+- 母版指定標楷體，由開啟檔案的電腦顯示。電腦沒有標楷體時，可以請 AI 改用全字庫正楷體。
 
 本 repository 沒有正式 DOCX 文件引擎；[DOCX 品質回歸案例](docs/regression/v0.1.4-docx-quality.md)中的小型 OOXML 工具只生成虛構測試文件。
 
@@ -112,7 +131,7 @@ AI 輸出可能受模型能力、提供資料完整性、法規版本、平台�
 
 ## 正式文件字型
 
-本專案不內附字型檔。若要產生或渲染本會慣用的楷體正式文件，可安裝「標楷體」或「全字庫正楷體」；全字庫官方字型名稱為「正楷體」。請只從[政府資料開放平臺 — CNS11643中文標準交換碼全字庫](https://data.gov.tw/dataset/5961)下載；該資料集頁提供「全字庫楷體字型檔」ZIP。請勿使用非官方鏡像、字型下載站或重新打包的檔案。
+本專案不內附字型檔。Google 文件也靠電腦裡安裝的標楷體顯示，產生 PDF 時請依 [Google Docs 字型規則](docs/google-docs-workflow.md#字型標點換行與長標題)用瀏覽器列印。若要產生或渲染本會慣用的楷體正式文件，可安裝「標楷體」或「全字庫正楷體」；全字庫官方字型名稱為「正楷體」。請只從[政府資料開放平臺 — CNS11643中文標準交換碼全字庫](https://data.gov.tw/dataset/5961)下載；該資料集頁提供「全字庫楷體字型檔」ZIP。請勿使用非官方鏡像、字型下載站或重新打包的檔案。
 
 ### Windows
 
@@ -150,9 +169,9 @@ fc-list | grep -i -E 'CNS|Kai|楷'
 
 ## 開發者驗證與 Beta 流程
 
-`main` 是預設的穩定主線，`develop` 是開發與 Beta 整合主線；一般功能分支從最新 develop 建立，PR 指向 develop。正式發布準備才經人工審查合併至 main，穩定版 Tag／Release 另需人工授權。
+`main` 是預設的穩定主線。v0.2 的開發與預發布在 `develop-0.2` 整合，v0.1.x 使用 `develop`；一般功能分支從對應的整合分支建立，PR 也指向它。正式發布準備才經人工審查合併至 main，正式版 Tag／Release 另需人工授權。
 
-main 與 Latest 正式 Release 可能有 CI、文件等非 Skill 內容差異。若要固定版本，使用 [v0.1.3 正式 Release](https://github.com/Clock1025/sa-legal-skills/releases/tag/v0.1.3) 或指定 [v0.1.3 Skill 路徑](https://github.com/Clock1025/sa-legal-skills/blob/v0.1.3/skills/regulation-review/SKILL.md)，不要以 main 或 Latest 代替固定版本識別。
+main 與 Latest 正式 Release 可能有 CI、文件等非 Skill 內容差異。若要固定版本，請使用該版的 Release 或 Tag 路徑，例如 [START-HERE](START-HERE.md#先拿到需要的檔案) 列出的連結，不要以 main 或 Latest 代替固定版本識別。
 
 PR／Beta 操作、測試與尚未啟用之保護設定建議見[自動驗證與 Beta Pre-release](docs/ci-cd.md)。
 
