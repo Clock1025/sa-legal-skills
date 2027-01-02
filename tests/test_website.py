@@ -79,7 +79,8 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(self.home.count('<a class="action"'), len(site.JOBS))
         self.assertEqual(self.home.count('<button class="short"'), len(site.JOBS))
         for job in site.JOBS:
-            sentence = html.escape(f'請照這個網頁的說明，幫我{job["purpose"]}：\n{site.SITE}{job["page"]}/')
+            # This exact sentence let ChatGPT read to the last line; the website address did not.
+            sentence = html.escape(f'請照這個檔案的說明，幫我{job["purpose"]}：\n{site.FILES}{job["page"]}.txt')
             with self.subTest(page=job['page']):
                 self.assertIn(f'href="{job["page"]}.txt" download="{job["title"]}.txt"', self.home)
                 self.assertEqual(self.home.count(f'<blockquote>{sentence}</blockquote>'), 1)

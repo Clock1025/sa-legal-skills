@@ -2,6 +2,7 @@
 """Build the small website. Each job has one text file to send to an AI, and the same rules as a page.
 
 ChatGPT and Gemini open the page but get only a part of it, so people download the file and send it instead.
+ChatGPT does read the whole file on GitHub, so the sentence to copy points there.
 The Skill files stay the only source: nothing here is edited by hand.
 """
 import argparse
@@ -51,7 +52,7 @@ def sources(root, job):
 
 
 def sentence(job):
-    return f'請照這個網頁的說明，幫我{job["purpose"]}：\n{SITE}{job["page"]}/'
+    return f'請照這個檔案的說明，幫我{job["purpose"]}：\n{FILES}{job["page"]}.txt'
 
 
 def fill(template, **values):
@@ -75,22 +76,23 @@ def guide(job, place):
 
 
 def ways(job):
-    """One way for every AI. Claude reads the whole page, so its users may copy the address instead."""
+    """One way for every AI. ChatGPT and Claude read the file on GitHub, so their users may copy the address instead."""
     page, name = job['page'], f'{job["title"]}.txt'
-    links = '\n'.join(f'<a href="{url}">{app}</a>' for app, url in APPS)
+    links = [f'<a href="{url}">{app}</a>' for app, url in APPS]
     return f'''<a class="action" href="{page}.txt" download="{name}" data-next="{page}-file">下載檔案</a>
-<button class="short" type="button" data-next="{page}-copy">用 Claude 可以只複製網址</button>
+<button class="short" type="button" data-next="{page}-copy">用 ChatGPT 或 Claude 可以只複製網址</button>
 <div class="next" id="{page}-file" aria-live="polite" hidden>
 <ol>
 <li>打開你用的 AI，開一個新對話：
-<span class="apps">{links}</span></li>
+<span class="apps">{" ".join(links)}</span></li>
 <li>傳剛才下載的「{name}」。</li>
 <li>輸入「開始」，送出。</li>
 </ol>
 <p>找不到檔案時，看看手機或電腦的「下載」。沒有開始下載時，請改用 Safari 或 Chrome 打開這個網頁。</p>
 </div>
 <div class="next" id="{page}-copy" aria-live="polite" hidden>
-<p class="status">已複製。在 <a href="{dict(APPS)["Claude"]}">Claude</a> 開一個新對話，貼上後送出：</p>
+<p class="status">已複製。在 AI 開一個新對話，貼上後送出：</p>
+<p class="apps">{" ".join(links[:2])}</p>
 <blockquote>{html.escape(sentence(job))}</blockquote>
 </div>'''
 
