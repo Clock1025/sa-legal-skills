@@ -8,13 +8,13 @@ async function copyText(text) {
   box.remove();
   return copied;
 }
-for (const action of document.querySelectorAll('.action')) {
+for (const action of document.querySelectorAll('[data-next]')) {
   action.addEventListener('click', async () => {
     const next = document.getElementById(action.dataset.next);
     if (action.tagName === 'BUTTON') {
       const copied = await copyText(next.querySelector('blockquote').textContent);
       action.textContent = copied ? '已複製' : '請自己複製';
-      if (!copied) next.querySelector('.status').textContent = '這個瀏覽器不能自動複製。請長按下面的文字複製，再到 AI 貼上：';
+      if (!copied) next.querySelector('.status').textContent = '這個瀏覽器不能自動複製。請長按下面的文字複製，再到 Claude 貼上：';
     }
     for (const panel of next.parentElement.querySelectorAll('.next')) panel.hidden = panel !== next;
   });

@@ -141,7 +141,7 @@ Release Notes 明列 `AUTOMATED CHECKS: PASS` 與具體檢查，以及
 
 ## 網站
 
-[網站](https://clock1025.github.io/sa-legal-skills/)是一般使用者的入口。`scripts/build_site.py` 把 `FOR-AI.md`、三份 Skill 和 `accepted` 的模式檔合成三頁規則與三個規則檔。能讀完整個網頁的 AI 用網頁，其他 AI 用檔案，見[實測結果](acceptance/v0.2.1-stable.md)；`website/` 是版面與文字的來源。成品放在 `website` 分支，由 GitHub Pages 發布：Settings → Pages 的 Source 是 Deploy from a branch，Branch 是 `website`，資料夾是 `/ (root)`。只有維護者能改這項設定。
+[網站](https://clock1025.github.io/sa-legal-skills/)是一般使用者的入口。`scripts/build_site.py` 把 `FOR-AI.md`、三份 Skill 和 `accepted` 的模式檔合成三頁規則與三個規則檔。一般使用者用檔案，因為部分 AI 讀不完整個網頁，見[實測結果](acceptance/v0.2.1-stable.md)；`website/` 是版面與文字的來源。成品放在 `website` 分支，由 GitHub Pages 發布：Settings → Pages 的 Source 是 Deploy from a branch，Branch 是 `website`，資料夾是 `/ (root)`。只有維護者能改這項設定。
 
 - **更新時機：** 正式版發布後才更新，網站只放最新的正式版。
 - **更新方式：** 在該版 Tag 執行 `python3 scripts/build_site.py --output <新資料夾>`，把成品提交到 `website` 分支。不直接修改這個分支，也不 force push。

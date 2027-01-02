@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the small website. Each job has one page for AI tools that read whole pages and one text file for the others.
+"""Build the small website. Each job has one text file to send to an AI, and the same rules as a page.
 
-Gemini opens these pages but gets only their first part, so its users download the file and send it instead.
+ChatGPT and Gemini open the page but get only a part of it, so people download the file and send it instead.
 The Skill files stay the only source: nothing here is edited by hand.
 """
 import argparse
@@ -19,8 +19,7 @@ spec.loader.exec_module(validation)
 SITE = 'https://clock1025.github.io/sa-legal-skills/'
 GUIDE = 'FOR-AI.md'
 CASE = 'docs/examples/fictional-amendment-case.txt'
-COPY_APPS = (('ChatGPT', 'https://chatgpt.com/'), ('Claude', 'https://claude.ai/new'))
-FILE_APPS = (('Gemini', 'https://gemini.google.com/app'),)
+APPS = (('ChatGPT', 'https://chatgpt.com/'), ('Claude', 'https://claude.ai/new'), ('Gemini', 'https://gemini.google.com/app'))
 # `first` is the one question that the AI asks after reading, so that a bare address is enough to start.
 JOBS = (
     dict(page='check', title='檢查現在的規定', choice='看懂或檢查現在的規定', skill='regulation-review',
@@ -75,28 +74,24 @@ def guide(job, place):
     return f'{place}收錄「{job["title"]}」需要的全部規則，用來{job["purpose"]}。使用者請你照著做，或只傳來{place}、沒有說明時，建議這樣開始：', steps
 
 
-def apps(items):
-    return '\n'.join(f'<a href="{url}">{name}</a>' for name, url in items)
-
-
 def ways(job):
-    """Two ways to start, named after the AI that each one is for."""
+    """One way for every AI. Claude reads the whole page, so its users may copy the address instead."""
     page, name = job['page'], f'{job["title"]}.txt'
-    return f'''<div class="ways">
-<span id="{page}-copy-for">ChatGPT、Claude</span>
-<button class="action" type="button" aria-describedby="{page}-copy-for" data-next="{page}-copy">複製</button>
-<span id="{page}-file-for">Gemini、其他 AI</span>
-<a class="action" href="{page}.txt" download="{name}" aria-describedby="{page}-file-for" data-next="{page}-file">下載檔案</a>
+    links = '\n'.join(f'<a href="{url}">{app}</a>' for app, url in APPS)
+    return f'''<a class="action" href="{page}.txt" download="{name}" data-next="{page}-file">下載檔案</a>
+<button class="short" type="button" data-next="{page}-copy">用 Claude 可以只複製網址</button>
+<div class="next" id="{page}-file" aria-live="polite" hidden>
+<ol>
+<li>打開你用的 AI，開一個新對話：
+<span class="apps">{links}</span></li>
+<li>傳剛才下載的「{name}」。</li>
+<li>輸入「開始」，送出。</li>
+</ol>
+<p>找不到檔案時，看看手機或電腦的「下載」。沒有開始下載時，請改用 Safari 或 Chrome 打開這個網頁。</p>
 </div>
 <div class="next" id="{page}-copy" aria-live="polite" hidden>
-<p class="status">已複製。在 AI 開一個新對話，貼上後送出：</p>
-<p class="apps">{apps(COPY_APPS)}</p>
+<p class="status">已複製。在 <a href="{dict(APPS)["Claude"]}">Claude</a> 開一個新對話，貼上後送出：</p>
 <blockquote>{html.escape(sentence(job))}</blockquote>
-</div>
-<div class="next" id="{page}-file" aria-live="polite" hidden>
-<p>檔名是「{name}」。在 AI 開一個新對話，傳這個檔案，再輸入「開始」：</p>
-<p class="apps">{apps(FILE_APPS)}</p>
-<p>沒有開始下載時，請改用 Safari 或 Chrome 打開這個網頁。</p>
 </div>'''
 
 

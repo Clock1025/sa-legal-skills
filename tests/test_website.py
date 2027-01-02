@@ -74,14 +74,17 @@ class WebsiteTests(unittest.TestCase):
                     self.assertIn('看不到確認碼，或只拿到摘要時，不要說讀完了，改回這句：', start[:start.index('# 給 AI：開始說明')])
                 self.assertIn(f'請到 {site.SITE} ，在『{job["title"]}』按『下載檔案』，把檔案傳給我，再輸入『開始』。」', page)
 
-    def test_two_ways_to_start_are_named_after_the_ai(self):
+    def test_every_job_has_one_main_button_for_all_ai_tools(self):
+        self.assertEqual(self.home.count('<a class="action"'), len(site.JOBS))
+        self.assertEqual(self.home.count('<button class="short"'), len(site.JOBS))
         for job in site.JOBS:
             sentence = html.escape(f'請照這個網頁的說明，幫我{job["purpose"]}：\n{site.SITE}{job["page"]}/')
             with self.subTest(page=job['page']):
-                self.assertEqual(self.home.count(f'<blockquote>{sentence}</blockquote>'), 1)
                 self.assertIn(f'href="{job["page"]}.txt" download="{job["title"]}.txt"', self.home)
-        self.assertEqual(self.home.count('>ChatGPT、Claude</span>\n<button class="action"'), len(site.JOBS))
-        self.assertEqual(self.home.count('>Gemini、其他 AI</span>\n<a class="action"'), len(site.JOBS))
+                self.assertEqual(self.home.count(f'<blockquote>{sentence}</blockquote>'), 1)
+                for panel in ('file', 'copy'):
+                    self.assertIn(f'data-next="{job["page"]}-{panel}"', self.home)
+                    self.assertIn(f'id="{job["page"]}-{panel}"', self.home)
 
     def test_home_page_and_github_page_tell_the_ai_the_same(self):
         readme = read('README.md')
@@ -97,7 +100,7 @@ class WebsiteTests(unittest.TestCase):
             self.assertIn(sentence, home)
 
     def test_pages_need_nothing_from_other_sites(self):
-        allowed = (site.SITE, 'https://github.com/Clock1025/sa-legal-skills', *(url for _, url in (*site.COPY_APPS, *site.FILE_APPS)))
+        allowed = (site.SITE, 'https://github.com/Clock1025/sa-legal-skills', *(url for _, url in site.APPS))
         for name, page in {'index': self.home, **self.pages}.items():
             own = re.sub(r'<pre>.*?</pre>', '', page, flags=re.S)
             with self.subTest(page=name):
