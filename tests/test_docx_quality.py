@@ -147,7 +147,7 @@ class DocxQualityTests(unittest.TestCase):
         # The document modes share these layout rules; units differ (C = one character).
         # tests/test_document_modes.py compares every mode's numbers with the shared table.
         text=(Path(__file__).resolve().parents[1]/'skills/amendment-drafting/modes/docx.md').read_text()
-        for literal in ('| 條號＋第一項 | 條文第一項 | C | 凸排 C |','| 第二項及後續無編號項 | 條文後續項 | C | 首行縮排 C |',
+        for literal in ('欄寬要同時設在表格的 `w:tblGrid` 與每個儲存格的 `w:tcW`','| 條號＋第一項 | 條文第一項 | C | 凸排 C |','| 第二項及後續無編號項 | 條文後續項 | C | 首行縮排 C |',
                         '| 款 | 條文款 | 2C | 凸排 C |','| 目 | 條文目 | 3C | 凸排 C |',
                         '| 對照表說明欄的分點 | 對照表說明分點 | C | 凸排 C |',
                         '使用者自己的母版另有規定時，以該母版為準'):
@@ -175,7 +175,8 @@ class DocxQualityTests(unittest.TestCase):
                               'State that effect in 說明 and point it out to the user; do not describe the provision as unchanged',
                               'an inference that the text does not settle goes in your reply, not in 說明',
                               'The four numbers must add up to the number of data rows',
-                              'Use exactly these numbers in 修正總說明','if none is, do not mention that kind','「增訂 2＋刪除 1＋修正 4＋僅變更條次 3＝10 列」',
+                              'Use exactly these numbers in 修正總說明, counted as 條 and not as table rows','if none is, do not mention that kind',
+                              'State only the part that is actually applied','「增訂 2＋刪除 1＋修正 4＋僅變更條次 3＝10 列」',
                               'Keep drafting notes and undecided matters in your reply, not in the document',
                               'or that another change is still being discussed and is not included',
                               'look up whether the content of that article changed; if it did, 說明 must state the effect, not only the new number',
