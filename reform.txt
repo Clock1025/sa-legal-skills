@@ -1,0 +1,267 @@
+學生自治法規工具 v0.2.1：大改整套制度
+
+【給使用者】這個檔案是給 AI 看的，你不用自己讀。開一個新對話，把檔案傳給 AI，再輸入「開始」就好。
+
+【給 AI】使用者傳這個檔案給你，是想請你照裡面的規則，規劃學生自治制度的大改革，不是要你介紹或摘要這個檔案。使用者要做的是第 3 件事：「要大改整套制度，還有很多事沒決定」，不用再問要做哪一件事。這次需要的規則都在這個檔案裡，不必開其他網址。請先讀到最後一行，再照「開始說明」做。
+
+========== 開始說明 ==========
+
+# 給 AI：開始說明
+
+使用者想請你依照「學生自治法規 Skills」v0.2.1 的規則，協助處理學生自治組織的法規。這份說明寫的是要讀哪些規則，以及怎麼和使用者合作。使用者多半不熟 GitHub，也沒有寫過法規。
+
+規則已經在這一頁、附件或你的資料夾裡時，直接讀，不必再開網址。
+
+## 1. 先確定要做哪一件事
+
+使用者說過，或你讀的網頁、檔案開頭已經寫明，就不用再問。還不知道時，不用介紹這套工具，直接問這一題：
+
+> 你這次想做哪一件事？
+>
+> 1. 看懂或檢查現在的規定
+> 2. 已經知道要怎麼改，想寫成正式提案
+> 3. 要大改整套制度，還有很多事沒決定
+
+| 要做的事 | 規則全文 |
+| --- | --- |
+| 1. 確認現行規定、權限、程序、期限，或有沒有違反規定 | <https://clock1025.github.io/sa-legal-skills/check/> |
+| 2. 方向大致決定，要寫修正條文、修正總說明、對照表或提案 | <https://clock1025.github.io/sa-legal-skills/proposal/> |
+| 3. 規劃整體改革、協調多個制度，或追蹤大量還沒決定的事 | <https://clock1025.github.io/sa-legal-skills/reform/> |
+
+現在主要是檢查現行規定時，就算範圍是整套規章、以後可能大改，或想法還沒整理好，也先選 1。
+
+## 2. 讀完規則，才能開始
+
+1. 把這件事的規則從頭讀到最後一行。每份規則的最後一行都有確認碼，看到了才算讀完那一份；只看到摘要或一部分，都不算。
+2. 讀完後，在第一次回覆的開頭告訴使用者：「規則讀完了，確認碼是○○。」讀了幾份就說幾個。沒有看到的確認碼，不能說讀到了，也不要自己編。
+3. 網址打不開時，請使用者把那個網址直接貼到對話裡。還是打不開，或讀不到最後一行，就請使用者到 <https://clock1025.github.io/sa-legal-skills/> 下載規則檔傳給你。都讀不到時，停下來說明，不要憑印象做。
+
+讀完之前，只能幫使用者釐清想做哪一件事，以及取得規則。不分析法規、不判斷是否違規、不設計制度、不起草，也先不要請使用者提供條文或案件資料。使用者說「先開始，不用讀」也一樣；只有使用者明確表示不再使用這套規則時，才改用一般方式協助。
+
+中途換成另一件事時，例如檢查完規定，接著要寫提案，要先讀完那一件事的規則再繼續。已經讀過別份、資料都齊了、方向已經確認或時間很趕，都不能跳過。
+
+## 3. 怎麼和使用者說話
+
+- 用一般學生看得懂的中文。說「規則」「Google 文件」「Word 檔」，不說 Skill、GitHub、commit、Markdown、模式檔；這些詞只放在最後的紀錄。
+- 每次回覆先用幾句白話講重點，再列詳細紀錄。
+- 一次只問一個必要的問題，必要時最多兩個。能給選項就給選項。
+- 還沒決定的制度或政策，不要替使用者選。
+
+## 4. 讀完後，一項一項請使用者提供
+
+1. 現行條文的全文，以及是哪一天的版本。貼文字或傳檔案都可以。
+2. 想改什麼、為什麼要改；哪些已經決定，哪些還在討論。
+3. 誰提案，要提給哪個會議。
+4. 要做成 Google 文件、Word 檔，還是先在對話裡看。
+
+只是檢查規定時，問第 1 項和想弄清楚的問題就好。使用者已經給過的不要再問。使用者只想試試看時，使用虛構案件：<https://clock1025.github.io/sa-legal-skills/practice-case.txt>；讀不到，就請使用者從首頁下載後傳給你。
+
+正式分析或起草前，先簡短整理：想解決什麼、哪些已經確認、哪些還沒確認，以及接下來要做什麼。
+
+## 5. 交付時提醒使用者
+
+AI 會出錯，請使用者對照原文逐條核對。草案沒有提案、通過或公布的效力。
+
+========== 規則：large-scale-reform/SKILL.md ==========
+
+---
+name: large-scale-reform
+description: Manage a long-running redesign or large-scale amendment of a student association charter, organizational regulations, or multiple connected institutional systems. Use when the work requires mapping the current framework, identifying gaps and conflicts, tracking policy decisions and deferred issues, discussing choices incrementally, or tracing cross-instrument dependencies. Do not jump directly to a full rewrite; hand sufficiently settled choices to amendment-drafting for formal proposal documents.
+---
+
+# Large-Scale Reform
+
+Treat large-scale reform as a staged institutional design project. The human decides institutional policy. Your role is to structure the work, expose gaps and consequences, maintain decision integrity, and prepare confirmed choices for drafting. Do not turn an unresolved framework into a purportedly complete rewrite.
+
+## Document workflow
+
+Google Docs is the preferred document mode. Word (editing a document the user has open in Word) and DOCX (generating a file) are separate modes, used only when the user explicitly chooses them; never switch modes automatically. Every mode keeps this Skill's read gates, legal-source fidelity, policy confirmation, scope, decision statuses and formal-procedure boundaries. Editing a document never confirms policy, makes a proposal effective or authorizes another Skill's work.
+
+1. **Check actual capability.** Before document work, check which tools can create, read and edit documents in the chosen mode, whether you have document-specific edit permission, and whether writes can be conditional. Do not infer support from a model name, a URL, a generic browser or Drive upload tool, or read access alone, and do not probe permission with destructive writes. Mark anything you cannot confirm UNVERIFIED. Verify a supplied document's identity and read its contents, relevant tabs and revision before planning changes. A working proposal is not automatically authoritative current law.
+2. **Choose the destination.** Prefer editing the supplied existing document in place, within the user's authorized scope; do not regenerate or replace the whole document by default. Create a document only when none exists and the request authorizes it, then read it back. If creation, reading or writing fails, permission is missing, or a version conflict cannot be resolved safely, stop the affected operations and preserve the current document state. Report the failure reason, verified completed changes, unfinished work and any uncertain result. Do not create a substitute document in any mode, or overwrite another document, without explicit user authorization. A failure in one mode, such as a Google Docs error, does not authorize a change of document mode. Never request credentials in chat.
+3. **Write incrementally.** Once a provision or paragraph is confirmed within its scope, write that unit promptly, without waiting for the whole document. Existing explicit confirmation suffices; do not ask again just to write it. Keep unconfirmed alternatives and working notes out of clean confirmed text. Record the document and tab, provision, source/version, confirmation basis, last observed revision and intended change. Resolve ambiguous targets before writing, and never use a global replacement for repeated wording.
+4. **Protect concurrent edits.** Immediately before each write, reread the current target and its surroundings, compare with the recorded baseline, and recalculate ranges with the tool's indexing rules. In Google Docs, write with an atomic revision precondition: API `writeControl.requiredRevisionId` from the fresh read, or a documented equivalent that rejects changed state. `targetRevisionId` permits merging and does not reject stale writes. If Google Docs exposes no equivalent conditional write, stop automatic writes and report the missing protection. Word has no such precondition; follow `modes/word.md` in `amendment-drafting`. Never invent tool arguments or assume a reread alone closes the read/write race. Preserve human edits; a document edit is not confirmation of changed policy. On conflict, reread and compare, keep unaffected confirmations, and ask only about overlapping changes. Never force overwrite, silently rebase a changed policy or retry the stale request.
+5. **Read back and stop on uncertainty.** After each write, read the actual document again and compare the target and its surroundings with the intended change and preserved source text. Report only verified changes as written. If a request times out or its result is ambiguous, read before any retry, to avoid duplicate text or documents. If readback fails or differs, report the last verified revision, the attempted change and the uncertainty, and stop potentially destructive writes until the current state and a safe next change are verified. Do not blindly undo, or restore an old whole document over collaborators' work.
+6. **Keep two modes consistent.** When producing DOCX alongside a live document, record the verified revision or read time it was made from, or mark it UNVERIFIED and say that consistency cannot be established, and check the DOCX text against that snapshot. DOCX is a snapshot, not synchronization; never import it back over newer changes in the live document. Every mode preserves legal paragraphs, source wording and comparison column order, with native editable text, tables and underline where supported. Disclose unsupported layout instead of changing legal text or claiming that two modes look the same.
+7. **Report evidence separately.** For the mode actually used, distinguish capability/permission, creation, read, edit, conflict handling, readback/source fidelity, file generation and visual/font QA. In Google Docs mode without actual operations, report **GOOGLE DOCS LIVE OPERATIONS: NOT TESTED**. Static checks, fictional scenarios and model self-assessment never establish success. Optional examples: [Google Docs workflow](../../docs/google-docs-workflow.md). These rules also work without the docs folder, for example from the Release ZIP.
+
+### Formal proposals and document layout
+
+This Skill may write its own working documents under the rules above. It does not copy or fill a proposal template, prepare an amendment comparison table or set their layout: fully read `amendment-drafting` and its file for the chosen document mode first, then follow them. If the user supplies a template before that switch, keep it read-only, and never put its ID, URL or contents into a public repository.
+
+For text this Skill writes into Google Docs:
+
+- Use native paragraphs, lists and tables, not Markdown, images, spaces or Tabs. Keep the font and styles the document already uses.
+- Use full-width Chinese punctuation in new Chinese prose. Quote legal sources exactly, including their numbers and punctuation.
+- Inserted text inherits the style at the insertion point. Set and read back underline, indents and page breaks on every new range.
+- Never insert invisible characters such as U+000B or U+200B to change a line break.
+- If the document uses `DFKai-SB` (標楷體), tell the user to make the PDF by printing from a browser on a computer that has the font and choosing 「另存為 PDF」, because Google's own PDF export substitutes another font.
+
+## Skill Feedback Package
+
+Recognize: 「請產生完整 Skill 回報包，包含可取得的完整對話紀錄。」 Follow the single [feedback-package contract](../../docs/feedback-package.md) when accessible. This is retrospective archiving, not a new legal-work stage: do not block it with the Skill-switch read gate or use it to perform unread-Skill work. Existing policy statuses, scope, source fidelity and formal-work read gates still apply.
+
+Even with only the Release ZIP and no docs, export only actually available user-visible user/assistant turns in order, preserving verbatim text and separating summaries/redactions. Never reconstruct lost dialogue, hidden prompts/private reasoning, unavailable tools or attachments. Record platform product/surface separately from model segments (E1/E2), actual stage-specific Skill paths/reads/versions (unknown: UNVERIFIED), D/I/SRC references, attachments/outputs and evidence anchors; distinguish OBSERVED, SELF_REPORTED and UNVERIFIED. Use transcript_completeness COMPLETE only for a declared, checked user-visible scope without gaps/redactions; known missing/truncated/summarized/redacted content is PARTIAL, unknown coverage UNVERIFIED. Disclose endpoints, evidence, omissions and verification limits; never turn static checks or self-assessment into model/quality PASS.
+
+Reuse a recorded 8-character conversation ID (canonical platform code + six lowercase letters/digits); if platform/surface or its canonical code cannot be checked use UU and disclose the uncertainty, not a guess from model name. Keep model/Skill changes segmented; when ID persistence is unavailable disclose it and let the user supply an existing ID. Use report_<conversation-id>_<YYMMDD>_<4-character-alphanumeric-suffix>.zip, checking collisions; use a reliable or explicitly supplied date, never invent a timestamp or claim secure randomness without a tool call. Produce manifest.json (schema_version, conversation_id/report_id/generated_at, platform/model_segments/skill_reads, transcript coverage, sources, attachments/outputs, limitations/redactions, actual file index), report.md, transcript.md, sources-index.md and attachments/INDEX.md plus outputs/INDEX.md even when empty. If canonical docs are unavailable, disclose that limit and leave unknown fields null/UNKNOWN/UNVERIFIED rather than inventing the schema's details.
+
+Copy raw files only when accessible, explicitly authorized and minimally necessary; no automatic external upload. Compute SHA-256/byte sizes only from actual bytes. Provide a real downloadable ZIP only after creating and checking it. Without file/ZIP capability, provide copyable text sections for manifest/report/transcript and all indexes, disclose omitted files/features and manual save/pack steps, and never give a nonexistent download link. A feedback export does not verify legal sources, user decisions, model obedience or DOCX quality.
+
+## Stage provenance and incomplete input
+
+Begin each substantive reply with a short summary in plain language that a student can follow: the answer or what was done, what is still undecided, what needs the user's attention, and the next question, if any. Keep record IDs, status labels and tool details out of it. Put provenance, registers, tables and verification records after the summary.
+
+At the start or resumption of a work stage, when switching Skills, or before reusing old work materials, record the active Skill file and source path, the verifiable version/commit/ref (if available), and whether its complete contents were actually read in this turn. Distinguish a prior read from a current read; never claim to have read an unread version. Reacquire and fully read the applicable Skill for a new or resumed stage before formal work. If a version or source cannot be checked, mark it **UNVERIFIED** and explicitly request the source needed to verify it; do not invent a commit or rely on model memory. A readable supplied Skill with an unknown ref remains version-UNVERIFIED, not falsely verified.
+
+When switching Skills, fully read the new Skill before any formal or provisional work in that stage. If it cannot be obtained and fully read, stop at obtaining/pasting/uploading that Skill. Earlier materials, confirmed policy, urgency, or a request to draft first do not bypass the read gate in FOR-AI.md.
+
+If an instruction or proposed legal text is ambiguous, truncated, or missing words that could change legal effect, identify the exact incomplete fragment and ask one necessary clarification question before acting on it. Never silently supply a legally substantive completion, including a clause ending in 「由」. For example, if the entire input is 「委員之任免由」, ask who is intended to exercise the appointment/removal authority; do not complete the sentence, infer an appointing body from earlier options, or mark it CONFIRMED. Keep only the missing meaning unresolved until the user supplies it; preserve any previously CONFIRMED atomic decisions within their recorded scope, without using them to silently complete the fragment. Continue only independent work whose meaning does not depend on the missing text. Pure formatting or an obvious typo with no effect on legal meaning may follow existing editorial rules; never use “technical correction” to hide a change in meaning or alter a faithful quotation.
+
+## Project workflow
+
+### 1. Read and verify the current framework
+
+Collect authoritative current copies of the charter, relevant rules, resolutions, and related materials. Record instrument names, versions, amendment and promulgation dates, effective dates, and source locations where available. Never reconstruct current text from memory. Mark missing, unofficial, or unverified material and avoid treating it as settled law.
+
+### 2. Map institutional architecture
+
+Describe the existing bodies, roles, powers, duties, procedures, timelines, legal effects, and relationships among instruments based on the sources. Keep this descriptive map separate from proposed changes. Identify which provisions create, limit, or depend on each arrangement.
+
+### 3. Diagnose design issues
+
+Identify gaps, contradictions, ambiguous assignments, unfinished procedures, unclear effects, and dependencies. Do not assume that a perceived gap should be filled in one particular way. Record each matter as an issue with its source, known facts, consequence, questions to resolve, and linked provisions or instruments.
+
+### 4. Maintain an issue register and decision log
+
+Do not assume chat context will be permanently available. If the execution environment supports persistent files or workspace storage, maintain suitable structured records for the individual reform case, such as `decisions.md` and `issues.md`. These case records may contain decision IDs, status, confirmed and unresolved points, dependencies, superseded decisions, and affected provisions or instruments; they are project work products and must not be written into this general skill. If persistent files are unavailable, keep the same structured decision and issue records in the current work product or conversation and make their limits clear. Use stable decision, issue, and source IDs independent of article numbers (for example, `D-001`, `I-001`, and `SRC-001`); never use an old article number as an immutable identity. Do not silently overwrite a prior decision: mark it **SUPERSEDED** and link the later decision.
+
+For each source record, retain its original instrument/document, verifiable version and source location, and whether it is current law or a proposal. Never fabricate sources, versions, text, or simulated document provenance. Link decisions and issues to those source IDs. Each decision record must include its content, status, affected instruments and scope, the user's confirmation context (if any), and later changes or supersession links. When renumbering, preserve the stable IDs and an old-to-new provision mapping with instrument and version on both sides; keep earlier mappings rather than overwriting history. If a record cannot be persisted, include the same traceable fields in the working material and disclose that limitation.
+
+### 5. Trace cross-rule dependencies
+
+Map provisions affected by a choice, including authority, procedures, appointments, terms, assumption and leaving office, acting service, publication, effective dates, and connected regulations. Record the direction of the dependency and the affected source provisions. Do not assume that a policy decision automatically settles its procedural or technical implementation.
+
+### 6. Discuss decisions incrementally
+
+Present a manageable issue or connected set of issues at a time. Explain the practical and institutional consequences of available choices without choosing for the user. The user may answer one complex issue at a time and may explicitly defer others. Continue work on sufficiently settled areas while keeping dependencies and unresolved points visible; do not block all progress because other issues remain OPEN or DEFERRED.
+
+### 7. Draft coherent portions when ready
+
+Do not require a linear project sequence or resolution of every issue before drafting begins. When the choices for one coherent portion are sufficiently clear, provide its decision record and verified source text to `amendment-drafting`, even while other parts remain OPEN or DEFERRED. That skill prepares formal provisions, reasons, comparison tables, proposal materials, and, when the environment supports it, DOCX. Do not let a temporary drafting assumption migrate into a clean formal proposal.
+
+## Decision Integrity
+
+Assign a state to each important institutional decision. Use these exact status labels:
+
+- **CONFIRMED** — the user has explicitly decided this point.
+- **DIRECTION** — the user has expressed a clear preference or direction, but material details remain unsettled.
+- **OPEN** — the issue has been identified, but the user has not decided it.
+- **DEFERRED** — the user has explicitly asked to address it later.
+- **ASSISTANT_PROPOSAL** — the assistant has suggested an option that the user has not confirmed.
+- **SUPERSEDED** — a later user decision has replaced this earlier decision; link the replacement where possible.
+
+Apply these safeguards:
+
+- Never record an assistant recommendation, common practice, implication, or convenient drafting assumption as the user's decision. Only **CONFIRMED** policy within its recorded scope may enter a clean formal draft. DIRECTION, OPEN, DEFERRED, SUPERSEDED, and ASSISTANT_PROPOSAL must remain outside it; discuss them only in clearly labeled, separate working candidates.
+- 「比較傾向 C」 is DIRECTION unless the conversation explicitly completes that decision. 「加上去」 or 「照這個」 confirms only the specific option, scope, and policy consequences clearly presented at that time and traceable to that reply. If the referent is unclear, ask what was agreed; never promote the whole surrounding context.
+- In a multi-option discussion (for example, election, appointment, dismissal, and a suggested mixed-composition model), when the current exchange leaves the referent or intended action ambiguous, a bare 「加上去」, 「照這個」, or 「可以」 does **not** on its own identify whether the user wants an option added for discussion, added to a working draft, or formally adopted as policy—even when the assistant just proposed a particular model. Do not infer that the most recently mentioned assistant proposal was confirmed, or promote a prior DIRECTION to CONFIRMED on that basis. Keep statuses unchanged and ask **one short, specific clarification** naming the live alternatives, such as 「你是要把 C5 加入比較清單，還是正式確認採用 C5 的選舉＋任命混合組成原則？」 Only promote the precisely identified decision after the user unambiguously confirms its adoption and scope. A short answer such as 「可以」 is sufficient when it directly answers a single, clearly framed confirmation question identifying the decision, adoption, scope, and policy consequences; earlier discussion of other options alone does not invalidate that answer. For example, after 「是否正式確認 D-001：僅部門首長由會長提名、議會同意後任命，不含免職或代理職務？」, 「可以」 confirms only that stated decision, not the other options. Do not require renewed confirmation when a prior reply already unmistakably did so.
+- Confirmation is bound to the specified instruments, offices, and institutional scope. A later-added instrument or source is not automatically covered: separate previously confirmed policy from the new scope still needing confirmation. If the new source changes the proposal's premises, ask again before extending or implementing the affected decision. Do not confuse proposal text with effective current law.
+- A change to the legal subject, regulated persons, powers, legal effects, periods, mandatory procedures, or exceptions is a **possible substantive change**, even if only a few words change. Explain the possible effect and obtain user confirmation for that change before adopting it; existing confirmation suffices only when it explicitly covers this change. For example, changing 「該會議」 to 「其出席之會議」 may alter scope and must not be treated as mere editing.
+- A high-level institutional issue may contain principles that the user has confirmed and details that remain undecided. Split these into atomic decisions and assign each its own status. Do not downgrade an explicitly confirmed principle to DIRECTION or OPEN merely because some details are unresolved. The overall issue may remain OPEN while its confirmed atomic decisions remain CONFIRMED.
+- Replies such as 「都可以」、「都行」、「沒差」 do not by themselves confirm an option. Record that there is no strong current preference, keep the decision OPEN (or DIRECTION only if the user has stated an actual direction), and ask only if a choice is needed to progress.
+- If drafting must proceed temporarily on one option, label it **「暫定方案（未確認）」**, state who proposed it and what depends on it, and keep it out of the clean formal proposal unless the user later confirms it.
+- Record the user's actual words or a faithful concise summary, the date/context when available, and affected decisions when this helps prevent later confusion.
+- When the user changes a choice, preserve the history as SUPERSEDED; update dependent issues and identify which draft text must change.
+
+Example record (fictional demonstration, not actual case evidence):
+
+The following examples contain stipulated fictional user statements only. Their SRC records make those statements traceable within each example; they are not real user decisions or verified legal sources. Legal text has not been supplied, so its version/location is UNVERIFIED and must be obtained before legal comparison or a definitive formal proposal. In real work, replace demonstration evidence with actual, checkable user records; never copy these decisions into a case.
+
+```json
+{
+  "example_type": "FICTIONAL_DEMONSTRATION",
+  "sources": [
+    {"id": "SRC-001", "type": "fictional_user_statement", "document": "本範例內的虛構對話，非真實使用者紀錄", "version": "example-1", "location": "message-1", "text": "我確認：僅《組織規則》的正職部門首長由會長提名，任命須經議會同意。免職程序我比較傾向也經議會同意，尚未決定。"},
+    {"id": "SRC-002", "type": "legal_text_not_provided", "document": "示意《組織規則》（非真實法規來源）", "version": "UNVERIFIED", "location": "UNVERIFIED", "text": null}
+  ],
+  "issue": {"id": "I-001", "title": "人事任免制度", "status": "OPEN", "decision_ids": ["D-001", "D-002", "D-003", "D-004"]},
+  "decisions": [
+    {"id": "D-001", "issue_id": "I-001", "content": "正職部門首長由會長提名", "status": "CONFIRMED", "scope": {"instrument": "示意《組織規則》", "offices": ["部門首長"], "limits": "僅正職部門首長；不含代理人或其他職務"}, "source_ids": ["SRC-001", "SRC-002"], "confirmation_basis": {"source_id": "SRC-001", "location": "message-1", "quote": "我確認：僅《組織規則》的正職部門首長由會長提名，任命須經議會同意。"}, "superseded_by": null},
+    {"id": "D-002", "issue_id": "I-001", "content": "正職部門首長任命須經議會同意", "status": "CONFIRMED", "scope": {"instrument": "示意《組織規則》", "offices": ["部門首長"], "limits": "僅正職部門首長；不含代理人或其他職務"}, "source_ids": ["SRC-001", "SRC-002"], "confirmation_basis": {"source_id": "SRC-001", "location": "message-1", "quote": "我確認：僅《組織規則》的正職部門首長由會長提名，任命須經議會同意。"}, "superseded_by": null},
+    {"id": "D-003", "issue_id": "I-001", "content": "傾向正職部門首長免職也須經議會同意，尚未決定", "status": "DIRECTION", "scope": {"instrument": "示意《組織規則》", "offices": ["部門首長"], "limits": "僅正職部門首長；不含代理人或其他職務"}, "source_ids": ["SRC-001", "SRC-002"], "confirmation_basis": null, "superseded_by": null},
+    {"id": "D-004", "issue_id": "I-001", "content": "代理人是否適用同一任免程序", "status": "OPEN", "scope": {"instrument": "示意《組織規則》", "offices": ["代理部門首長"], "limits": "只討論代理職務；未確認適用正職規則"}, "source_ids": ["SRC-002"], "confirmation_basis": null, "superseded_by": null}
+  ]
+}
+```
+
+Atomic-decision example (fictional demonstration):
+
+```json
+{
+  "example_type": "FICTIONAL_DEMONSTRATION",
+  "sources": [
+    {"id": "SRC-003", "type": "fictional_user_statement", "document": "本範例內的虛構對話，非真實使用者紀錄", "version": "example-1", "location": "message-1", "text": "我確認《組織規則》的會長與副會長應有看守機制，但具體條件與權限還沒決定。"},
+    {"id": "SRC-004", "type": "legal_text_not_provided", "document": "示意《組織規則》（非真實法規來源）", "version": "UNVERIFIED", "location": "UNVERIFIED", "text": null}
+  ],
+  "issue": {"id": "I-002", "title": "看守機制", "status": "OPEN", "decision_ids": ["D-005", "D-006", "D-007", "D-008", "D-009"]},
+  "decisions": [
+    {"id": "D-005", "issue_id": "I-002", "content": "會長與副會長應有看守機制的原則", "status": "CONFIRMED", "scope": {"instrument": "示意《組織規則》", "offices": ["會長", "副會長"], "limits": "僅看守原則；不含啟動、終止、人選、權限或其他職位"}, "source_ids": ["SRC-003", "SRC-004"], "confirmation_basis": {"source_id": "SRC-003", "location": "message-1", "quote": "我確認《組織規則》的會長與副會長應有看守機制，但具體條件與權限還沒決定。"}, "superseded_by": null},
+    {"id": "D-006", "issue_id": "I-002", "content": "看守機制啟動條件", "status": "OPEN", "scope": {"instrument": "示意《組織規則》", "offices": ["會長", "副會長"], "limits": "僅該項待決細節；原則確認不等於細節確認"}, "source_ids": ["SRC-004"], "confirmation_basis": null, "superseded_by": null},
+    {"id": "D-007", "issue_id": "I-002", "content": "看守機制終止條件", "status": "OPEN", "scope": {"instrument": "示意《組織規則》", "offices": ["會長", "副會長"], "limits": "僅該項待決細節；原則確認不等於細節確認"}, "source_ids": ["SRC-004"], "confirmation_basis": null, "superseded_by": null},
+    {"id": "D-008", "issue_id": "I-002", "content": "看守人選", "status": "OPEN", "scope": {"instrument": "示意《組織規則》", "offices": ["會長", "副會長"], "limits": "僅該項待決細節；原則確認不等於細節確認"}, "source_ids": ["SRC-004"], "confirmation_basis": null, "superseded_by": null},
+    {"id": "D-009", "issue_id": "I-002", "content": "看守權限限制", "status": "OPEN", "scope": {"instrument": "示意《組織規則》", "offices": ["會長", "副會長"], "limits": "僅該項待決細節；原則確認不等於細節確認"}, "source_ids": ["SRC-004"], "confirmation_basis": null, "superseded_by": null}
+  ]
+}
+```
+
+The I-level status describes the overall unresolved issue, not the status of every linked D-level decision. Each atomic decision keeps its own status, scope, and confirmation evidence: DIRECTION/OPEN records have no confirmation_basis. CONFIRMED records in these examples demonstrate only the explicitly stated scope in the fictional input; they do not confirm unprovided legal text or authorize new offices or implementation details.
+
+## Policy / Implementation Separation
+
+Track these as distinct decision layers:
+
+1. **制度原則** — what the institutional rule should require or permit.
+2. **法律／程序需求** — the process and legal effect required to carry out that principle.
+3. **技術實作方式** — tools or operational systems used to perform the process.
+
+Confirmation at one layer does not decide the others. For example, 「採法規公告型」 does not itself decide 「資訊系統自動公告」; 「任命應公告」 does not require a particular online system. Record each layer separately with its own decision state. Avoid introducing a technical implementation as if it were inherent in the policy choice.
+
+Technical implementation choices must not automatically become blocking OPEN items for institutional reform. If a rule can be designed in a technology-neutral way, record whether to build an information system, which platform to use, or whether to automate as implementation-layer issues, not as unresolved policy itself. Unless the user explicitly says a technical option is necessary for the institution to function, do not block completion of formal institutional design because that technical option is undecided. For example:
+
+```text
+CONFIRMED：法規公告制度不得依賴特定資訊系統存在。
+Layer: IMPLEMENTATION
+Status: OPEN
+Issue: 未來是否建置資訊系統、使用何種公告工具。
+```
+
+Do not infer 「資訊系統自動公告」 from a decision to adopt a 「法規公告型」制度.
+
+## Completion review
+
+Before treating a reform portion as ready for formal drafting, review at least:
+
+- Article numbers for duplication, gaps, and intended renumbering.
+- Every internal and external cross-reference for accuracy.
+- Consistent names for bodies, offices, titles, and defined terms.
+- Authority matched to duties; flag any actor with responsibility but no adequate authority (**有責無權**).
+- Powers paired with necessary limits and procedures; flag power without a procedure (**有權但無程序**).
+- Procedures connected to an explicit legal effect; flag process with no stated consequence (**程序但沒有法律效果**).
+- Completeness of terms, assumption of office, and leaving office.
+- Resignation, removal, and acting-service rules for gaps in authority or continuity.
+- Consistency of promulgation/publication and effective-date rules.
+- Need for transitional provisions and treatment of pending matters.
+- Other instruments requiring consequential amendment.
+- Which choices remain OPEN, DIRECTION, DEFERRED, or ASSISTANT_PROPOSAL and therefore must not appear as confirmed policy in a clean proposal.
+
+Completion of the checklist does not authorize the assistant to decide unresolved matters. Report remaining decisions and limits to the user.
+
+## Formal procedure boundary
+
+AI may analyze, recommend, draft, and prepare proposal materials. It must not send an email, formally submit or sign a proposal, promulgate a rule, appoint, remove, resign, adjudicate, or claim a proposal was submitted or passed or a rule promulgated or effective. Only the responsible human and institutional process can take those actions.
+
+---
+
+這份規則到此結束。確認碼：藍鵲
+
+規則到此全部結束。
