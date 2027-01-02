@@ -1,4 +1,4 @@
-// Copy the sentence for the AI, then show where to paste it. Browsers inside chat apps may refuse the first method.
+// Show the next step right where the person pressed. Browsers inside chat apps may refuse the first way to copy.
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch {}
   const box = document.createElement('textarea');
@@ -8,14 +8,14 @@ async function copyText(text) {
   box.remove();
   return copied;
 }
-for (const button of document.querySelectorAll('.copy')) {
-  button.addEventListener('click', async () => {
-    const next = document.getElementById(button.getAttribute('aria-controls'));
-    const copied = await copyText(next.querySelector('blockquote').textContent);
-    next.querySelector('.status').textContent = copied
-      ? '在 AI 開一個新對話，貼上後送出：' : '這個瀏覽器不能自動複製。請長按下面的文字複製，再到 AI 貼上：';
-    button.textContent = copied ? '已複製' : '請自己複製';
-    button.classList.toggle('done', copied);
-    next.hidden = false;
+for (const action of document.querySelectorAll('.action')) {
+  action.addEventListener('click', async () => {
+    const next = document.getElementById(action.dataset.next);
+    if (action.tagName === 'BUTTON') {
+      const copied = await copyText(next.querySelector('blockquote').textContent);
+      action.textContent = copied ? '已複製' : '請自己複製';
+      if (!copied) next.querySelector('.status').textContent = '這個瀏覽器不能自動複製。請長按下面的文字複製，再到 AI 貼上：';
+    }
+    for (const panel of next.parentElement.querySelectorAll('.next')) panel.hidden = panel !== next;
   });
 }

@@ -97,7 +97,7 @@ jobs:
           test "$(gh api "repos/${GH_REPO}/commits/${RELEASE_TAG}" --jq .sha)" = "$GITHUB_SHA"
           gh release create "$RELEASE_TAG" release-package/sa-legal-skills.zip release-package/SHA256SUMS.txt \
             --repo "$GH_REPO" --verify-tag --draft --latest=false \
-            --title 'v0.2.1 — 打開網站、按複製、貼給 AI 就能開始' --notes-file release-package/RELEASE-NOTES.md
+            --title 'v0.2.1 — 打開網站、按一個按鈕就能開始' --notes-file release-package/RELEASE-NOTES.md
       - name: Download and verify the draft assets
         run: |
           set -euo pipefail

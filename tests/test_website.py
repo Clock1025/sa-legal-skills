@@ -57,19 +57,31 @@ class WebsiteTests(unittest.TestCase):
             for text in (html.unescape(self.pages[job['page']]), self.files[job['page']]):
                 with self.subTest(page=job['page']):
                     start = text[:text.index('# 給 AI：開始說明')]
-                    self.assertIn('不是要你介紹或摘要內容', start)
-                    self.assertIn('從頭讀到最後一行', start)
+                    # Describe what the page is for. AI tools distrust a page that tells them what its reader wants.
+                    self.assertIn(f'收錄「{job["title"]}」需要的全部規則', start)
+                    self.assertIn('從頭讀到最後一行，只拿到摘要不算讀完', start)
+                    self.assertIn('先不附紀錄', start)
                     self.assertIn(f'「規則讀完了，確認碼是○○。我會一步一步帶你做，一次只問一件事。{job["first"]}」', start)
                     # The choice between the three jobs belongs to the home page only; here it would compete.
                     self.assertNotIn('哪一件事？\n', text.replace('你想弄清楚哪一件事？', ''))
 
-    def test_copy_buttons_give_one_sentence_and_the_matching_address(self):
+    def test_incomplete_reading_has_its_own_reply(self):
+        # One AI got only a summary, filled in "none" as the code and still said that it had read everything.
+        for job in site.JOBS:
+            page, text = html.unescape(self.pages[job['page']]), self.files[job['page']]
+            with self.subTest(page=job['page']):
+                for start in (page, text):
+                    self.assertIn('看不到確認碼，或只拿到摘要時，不要說讀完了，改回這句：', start[:start.index('# 給 AI：開始說明')])
+                self.assertIn(f'請到 {site.SITE} ，在『{job["title"]}』按『下載檔案』，把檔案傳給我，再輸入『開始』。」', page)
+
+    def test_two_ways_to_start_are_named_after_the_ai(self):
         for job in site.JOBS:
             sentence = html.escape(f'請照這個網頁的說明，幫我{job["purpose"]}：\n{site.SITE}{job["page"]}/')
             with self.subTest(page=job['page']):
-                self.assertIn(f'<blockquote>{sentence}</blockquote>', self.home)
-                self.assertIn(f'<blockquote>{sentence}</blockquote>', self.pages[job['page']])
-                self.assertIn(f'href="{job["page"]}.txt" download=', self.home)
+                self.assertEqual(self.home.count(f'<blockquote>{sentence}</blockquote>'), 1)
+                self.assertIn(f'href="{job["page"]}.txt" download="{job["title"]}.txt"', self.home)
+        self.assertEqual(self.home.count('>ChatGPT、Claude</span>\n<button class="action"'), len(site.JOBS))
+        self.assertEqual(self.home.count('>Gemini、其他 AI</span>\n<a class="action"'), len(site.JOBS))
 
     def test_home_page_and_github_page_tell_the_ai_the_same(self):
         readme = read('README.md')
@@ -80,12 +92,12 @@ class WebsiteTests(unittest.TestCase):
             self.assertIn(f'{number}. {job["choice"]}：<{address}>', block)
             self.assertIn(f'{job["choice"]}：{address}', home)
             self.assertIn(f'<{address}>', read('FOR-AI.md'))
-        for sentence in ('先問想做下面哪一件事，再打開對應的網頁，從頭讀到最後一行，照裡面的說明做', '請使用者把那個網址直接貼給你', '不要憑印象開始'):
+        for sentence in ('可以直接問想做哪一件；選好後，請把對應的網頁從頭讀到最後一行，再照裡面的說明開始', '按那件事的「下載檔案」，把檔案傳給你', '還沒讀到規則前，請不要憑印象開始'):
             self.assertIn(sentence, block)
             self.assertIn(sentence, home)
 
     def test_pages_need_nothing_from_other_sites(self):
-        allowed = (site.SITE, 'https://github.com/Clock1025/sa-legal-skills', *(url for _, url in site.APPS))
+        allowed = (site.SITE, 'https://github.com/Clock1025/sa-legal-skills', *(url for _, url in (*site.COPY_APPS, *site.FILE_APPS)))
         for name, page in {'index': self.home, **self.pages}.items():
             own = re.sub(r'<pre>.*?</pre>', '', page, flags=re.S)
             with self.subTest(page=name):

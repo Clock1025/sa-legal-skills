@@ -4,7 +4,14 @@
 
 **2026-12-31 更新：** 協作者用 Gemini Helium 開新對話，上傳兩份規則與虛構案件後，Gemini 直接產生了 DOCX，條文、底線與縮排都正確。第一次沒有發現一項連帶影響，調整規則後重測已改正；使用時仍要核對修正總說明的條數與說明欄用語。這次沒有測試能否直接讀取 GitHub。詳見[實測結果](model-compatibility.md#v020-alpha7gemini-的第一次交付2026-12-31)。
 
-**2027-01-02 更新：** 使用者用 Gemini Helium 只貼本專案的 `github.com` 網址，Gemini 回覆無法存取；改貼一個 `github.io` 網頁，能正確說出頁面上的日期。[Google 的說明](https://support.google.com/gemini/answer/16176929?hl=zh-Hant)也寫明，不能靠貼 GitHub 網址讀取專案。所以在 Gemini 請使用[網站](https://clock1025.github.io/sa-legal-skills/)，不要貼 GitHub 網址。
+**2027-01-02 更新：** 使用者用 Gemini Helium 測試，每次都開新對話。請直接傳檔案，不要貼網址：
+
+| 給 Gemini 的內容 | 結果 |
+| --- | --- |
+| 本專案的 `github.com` 網址 | 無法存取。[Google 的說明](https://support.google.com/gemini/answer/16176929?hl=zh-Hant)也寫明，不能靠貼 GitHub 網址讀取專案 |
+| [網站](https://clock1025.github.io/sa-legal-skills/)首頁的網址 | 讀得到，也問了想做哪一件事 |
+| 網站規則頁或文字檔的網址，共四次 | 一次無法存取；三次只拿到前段和摘要，其中一次沒有確認碼卻說讀完了，規則已補上這種情形的回覆 |
+| 從網站下載的規則檔 | 讀完整份，三個確認碼都正確，只問一個問題 |
 
 ## 已知問題與限制（依既有實測）
 
@@ -17,14 +24,14 @@
 ## 開始對話
 
 1. 開啟 [Gemini](https://gemini.google.com)，登入後選擇目前介面的「新對話／New chat」。
-2. 打開[網站](https://clock1025.github.io/sa-legal-skills/)，在想做的事按「複製」，回到對話貼上送出。
+2. 打開[網站](https://clock1025.github.io/sa-legal-skills/)，在想做的事按「下載檔案」，再用文字框附近的「新增檔案」傳到對話，輸入「開始」。
 3. AI 讀完規則會說出確認碼，再一次問一個問題，照著回答就好。想自己指定規則檔，可看[進階使用](../choose-files.md)。
 
-## 打不開網址或要提供文件時
+若目前介面或帳號不接受 `.txt` 檔，就打開檔案，全選複製後貼上。
 
-AI 打不開網址時，從[網站](https://clock1025.github.io/sa-legal-skills/)下載這次的規則檔，用目前介面的附件功能傳給它，再輸入「開始」。若檔案格式被拒絕，就打開檔案，全選複製後貼上。
+## 提供文件
 
-接著同樣上傳正式 PDF／DOCX，或直接貼入法規文字，並提供版本／生效資訊、必要事實及想解決的問題。解析能力依環境而定；要求 Gemini 明確告知讀取限制，不把「已讀完」視為 PDF 每頁完整性驗證。
+同樣用上傳的方式提供正式 PDF／DOCX，或直接貼入法規文字，並提供版本／生效資訊、必要事實及想解決的問題。解析能力依環境而定；要求 Gemini 明確告知讀取限制，不把「已讀完」視為 PDF 每頁完整性驗證。
 
 ## 要正式 Word 文件時
 

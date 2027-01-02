@@ -24,8 +24,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .job + .job { border-top: 0; border-left: 1px solid var(--ink); }
 }
 
-.copy { width: 100%; padding: .7rem 1rem; border: 1px solid #000; border-radius: 0; background: var(--mark); color: #000; font: inherit; font-weight: 600; cursor: pointer; }
-.copy.done { background: none; border-color: var(--ink); color: var(--ink); }
+.ways { display: grid; grid-template-columns: 1fr 7.5rem; gap: .5rem .75rem; align-items: center; font-size: .9375rem; }
+.action { display: block; width: 100%; padding: .5rem; border: 1px solid #000; border-radius: 0; background: var(--mark); color: #000; font: inherit; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
 .next { display: grid; gap: .5rem; font-size: .9375rem; }
 .next[hidden] { display: none; }
 .next blockquote { margin: 0; padding-left: .75rem; border-left: 3px solid var(--mark); color: var(--soft); overflow-wrap: anywhere; white-space: pre-line; user-select: all; }
@@ -40,7 +40,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .notes li + li { margin-top: .35rem; }
 .notes dt { font-weight: 600; }
 .notes dd { margin: 0 0 .9rem; }
-.files { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .for-ai { margin-top: 3.25rem; padding: 1.125rem; border: 1px solid var(--ink); font-size: .9375rem; }
 .for-ai h2 { margin-bottom: .5rem; }
 .for-ai * + p, .for-ai ol { margin: .5rem 0 0; }
@@ -51,6 +50,5 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .875rem; }
 .rules h2 + p, .rules p + p { margin-top: .5rem; }
 .rules ol { margin: .5rem 0 0; padding-left: 1.5rem; }
 .rules h1 { text-align: left; }
-.rules .copy { max-width: 20rem; }
-.rules .top { display: grid; gap: 1rem; margin-top: 1rem; }
+.rules h1 + p { margin-top: 1rem; }
 .rules pre { margin: .75rem 0 0; padding-top: .75rem; border-top: 1px solid var(--ink); font: .875rem/1.75 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }

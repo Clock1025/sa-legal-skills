@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the small website. People copy one sentence; the AI reads one page with every rule it needs.
+"""Build the small website. Each job has one page for AI tools that read whole pages and one text file for the others.
 
-Gemini cannot open github.com and does not follow links inside a page, so each page carries its rules in full.
+Gemini opens these pages but gets only their first part, so its users download the file and send it instead.
 The Skill files stay the only source: nothing here is edited by hand.
 """
 import argparse
@@ -19,7 +19,8 @@ spec.loader.exec_module(validation)
 SITE = 'https://clock1025.github.io/sa-legal-skills/'
 GUIDE = 'FOR-AI.md'
 CASE = 'docs/examples/fictional-amendment-case.txt'
-APPS = (('ChatGPT', 'https://chatgpt.com/'), ('Claude', 'https://claude.ai/new'), ('Gemini', 'https://gemini.google.com/app'))
+COPY_APPS = (('ChatGPT', 'https://chatgpt.com/'), ('Claude', 'https://claude.ai/new'))
+FILE_APPS = (('Gemini', 'https://gemini.google.com/app'),)
 # `first` is the one question that the AI asks after reading, so that a bare address is enough to start.
 JOBS = (
     dict(page='check', title='檢查現在的規定', choice='看懂或檢查現在的規定', skill='regulation-review',
@@ -63,19 +64,40 @@ def fill(template, **values):
 
 def guide(job, place):
     """How the AI starts. The same steps open the web page and the text file."""
-    steps = ['從頭讀到最後一行。這次需要的規則都已經在裡面，不必開其他網址。',
-             f'讀完後，第一次回覆照這個格式，○○換成你讀到的確認碼：「規則讀完了，確認碼是○○。我會一步一步帶你做，一次只問一件事。{job["first"]}」',
+    failed = (f'我讀不到完整的規則。請到 {SITE} ，在「{job["title"]}」按「下載檔案」，把檔案傳給我，再輸入「開始」。' if place == '這一頁' else
+              '這個檔案我沒有讀到最後一行。請再傳一次，或換一個能讀完長檔案的 AI。').replace('「', '『').replace('」', '』')
+    steps = ['從頭讀到最後一行，只拿到摘要不算讀完。這次需要的規則都已經在裡面，不必開其他網址。',
+             f'讀完後，第一次回覆只寫這幾句，先不附紀錄，○○換成你讀到的確認碼：「規則讀完了，確認碼是○○。我會一步一步帶你做，一次只問一件事。{job["first"]}」',
+             f'看不到確認碼，或只拿到摘要時，不要說讀完了，改回這句：「{failed}」',
              '接下來照「開始說明」和規則做。']
     if job['page'] == 'proposal':  # The address comes last, so that no punctuation is read as part of it.
         steps.append(f'要做 Word 檔而拿不到空白母版時，也能照 modes/docx.md 的說明做。母版網址：{SITE}proposal-template.docx')
-    return f'使用者把{place}傳給你，是想請你照裡面的規則，{job["purpose"]}，不是要你介紹或摘要內容。請這樣開始：', steps
+    return f'{place}收錄「{job["title"]}」需要的全部規則，用來{job["purpose"]}。使用者請你照著做，或只傳來{place}、沒有說明時，建議這樣開始：', steps
 
 
-def copy_block(job):
-    apps = '\n'.join(f'<a href="{url}">{name}</a>' for name, url in APPS)
-    return (f'<button class="copy" type="button" aria-controls="next-{job["page"]}">複製</button>\n'
-            f'<div class="next" id="next-{job["page"]}" aria-live="polite" hidden>\n<p class="status"></p>\n'
-            f'<p class="apps">{apps}</p>\n<blockquote>{html.escape(sentence(job))}</blockquote>\n</div>')
+def apps(items):
+    return '\n'.join(f'<a href="{url}">{name}</a>' for name, url in items)
+
+
+def ways(job):
+    """Two ways to start, named after the AI that each one is for."""
+    page, name = job['page'], f'{job["title"]}.txt'
+    return f'''<div class="ways">
+<span id="{page}-copy-for">ChatGPT、Claude</span>
+<button class="action" type="button" aria-describedby="{page}-copy-for" data-next="{page}-copy">複製</button>
+<span id="{page}-file-for">Gemini、其他 AI</span>
+<a class="action" href="{page}.txt" download="{name}" aria-describedby="{page}-file-for" data-next="{page}-file">下載檔案</a>
+</div>
+<div class="next" id="{page}-copy" aria-live="polite" hidden>
+<p class="status">已複製。在 AI 開一個新對話，貼上後送出：</p>
+<p class="apps">{apps(COPY_APPS)}</p>
+<blockquote>{html.escape(sentence(job))}</blockquote>
+</div>
+<div class="next" id="{page}-file" aria-live="polite" hidden>
+<p>檔名是「{name}」。在 AI 開一個新對話，傳這個檔案，再輸入「開始」：</p>
+<p class="apps">{apps(FILE_APPS)}</p>
+<p>沒有開始下載時，請改用 Safari 或 Chrome 打開這個網頁。</p>
+</div>'''
 
 
 def rules_page(root, job, label):
@@ -83,7 +105,7 @@ def rules_page(root, job, label):
     parts = '\n'.join(f'<h2>{html.escape(name)}</h2>\n<pre>{html.escape(read(root, path), quote=False)}</pre>'
                       for name, path in sources(root, job))
     return fill(read(root, 'website/rules.html'), TITLE=job['title'], STYLE=read(root, 'website/style.css'),
-                SCRIPT=read(root, 'website/copy.js'), COPY=copy_block(job), INTRO=intro,
+                INTRO=intro,
                 STEPS='\n'.join(f'<li>{step}</li>' for step in steps), VERSION=label, PARTS=parts)
 
 
@@ -100,11 +122,10 @@ def rules_file(root, job):
 
 def home_page(root, label):
     jobs = '\n'.join(f'<section class="job">\n<h2>{job["title"]}</h2>\n<div class="job-body">\n<p>{job["text"]}</p>\n'
-                     f'{copy_block(job)}\n</div>\n</section>' for job in JOBS)
-    files = '\n'.join(f'<a href="{job["page"]}.txt" download="{job["title"]}.txt">{job["title"]}</a>' for job in JOBS)
+                     f'{ways(job)}\n</div>\n</section>' for job in JOBS)
     links = '\n'.join(f'<li>{job["choice"]}：<a href="{SITE}{job["page"]}/">{SITE}{job["page"]}/</a></li>' for job in JOBS)
     return fill(read(root, 'website/index.html'), STYLE=read(root, 'website/style.css'), SCRIPT=read(root, 'website/copy.js'),
-                JOBS=jobs, FILES=files, LINKS=links, VERSION=label)
+                JOBS=jobs, LINKS=links, VERSION=label)
 
 
 def build(root, output, draft=False):
